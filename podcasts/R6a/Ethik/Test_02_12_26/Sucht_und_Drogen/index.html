@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klar im Kopf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eaf4ff; --bg2:#f7fbff; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#d6e4f5;
+  --blue:#2563eb; --blue2:#1d4ed8; --sun:#f59e0b; --ok:#16a34a; --okbg:#dcfce7; --bad:#dc2626; --badbg:#fee2e2;
+  --ch:#2563eb; --chbg:#dbeafe;
+  --r:18px; --shadow:0 6px 24px rgba(30,64,175,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 60%);color:var(--ink);font-family:'Nunito',system-ui,'Segoe UI',sans-serif;font-size:17px;line-height:1.55;min-height:100vh}
+button{font:inherit;cursor:pointer}
+a{color:var(--blue)}
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:19px;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.brand .logo{font-size:26px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+.nav button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-weight:800;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.nav button.cur{border-color:var(--c);color:var(--c);background:var(--cb)}
+.nav button.done::after{content:"✓";color:var(--ok);font-weight:900}
+.xp{font-weight:900;background:#fff7e6;border:2px solid #fde3a7;color:#b45309;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.bar{height:6px;background:#e2ecf8}
+.bar>div{height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb);width:0;transition:width .5s}
+/* ---------- layout ---------- */
+main{max-width:1000px;margin:0 auto;padding:22px 16px 80px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:26px 28px;border:1px solid var(--line)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ch);background:var(--chbg);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+h1{font-size:34px;line-height:1.15;margin:.1em 0 .4em;font-weight:900}
+h2{font-size:26px;line-height:1.2;margin:.1em 0 .5em;font-weight:900}
+h3{font-size:19px;margin:1em 0 .3em;font-weight:900}
+p{margin:.5em 0}
+.lead{font-size:19px;color:#1e293b}
+.muted{color:var(--muted)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.btn{border:0;border-radius:14px;padding:12px 22px;font-weight:900;font-size:17px;background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue2);transition:transform .08s, box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blue2)}
+.btn.ghost{background:#fff;color:var(--blue);box-shadow:0 0 0 2px var(--line) inset}
+.btn.sun{background:var(--sun);box-shadow:0 4px 0 #b45309}
+.btn[disabled]{opacity:.45;cursor:default}
+.navrow{display:flex;gap:12px;margin-top:22px;align-items:center}
+.pos{font-weight:800;color:var(--muted);font-size:14px}
+/* text blocks */
+.textblock ul{padding-left:1.2em;margin:.4em 0}
+.textblock li{margin:.25em 0}
+.box{border-radius:14px;padding:14px 18px;margin:14px 0;border:2px solid}
+.box.merke{background:#fff7e6;border-color:#fcd34d}
+.box.merke::before{content:"📌 Merke";display:block;font-weight:900;color:#b45309;margin-bottom:4px}
+.box.tipp{background:#ecfeff;border-color:#67e8f9}
+.box.tipp::before{content:"🎯 Klassenarbeits-Tipp";display:block;font-weight:900;color:#0e7490;margin-bottom:4px}
+.box.wow{background:#f5f3ff;border-color:#c4b5fd}
+.box.wow::before{content:"🤯 Kaum zu glauben";display:block;font-weight:900;color:#6d28d9;margin-bottom:4px}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.vocab div{background:var(--chbg);border-radius:12px;padding:10px 12px}
+.vocab b{display:block;color:var(--ch)}
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:16px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.t th{background:var(--chbg)}
+.bigemoji{font-size:64px;line-height:1}
+/* ---------- video player ---------- */
+.player{max-width:min(100%,calc((100vh - 300px) * 16 / 9));min-width:min(100%,560px);margin:0 auto;background:#0b1730;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.stage{position:relative;aspect-ratio:16/9;background:#0b1730}
+.stage svg{display:block;width:100%;height:100%}
+.stage svg text{font-family:'Nunito',system-ui,sans-serif}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(8,20,45,.55);color:#fff;text-align:center;padding:16px}
+.overlay .playbig{width:92px;height:92px;border-radius:50%;border:0;background:#fff;color:var(--blue);font-size:38px;box-shadow:0 8px 30px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding-left:6px}
+.overlay .ttl{font-weight:900;font-size:24px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.overlay .sub{opacity:.85;font-weight:700}
+.caption{background:#0f2244;color:#f1f5ff;padding:12px 18px;min-height:76px;font-size:17.5px;line-height:1.45;font-weight:600}
+.caption.off{display:none}
+.controls{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0b1730;color:#cfe0ff;flex-wrap:wrap}
+.controls button{background:#16305e;border:0;color:#fff;border-radius:10px;min-width:42px;height:40px;font-size:17px;font-weight:900;padding:0 10px}
+.controls button.on{background:#2563eb}
+.segs{flex:1;display:flex;gap:3px;min-width:160px;height:12px;cursor:pointer}
+.segs div{background:#28457a;border-radius:4px;position:relative;overflow:hidden}
+.segs div i{position:absolute;inset:0;width:0;background:#60a5fa}
+.segs div.past i{width:100%}
+.time{font-variant-numeric:tabular-nums;font-weight:800;font-size:14px;min-width:84px;text-align:right}
+/* scene element animation system */
+.stage [data-in]{opacity:0;transition:opacity .6s ease}
+.stage [data-in].vis{opacity:1}
+.stage .pop{transform-box:fill-box;transform-origin:center;transform:scale(.3);transition:opacity .45s ease, transform .6s cubic-bezier(.3,1.6,.5,1)}
+.stage .pop.vis{transform:scale(1)}
+.stage .up{transform:translateY(26px);transition:opacity .6s ease, transform .6s ease}
+.stage .up.vis{transform:none}
+.stage .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease .1s, opacity .2s}
+.stage .draw.vis{stroke-dashoffset:0}
+.stage .vis .pop:not([data-in]),.stage .vis .up:not([data-in]){transform:none}
+.stage .vis .draw:not([data-in]){stroke-dashoffset:0}
+.stage .flow{stroke-dasharray:14 10;animation:flow 1s linear infinite}
+.stage .flowslow{stroke-dasharray:14 10;animation:flow 2.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.stage .spin{transform-box:fill-box;transform-origin:center;animation:spin 7s linear infinite}
+.stage .spinfast{transform-box:fill-box;transform-origin:center;animation:spin 1.6s linear infinite}
+.stage .spinrev{transform-box:fill-box;transform-origin:center;animation:spin 7s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage .bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.stage .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.8}}
+.stage .twinkle{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.35}}
+.stage .band{fill-opacity:.32;transition:fill-opacity .5s, stroke-width .3s}
+.stage .band.hl{fill-opacity:.95;stroke:#fff;stroke-width:3}
+.stage .hlt{transition:opacity .4s}
+.stage .dimx{opacity:.45;transition:opacity .4s}
+.stage .dimx.hl{opacity:1}
+/* ---------- quiz ---------- */
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.qcount{font-weight:900;color:var(--ch)}
+.qdots{display:flex;gap:5px}
+.qdots i{width:12px;height:12px;border-radius:50%;background:#e2e8f0;display:block}
+.qdots i.ok{background:var(--ok)} .qdots i.bad{background:var(--bad)} .qdots i.cur{outline:3px solid var(--ch);outline-offset:1px}
+.qtext{font-size:22px;font-weight:900;line-height:1.3;margin:8px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 16px;font-weight:700;font-size:17px;color:var(--ink);transition:transform .08s, border-color .2s, background .2s}
+.opt:hover:not([disabled]){border-color:var(--ch);transform:translateY(-1px)}
+.opt .k{flex:none;width:32px;height:32px;border-radius:9px;background:var(--chbg);color:var(--ch);font-weight:900;display:flex;align-items:center;justify-content:center}
+.opt.ok{border-color:var(--ok);background:var(--okbg)} .opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)} .opt.bad .k{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.order-picked{display:grid;gap:8px;margin:0 0 14px;counter-reset:o}
+.order-picked div{border:2px dashed var(--line);border-radius:12px;padding:9px 14px;min-height:44px;font-weight:800;color:var(--muted);display:flex;gap:10px;align-items:center}
+.order-picked div::before{counter-increment:o;content:counter(o);width:26px;height:26px;border-radius:8px;background:var(--chbg);color:var(--ch);display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}
+.order-picked div.f{border-style:solid;border-color:var(--ch);color:var(--ink);background:#fff}
+.order-picked div.ok{border-color:var(--ok);background:var(--okbg)}
+.order-picked div.bad{border-color:var(--bad);background:var(--badbg)}
+.feedback{margin-top:16px;border-radius:14px;padding:14px 18px;font-weight:600}
+.feedback.ok{background:var(--okbg);border:2px solid #86efac}
+.feedback.bad{background:var(--badbg);border:2px solid #fca5a5}
+.feedback b{font-weight:900}
+.summary{text-align:center}
+.stars{font-size:46px;letter-spacing:6px;color:#f59e0b}
+.summary .qdots{justify-content:center;margin-top:8px}
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;opacity:0;transform:translateX(-50%) translateY(160%);background:#0f172a;color:#fff;border-radius:16px;padding:12px 20px;font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.3,1.4,.5,1);z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+/* start screen */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}
+.hero .art{font-size:110px;text-align:center;line-height:1.1}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:18px}
+.chcard{border:2px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;text-align:left;display:flex;gap:12px;align-items:center;color:var(--ink)}
+.chcard:hover{border-color:var(--c)}
+.chcard .e{font-size:34px}
+.chcard b{display:block;font-weight:900}
+.chcard small{color:var(--muted);font-weight:700}
+.chcard.done{background:#f0fdf4;border-color:#86efac}
+/* certificate */
+.cert{border:6px double #f59e0b;border-radius:22px;padding:34px 24px;text-align:center;background:linear-gradient(180deg,#fffdf5,#fff)}
+.cert h1{font-size:40px;color:#b45309}
+.cert .name{font-size:32px;font-weight:900;border-bottom:3px solid #fcd34d;display:inline-block;min-width:240px;padding:0 10px;margin:8px 0}
+.cert input{font:inherit;font-size:20px;padding:8px 12px;border-radius:10px;border:2px solid var(--line)}
+@media (max-width:720px){
+  body{font-size:16px}
+  h1{font-size:27px} h2{font-size:22px}
+  .card{padding:20px 18px}
+  .hero{grid-template-columns:1fr} .hero .art{font-size:72px}
+  .qtext{font-size:19px}
+  .caption{font-size:16px;min-height:64px}
+  .brand .txt{display:none}
+  .time{display:none}
+  .top-in{flex-wrap:nowrap;gap:8px;padding:8px 12px}
+  .nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav button{flex:none}
+  .overlay .playbig{width:58px;height:58px;font-size:24px}
+  .overlay .ttl{font-size:17px}
+  .overlay .sub{display:none}
+  .overlay .bigemoji{font-size:40px}
+  .btn{padding:11px 16px;font-size:16px;white-space:nowrap}
+  .navrow .pos{display:none}
+  .controls button{min-width:38px;height:36px}
+}
+@media print{
+  body{background:#fff}
+  .top,.navrow,.noprint{display:none!important}
+  main{padding:0}
+  .card{box-shadow:none;border:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand" id="home"><span class="logo">🧠</span><span class="txt">Klar im Kopf</span></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="xp" id="xp" title="Deine Sterne">⭐ 0</div>
+  </div>
+  <div class="bar"><div id="bar"></div></div>
+</header>
+<main id="main"></main>
+<div class="toast" id="toast"></div>
+<div id="scenes" hidden><template id="scene-k1"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><defs></defs>
+<style>
+.k1-spin{transform-box:fill-box;transform-origin:center;animation:k1spin 6s linear infinite}
+@keyframes k1spin{to{transform:rotate(360deg)}}
+</style>
+<rect width="960" height="540" fill="#f5f3ff"/>
+<!-- step 0: definition with loop -->
+<g data-in="0" data-out="1">
+<text x="480" y="70" font-size="40" fill="#5b21b6" text-anchor="middle" font-weight="800">Sucht = Abhängigkeit</text>
+<g class="k1-spin"><circle cx="480" cy="270" r="110" fill="none" stroke="#7c3aed" stroke-width="14" stroke-dasharray="520 170" stroke-linecap="round"/><path d="M586 236 L600 290 L548 270 z" fill="#7c3aed"/></g>
+<text x="480" y="270" font-size="84" text-anchor="middle" dominant-baseline="central">🔁</text>
+<g class="pop" style="transition-delay:2s"><rect x="60.0" y="430.0" width="250.0" height="56.0" rx="28.0" fill="#7c3aed"/><text x="185.0" y="465.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#fff">immer wieder</text></g>
+<g class="pop" style="transition-delay:5s"><rect x="355.0" y="430.0" width="250.0" height="56.0" rx="28.0" fill="#7c3aed"/><text x="480.0" y="465.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#fff">wird zur Routine</text></g>
+<g class="pop" style="transition-delay:8s"><rect x="650.0" y="430.0" width="250.0" height="56.0" rx="28.0" fill="#7c3aed"/><text x="775.0" y="465.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#fff">kein Verzicht möglich</text></g>
+</g>
+<!-- step 1: neglect -->
+<g data-in="1" data-out="2">
+
+<text x="480" y="80" font-size="34" fill="#5b21b6" text-anchor="middle" font-weight="800">Wichtige Sachen werden vernachlässigt</text>
+<g class="pop" style="transition-delay:1.5s"><text x="180" y="240" font-size="90" text-anchor="middle" dominant-baseline="central">👫</text><text x="180" y="330" font-size="24" fill="#0f172a" text-anchor="middle" font-weight="800">Freunde</text></g>
+<g class="pop" style="transition-delay:3s"><text x="380" y="240" font-size="90" text-anchor="middle" dominant-baseline="central">🏫</text><text x="380" y="330" font-size="24" fill="#0f172a" text-anchor="middle" font-weight="800">Schule</text></g>
+<g class="pop" style="transition-delay:4.5s"><text x="580" y="240" font-size="90" text-anchor="middle" dominant-baseline="central">⚽</text><text x="580" y="330" font-size="24" fill="#0f172a" text-anchor="middle" font-weight="800">Hobbys</text></g>
+<g class="pop" style="transition-delay:6s"><text x="780" y="240" font-size="90" text-anchor="middle" dominant-baseline="central">👨‍👩‍👧</text><text x="780" y="330" font-size="24" fill="#0f172a" text-anchor="middle" font-weight="800">Familie</text></g>
+<g data-in="1" data-out="2" style="transition-delay:8s" stroke="#dc2626" stroke-width="10" stroke-linecap="round">
+<line x1="120" y1="180" x2="240" y2="300"/><line x1="320" y1="180" x2="440" y2="300"/><line x1="520" y1="180" x2="640" y2="300"/><line x1="720" y1="180" x2="840" y2="300"/>
+</g>
+<g class="pop" style="transition-delay:9s"><rect x="230.0" y="420.0" width="500.0" height="60.0" rx="30.0" fill="#dc2626"/><text x="480.0" y="458.64" text-anchor="middle" font-size="24.0" font-weight="800" fill="#fff">Die Sucht bestimmt den ganzen Tag</text></g>
+</g>
+<!-- step 2+: two columns -->
+<g data-in="2">
+<text x="480" y="52" font-size="32" fill="#5b21b6" text-anchor="middle" font-weight="800">Zwei Arten von Abhängigkeit</text>
+<rect x="30" y="80" width="435" height="440" rx="24" fill="#fee2e2" stroke="#ef4444" stroke-width="3"/>
+<text x="247" y="125" font-size="28" fill="#991b1b" text-anchor="middle" font-weight="800">stoffgebunden</text>
+<text x="247" y="158" font-size="19" fill="#991b1b" text-anchor="middle" font-weight="700">Sucht nach einem STOFF</text>
+<g class="pop" style="transition-delay:5s"><rect x="60.0" y="190.0" width="180.0" height="48.0" rx="24.0" fill="#fff"/><text x="150.0" y="221.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">🍺 Alkohol</text></g>
+<g class="pop" style="transition-delay:6.5s"><rect x="255.0" y="190.0" width="180.0" height="48.0" rx="24.0" fill="#fff"/><text x="345.0" y="221.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">🚬 Nikotin</text></g>
+<g class="pop" style="transition-delay:8s"><rect x="60.0" y="255.0" width="180.0" height="48.0" rx="24.0" fill="#fff"/><text x="150.0" y="286.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">🌿 Cannabis</text></g>
+<g class="pop" style="transition-delay:9.5s"><rect x="255.0" y="255.0" width="180.0" height="48.0" rx="24.0" fill="#fff"/><text x="345.0" y="286.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">❄️ Kokain</text></g>
+<g class="pop" style="transition-delay:11s"><rect x="157.0" y="320.0" width="180.0" height="48.0" rx="24.0" fill="#fff"/><text x="247.0" y="351.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">💊 Tabletten</text></g>
+</g>
+<g data-in="3">
+<rect x="495" y="80" width="435" height="440" rx="24" fill="#dbeafe" stroke="#3b82f6" stroke-width="3"/>
+<text x="712" y="125" font-size="28" fill="#1e3a8a" text-anchor="middle" font-weight="800">nicht stoffgebunden</text>
+<text x="712" y="158" font-size="19" fill="#1e3a8a" text-anchor="middle" font-weight="700">Sucht nach einer HANDLUNG</text>
+<g class="pop" style="transition-delay:6s"><rect x="525.0" y="190.0" width="180.0" height="48.0" rx="24.0" fill="#fff"/><text x="615.0" y="221.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#1e3a8a">🎮 Spielen</text></g>
+<g class="pop" style="transition-delay:7.5s"><rect x="720.0" y="190.0" width="180.0" height="48.0" rx="24.0" fill="#fff"/><text x="810.0" y="221.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#1e3a8a">📱 Internet</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="525.0" y="255.0" width="180.0" height="48.0" rx="24.0" fill="#fff"/><text x="615.0" y="286.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#1e3a8a">🛍️ Kaufen</text></g>
+<g class="pop" style="transition-delay:10.5s"><rect x="720.0" y="255.0" width="180.0" height="48.0" rx="24.0" fill="#fff"/><text x="810.0" y="286.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#1e3a8a">🏃 Sport</text></g>
+<text x="712" y="345" font-size="20" fill="#1e3a8a" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:12s">= Verhaltenssucht</text>
+</g>
+<g data-in="4">
+<g class="pop" style="transition-delay:.5s"><rect x="602.0" y="375.0" width="220.0" height="52.0" rx="26.0" fill="#1d4ed8"/><text x="712.0" y="408.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#fff">⚖️ Magersucht</text></g>
+<text x="712" y="460" font-size="18" fill="#1e3a8a" text-anchor="middle" font-weight="700" class="pop" style="transition-delay:5s">beginnt oft mit einer Diät,</text>
+<text x="712" y="486" font-size="18" fill="#1e3a8a" text-anchor="middle" font-weight="700" class="pop" style="transition-delay:5s">entwickelt sich schleichend</text>
+</g>
+<g data-in="5">
+<g class="pop" style="transition-delay:9s"><rect x="72.0" y="420.0" width="350.0" height="64.0" rx="32.0" fill="#16a34a"/><text x="247.0" y="459.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#fff">🩺 Sucht ist eine Krankheit</text></g>
+</g>
+</svg>
+</template>
+<template id="scene-k2"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><defs></defs>
+<rect width="960" height="540" fill="#f0f9ff"/>
+<!-- legal column -->
+<g data-in="0" data-out="4">
+<rect x="30" y="30" width="435" height="480" rx="24" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/>
+<text x="247" y="80" font-size="32" fill="#166534" text-anchor="middle" font-weight="800">✅ legal = erlaubt</text>
+<g class="pop" style="transition-delay:8s"><rect x="60.0" y="110.0" width="180.0" height="48.0" rx="24.0" fill="#fff"/><text x="150.0" y="141.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#14532d">🍺 Alkohol</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="255.0" y="110.0" width="180.0" height="48.0" rx="24.0" fill="#fff"/><text x="345.0" y="141.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#14532d">🚬 Nikotin</text></g>
+<g class="pop" style="transition-delay:10s"><rect x="60.0" y="172.0" width="180.0" height="48.0" rx="24.0" fill="#fff"/><text x="150.0" y="203.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#14532d">☕ Koffein</text></g>
+<g class="pop" style="transition-delay:11s"><rect x="255.0" y="172.0" width="180.0" height="48.0" rx="24.0" fill="#fff"/><text x="345.0" y="202.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#14532d">💊 Medikamente</text></g>
+<g class="pop" style="transition-delay:12s"><rect x="127.0" y="234.0" width="240.0" height="48.0" rx="24.0" fill="#fff"/><text x="247.0" y="264.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#14532d">🧴 Schnüffelstoffe</text></g>
+</g>
+<g data-in="1" data-out="4">
+<text x="247" y="330" font-size="22" fill="#166534" text-anchor="middle" font-weight="800">Altersbeschränkung!</text>
+<g class="pop" style="transition-delay:4s"><rect x="60.0" y="350.0" width="375.0" height="50.0" rx="25.0" fill="#fde047"/><text x="247.5" y="382.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#713f12">Bier und Wein: ab 16</text></g>
+<g class="pop" style="transition-delay:8s"><rect x="60.0" y="412.0" width="375.0" height="50.0" rx="25.0" fill="#fb923c"/><text x="247.5" y="444.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#431407">Schnaps, Zigaretten: ab 18</text></g>
+</g>
+<!-- illegal column -->
+<g data-in="2" data-out="4">
+<rect x="495" y="30" width="435" height="480" rx="24" fill="#fee2e2" stroke="#ef4444" stroke-width="3"/>
+<text x="712" y="80" font-size="32" fill="#991b1b" text-anchor="middle" font-weight="800">⛔ illegal = verboten</text>
+<text x="712" y="112" font-size="18" fill="#991b1b" text-anchor="middle" font-weight="700">Betäubungsmittelgesetz</text>
+<g class="pop" style="transition-delay:6s"><rect x="525.0" y="135.0" width="180.0" height="48.0" rx="24.0" fill="#fff"/><text x="615.0" y="166.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">❄️ Kokain</text></g>
+<g class="pop" style="transition-delay:7s"><rect x="720.0" y="135.0" width="180.0" height="48.0" rx="24.0" fill="#fff"/><text x="810.0" y="166.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">💠 Ecstasy</text></g>
+<g class="pop" style="transition-delay:8s"><rect x="525.0" y="197.0" width="180.0" height="48.0" rx="24.0" fill="#fff"/><text x="615.0" y="228.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">⚡ Speed</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="720.0" y="197.0" width="180.0" height="48.0" rx="24.0" fill="#fff"/><text x="810.0" y="228.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">🌀 LSD</text></g>
+<g class="pop" style="transition-delay:10s"><rect x="592.0" y="259.0" width="240.0" height="48.0" rx="24.0" fill="#fff"/><text x="712.0" y="289.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#7f1d1d">🍄 Magic Mushrooms</text></g>
+<g class="pop" style="transition-delay:13s"><rect x="525.0" y="350.0" width="375.0" height="50.0" rx="25.0" fill="#991b1b"/><text x="712.5" y="382.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#fff">💶 Geldstrafe</text></g>
+<g class="pop" style="transition-delay:16s"><rect x="525.0" y="412.0" width="375.0" height="50.0" rx="25.0" fill="#450a0a"/><text x="712.5" y="444.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#fff">🔒 Gefängnis</text></g>
+</g>
+<!-- step 3: legal != harmlos -->
+<g data-in="3" data-out="4"><rect width="960" height="540" fill="#f0f9ff" opacity=".82"/>
+<rect x="150" y="170" width="660" height="200" rx="28" fill="#fff" stroke="#f59e0b" stroke-width="6" class="pop"/>
+<text x="480" y="250" font-size="46" fill="#b45309" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:.6s">legal ≠ harmlos</text>
+<text x="480" y="315" font-size="23" fill="#78350f" text-anchor="middle" font-weight="700" class="pop" style="transition-delay:5s">Alkohol und Nikotin machen abhängig und krank</text>
+</g>
+<!-- step 4-5: legal highs -->
+<g data-in="4">
+<text x="480" y="64" font-size="40" fill="#0c4a6e" text-anchor="middle" font-weight="800">Legal Highs</text>
+<text x="480" y="102" font-size="22" fill="#0c4a6e" text-anchor="middle" font-weight="700">künstlich hergestellte Drogen, getarnt verkauft als …</text>
+<g class="pop" style="transition-delay:6s"><rect x="80" y="140" width="230" height="170" rx="20" fill="#fff" stroke="#0ea5e9" stroke-width="3"/><text x="195" y="205" font-size="70" text-anchor="middle" dominant-baseline="central">🌿</text><text x="195" y="285" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="800">Kräutermischung</text></g>
+<g class="pop" style="transition-delay:7.5s"><rect x="365" y="140" width="230" height="170" rx="20" fill="#fff" stroke="#0ea5e9" stroke-width="3"/><text x="480" y="205" font-size="70" text-anchor="middle" dominant-baseline="central">🛁</text><text x="480" y="285" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="800">Badesalz</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="650" y="140" width="230" height="170" rx="20" fill="#fff" stroke="#0ea5e9" stroke-width="3"/><text x="765" y="205" font-size="70" text-anchor="middle" dominant-baseline="central">🌸</text><text x="765" y="285" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="800">Lufterfrischer</text></g>
+<g data-in="4" data-out="5" class="pop" style="transition-delay:12s"><rect x="230.0" y="360.0" width="500.0" height="64.0" rx="32.0" fill="#f59e0b"/><text x="480.0" y="400.64" text-anchor="middle" font-size="24.0" font-weight="800" fill="#451a03">Der Name täuscht!</text></g>
+</g>
+<g data-in="5">
+<g class="pop" style="transition-delay:.5s"><rect x="60.0" y="345.0" width="400.0" height="58.0" rx="29.0" fill="#fff" stroke="#ef4444" stroke-width="2"/><text x="260.0" y="381.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#7f1d1d">❓ Inhalt unbekannt</text></g>
+<g class="pop" style="transition-delay:6s"><rect x="500.0" y="345.0" width="400.0" height="58.0" rx="29.0" fill="#fff" stroke="#ef4444" stroke-width="2"/><text x="700.0" y="381.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#7f1d1d">💓 Herzrasen, Angst, Tod</text></g>
+<g class="pop" style="transition-delay:12s"><rect x="180.0" y="440.0" width="600.0" height="64.0" rx="32.0" fill="#b91c1c"/><text x="480.0" y="480.64" text-anchor="middle" font-size="24.0" font-weight="800" fill="#fff">⛔ gefährlich und seit 2016 verboten</text></g>
+</g>
+</svg>
+</template>
+<template id="scene-k3"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m-k3-b91c1c" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker></defs>
+<style>
+.k3-sink{animation:k3sink 9s ease-in-out forwards}
+@keyframes k3sink{from{transform:translateY(-10px)}to{transform:translateY(22px)}}
+</style>
+<rect width="960" height="540" fill="#fff7ed"/>
+<!-- three groups, steps 0-2 -->
+<g data-in="0" data-out="3">
+<text x="480" y="50" font-size="32" fill="#9a3412" text-anchor="middle" font-weight="800">Warum Drogen? Drei Gruppen von Gründen</text>
+<rect x="25" y="80" width="290" height="440" rx="24" fill="#dbeafe" stroke="#3b82f6" stroke-width="3"/>
+<text x="170" y="125" font-size="50" text-anchor="middle" dominant-baseline="central">👥</text>
+<text x="170" y="180" font-size="24" fill="#1e3a8a" text-anchor="middle" font-weight="800">Andere Menschen</text>
+<g class="pop" style="transition-delay:6s"><rect x="50.0" y="205.0" width="240.0" height="48.0" rx="24.0" fill="#fff"/><text x="170.0" y="236.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#1e3a8a">Gruppenzwang</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="50.0" y="265.0" width="240.0" height="48.0" rx="24.0" fill="#fff"/><text x="170.0" y="296.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#1e3a8a">cool sein wollen</text></g>
+<g class="pop" style="transition-delay:12s"><rect x="50.0" y="325.0" width="240.0" height="48.0" rx="24.0" fill="#fff"/><text x="170.0" y="356.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#1e3a8a">Freunde, Familie</text></g>
+</g>
+<g data-in="1" data-out="3">
+<rect x="335" y="80" width="290" height="440" rx="24" fill="#fef9c3" stroke="#eab308" stroke-width="3"/>
+<text x="480" y="125" font-size="50" text-anchor="middle" dominant-baseline="central">🎉</text>
+<text x="480" y="180" font-size="24" fill="#713f12" text-anchor="middle" font-weight="800">Das Gefühl</text>
+<g class="pop" style="transition-delay:3s"><rect x="360.0" y="205.0" width="240.0" height="48.0" rx="24.0" fill="#fff"/><text x="480.0" y="236.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#713f12">Neugierde</text></g>
+<g class="pop" style="transition-delay:7s"><rect x="360.0" y="265.0" width="240.0" height="48.0" rx="24.0" fill="#fff"/><text x="480.0" y="296.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#713f12">Langeweile</text></g>
+<g class="pop" style="transition-delay:8.5s"><rect x="360.0" y="325.0" width="240.0" height="48.0" rx="24.0" fill="#fff"/><text x="480.0" y="356.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#713f12">Spaß, Genuss</text></g>
+<g class="pop" style="transition-delay:10s"><rect x="360.0" y="385.0" width="240.0" height="48.0" rx="24.0" fill="#fff"/><text x="480.0" y="416.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#713f12">Entspannung</text></g>
+</g>
+<g data-in="2" data-out="3">
+<rect x="645" y="80" width="290" height="440" rx="24" fill="#fee2e2" stroke="#ef4444" stroke-width="3"/>
+<text x="790" y="125" font-size="50" text-anchor="middle" dominant-baseline="central">😔</text>
+<text x="790" y="180" font-size="24" fill="#991b1b" text-anchor="middle" font-weight="800">Probleme</text>
+<g class="pop" style="transition-delay:3s"><rect x="670.0" y="205.0" width="240.0" height="48.0" rx="24.0" fill="#fff"/><text x="790.0" y="236.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">Überforderung</text></g>
+<g class="pop" style="transition-delay:4.5s"><rect x="670.0" y="265.0" width="240.0" height="48.0" rx="24.0" fill="#fff"/><text x="790.0" y="296.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">Trauer, Einsamkeit</text></g>
+<g class="pop" style="transition-delay:7s"><rect x="670.0" y="325.0" width="240.0" height="48.0" rx="24.0" fill="#fff"/><text x="790.0" y="355.48" text-anchor="middle" font-size="18.0" font-weight="800" fill="#7f1d1d">unzufrieden mit sich</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="670.0" y="385.0" width="240.0" height="48.0" rx="24.0" fill="#fff"/><text x="790.0" y="415.48" text-anchor="middle" font-size="18.0" font-weight="800" fill="#7f1d1d">wenig Selbstvertrauen</text></g>
+<g class="pop" style="transition-delay:10.5s"><rect x="670.0" y="445.0" width="240.0" height="48.0" rx="24.0" fill="#fff"/><text x="790.0" y="476.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">Mobbing</text></g>
+</g>
+<!-- step 3: bottle caricature -->
+<g data-in="3" data-out="4">
+<text x="300" y="70" font-size="30" fill="#9a3412" text-anchor="middle" font-weight="800">Die Probleme bleiben …</text>
+<text x="300" y="115" font-size="30" fill="#b91c1c" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:4s">… und die Sucht kommt dazu</text>
+<g class="pop" style="transition-delay:1s"><rect x="70.0" y="170.0" width="200.0" height="50.0" rx="25.0" fill="#fff" stroke="#ef4444" stroke-width="2"/><text x="170.0" y="202.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">😟 Sorgen</text></g>
+<g class="pop" style="transition-delay:2s"><rect x="300.0" y="170.0" width="200.0" height="50.0" rx="25.0" fill="#fff" stroke="#ef4444" stroke-width="2"/><text x="400.0" y="202.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">😢 Einsamkeit</text></g>
+<g class="pop" style="transition-delay:5s"><rect x="185.0" y="250.0" width="200.0" height="56.0" rx="28.0" fill="#b91c1c"/><text x="285.0" y="286.64" text-anchor="middle" font-size="24.0" font-weight="800" fill="#fff">+ Sucht</text></g>
+<path d="M700 40 h80 v70 q70 40 70 120 v250 q0 30 -30 30 h-160 q-30 0 -30 -30 v-250 q0 -80 70 -120 z" fill="#a16207" fill-opacity=".35" stroke="#78350f" stroke-width="6"/>
+<rect x="696" y="26" width="88" height="22" rx="6" fill="#78350f"/>
+<g class="k3-sink"><text x="740" y="400" font-size="110" text-anchor="middle" dominant-baseline="central">😞</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="60.0" y="400.0" width="480.0" height="60.0" rx="30.0" fill="#fff" stroke="#a16207" stroke-width="2"/><text x="300.0" y="437.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#78350f">Karikatur: gefangen im Alkohol</text></g>
+</g>
+<!-- step 4: alcohol danger -->
+<g data-in="4" data-out="5">
+<text x="480" y="70" font-size="34" fill="#9a3412" text-anchor="middle" font-weight="800">Warum ist Alkohol so gefährlich?</text>
+<g class="pop" style="transition-delay:2s"><rect x="80" y="120" width="370" height="180" rx="22" fill="#fff" stroke="#ea580c" stroke-width="3"/><text x="265" y="180" font-size="64" text-anchor="middle" dominant-baseline="central">🛒</text><text x="265" y="262" font-size="24" fill="#0f172a" text-anchor="middle" font-weight="800">immer verfügbar</text></g>
+<g class="pop" style="transition-delay:4.5s"><rect x="510" y="120" width="370" height="180" rx="22" fill="#fff" stroke="#ea580c" stroke-width="3"/><text x="695" y="180" font-size="64" text-anchor="middle" dominant-baseline="central">🍻</text><text x="695" y="262" font-size="24" fill="#0f172a" text-anchor="middle" font-weight="800">für viele „ganz normal“</text></g>
+<path d="M120 440 Q480 430 830 360" fill="none" stroke="#b91c1c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k3-b91c1c)" pathLength="1" data-in="4" data-out="5" class="draw" style="transition-delay:8s"/>
+<text x="480" y="495" font-size="28" fill="#b91c1c" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:9s">Abhängigkeit entsteht schleichend</text>
+</g>
+<!-- step 5: binge drinking -->
+<g data-in="5">
+<text x="480" y="70" font-size="38" fill="#9a3412" text-anchor="middle" font-weight="800">Binge-Drinking = Komasaufen</text>
+<text x="300" y="200" font-size="80" text-anchor="middle" dominant-baseline="central" class="pop" style="transition-delay:4s">🍺</text><text x="400" y="200" font-size="80" text-anchor="middle" dominant-baseline="central" class="pop" style="transition-delay:4.6s">🍺</text><text x="500" y="200" font-size="80" text-anchor="middle" dominant-baseline="central" class="pop" style="transition-delay:5.2s">🍺</text><text x="600" y="200" font-size="80" text-anchor="middle" dominant-baseline="central" class="pop" style="transition-delay:5.8s">🍺</text><text x="700" y="200" font-size="80" text-anchor="middle" dominant-baseline="central" class="pop" style="transition-delay:6.4s">🥴</text>
+<g class="pop" style="transition-delay:7s"><rect x="180.0" y="290.0" width="600.0" height="56.0" rx="28.0" fill="#fff" stroke="#ea580c" stroke-width="2"/><text x="480.0" y="325.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#7c2d12">so viel wie möglich, um schnell betrunken zu sein</text></g>
+<g class="pop" style="transition-delay:11s"><rect x="120.0" y="400.0" width="330.0" height="60.0" rx="30.0" fill="#b91c1c"/><text x="285.0" y="438.64" text-anchor="middle" font-size="24.0" font-weight="800" fill="#fff">😡 aggressiv</text></g>
+<g class="pop" style="transition-delay:12.5s"><rect x="510.0" y="400.0" width="330.0" height="60.0" rx="30.0" fill="#b91c1c"/><text x="675.0" y="438.64" text-anchor="middle" font-size="24.0" font-weight="800" fill="#fff">🚗 leichtsinnig</text></g>
+</g>
+</svg>
+</template>
+<template id="scene-k4"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><defs></defs>
+<rect width="960" height="540" fill="#fef2f2"/>
+<!-- columns frame -->
+<g data-in="0">
+<rect x="25" y="25" width="330" height="490" rx="24" fill="#fff" stroke="#b91c1c" stroke-width="3"/>
+<text x="190" y="72" font-size="46" text-anchor="middle" dominant-baseline="central">🧍</text>
+<text x="190" y="128" font-size="26" fill="#991b1b" text-anchor="middle" font-weight="800">Einzelfolgen</text>
+<text x="190" y="156" font-size="17" fill="#991b1b" text-anchor="middle" font-weight="700">treffen den Süchtigen selbst</text>
+<rect x="375" y="25" width="560" height="490" rx="24" fill="#fff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="655" y="72" font-size="46" text-anchor="middle" dominant-baseline="central">👨‍👩‍👧‍👦</text>
+<text x="655" y="128" font-size="26" fill="#1e3a8a" text-anchor="middle" font-weight="800">Gesellschaftsfolgen</text>
+<text x="655" y="156" font-size="17" fill="#1e3a8a" text-anchor="middle" font-weight="700">treffen andere Menschen</text>
+</g>
+<g data-in="1">
+<g class="pop" style="transition-delay:4s"><rect x="45.0" y="185.0" width="290.0" height="54.0" rx="27.0" fill="#fee2e2"/><text x="190.0" y="219.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">🫀 Organe sterben ab</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="45.0" y="255.0" width="290.0" height="54.0" rx="27.0" fill="#fee2e2"/><text x="190.0" y="288.48" text-anchor="middle" font-size="18.0" font-weight="800" fill="#7f1d1d">☠️ Schäden bis zum Tod</text></g>
+<g class="pop" style="transition-delay:13s"><rect x="45.0" y="325.0" width="290.0" height="54.0" rx="27.0" fill="#fee2e2"/><text x="190.0" y="358.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#7f1d1d">😰 psychische Probleme</text></g>
+</g>
+<g data-in="2">
+<g class="pop" style="transition-delay:3s"><rect x="395.0" y="185.0" width="255.0" height="54.0" rx="27.0" fill="#dbeafe"/><text x="522.5" y="219.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#1e3a8a">🚬 Passivrauchen</text></g>
+<g class="pop" style="transition-delay:8s"><rect x="660.0" y="185.0" width="255.0" height="54.0" rx="27.0" fill="#dbeafe"/><text x="787.5" y="218.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#1e3a8a">😡 Aggressivität, Gewalt</text></g>
+<g class="pop" style="transition-delay:12s"><rect x="395.0" y="255.0" width="255.0" height="54.0" rx="27.0" fill="#dbeafe"/><text x="522.5" y="289.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#1e3a8a">🚗 Straßenverkehr</text></g>
+<g class="pop" style="transition-delay:15s"><rect x="660.0" y="255.0" width="255.0" height="54.0" rx="27.0" fill="#dbeafe"/><text x="787.5" y="288.48" text-anchor="middle" font-size="18.0" font-weight="800" fill="#1e3a8a">🚌 Personen-Transport</text></g>
+</g>
+<g data-in="3">
+<g class="pop" style="transition-delay:1s"><rect x="395.0" y="325.0" width="255.0" height="54.0" rx="27.0" fill="#dbeafe"/><text x="522.5" y="358.48" text-anchor="middle" font-size="18.0" font-weight="800" fill="#1e3a8a">💔 Probleme in der Familie</text></g>
+<g class="pop" style="transition-delay:8s"><rect x="660.0" y="325.0" width="255.0" height="54.0" rx="27.0" fill="#dbeafe"/><text x="787.5" y="358.48" text-anchor="middle" font-size="18.0" font-weight="800" fill="#1e3a8a">🙈 Vernachlässigung</text></g>
+<g class="pop" style="transition-delay:12s"><rect x="395.0" y="395.0" width="255.0" height="54.0" rx="27.0" fill="#dbeafe"/><text x="522.5" y="428.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#1e3a8a">👎 schlechtes Vorbild</text></g>
+</g>
+<g data-in="4">
+<g class="pop" style="transition-delay:1s"><rect x="660.0" y="395.0" width="255.0" height="54.0" rx="27.0" fill="#1d4ed8"/><text x="787.5" y="429.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#fff">💶 hohe Kosten</text></g>
+</g>
+<g data-in="5">
+<rect x="150" y="456" width="660" height="66" rx="22" fill="#fde047" stroke="#a16207" stroke-width="3" class="pop"/>
+<text x="480" y="482" font-size="22" fill="#713f12" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:1s">Trick: Wen trifft es?</text>
+<text x="480" y="508" font-size="18" fill="#713f12" text-anchor="middle" font-weight="700" class="pop" style="transition-delay:4s">mich selbst = Einzelfolge · andere = Gesellschaftsfolge</text>
+</g>
+</svg>
+</template>
+<template id="scene-k5"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m-k5-15803d" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker></defs>
+<rect width="960" height="540" fill="#f0fdf4"/>
+<!-- step 0: definition and status -->
+<g data-in="0" data-out="1">
+<text x="480" y="70" font-size="38" fill="#14532d" text-anchor="middle" font-weight="800">Legalisierung</text>
+<g class="pop" style="transition-delay:1s"><rect x="110.0" y="120.0" width="300.0" height="70.0" rx="35.0" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="260.0" y="165.08" text-anchor="middle" font-size="28.0" font-weight="800" fill="#991b1b">⛔ verboten</text></g>
+<path d="M430 155 L525 155" fill="none" stroke="#15803d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k5-15803d)" pathLength="1" class="draw" style="transition-delay:2s"/>
+<g class="pop" style="transition-delay:3s"><rect x="550.0" y="120.0" width="300.0" height="70.0" rx="35.0" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="700.0" y="165.08" text-anchor="middle" font-size="28.0" font-weight="800" fill="#166534">✅ erlaubt</text></g>
+<text x="480" y="265" font-size="26" fill="#14532d" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:5s">Cannabis in Deutschland seit April 2024:</text>
+<g class="pop" style="transition-delay:8s"><rect x="80.0" y="300.0" width="380.0" height="90.0" rx="45.0" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="270.0" y="353.64" text-anchor="middle" font-size="24.0" font-weight="800" fill="#166534">ab 18: kleine Mengen erlaubt</text></g>
+<g class="pop" style="transition-delay:11s"><rect x="500.0" y="300.0" width="380.0" height="90.0" rx="45.0" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="690.0" y="353.64" text-anchor="middle" font-size="24.0" font-weight="800" fill="#991b1b">unter 18: verboten</text></g>
+<text x="480" y="460" font-size="24" fill="#14532d" text-anchor="middle" font-weight="700" class="pop" style="transition-delay:14s">Richtig oder falsch? Darüber wird gestritten.</text>
+</g>
+<!-- steps 1-3: pro / contra -->
+<g data-in="1" data-out="4">
+<rect x="25" y="25" width="445" height="490" rx="24" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/>
+<text x="247" y="78" font-size="32" fill="#166534" text-anchor="middle" font-weight="800">👍 Pro</text>
+<g class="pop" style="transition-delay:3s"><rect x="50.0" y="110.0" width="395.0" height="56.0" rx="28.0" fill="#fff"/><text x="247.5" y="145.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#14532d">weniger Schwarzmarkt</text></g>
+<g class="pop" style="transition-delay:8s"><rect x="50.0" y="182.0" width="395.0" height="56.0" rx="28.0" fill="#fff"/><text x="247.5" y="217.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#14532d">kontrollierte Qualität</text></g>
+<g class="pop" style="transition-delay:13s"><rect x="50.0" y="254.0" width="395.0" height="56.0" rx="28.0" fill="#fff"/><text x="247.5" y="288.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#14532d">Polizei und Gerichte entlastet</text></g>
+<g class="pop" style="transition-delay:16s"><rect x="50.0" y="326.0" width="395.0" height="56.0" rx="28.0" fill="#fff"/><text x="247.5" y="361.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#14532d">Alkohol ist auch erlaubt</text></g>
+</g>
+<g data-in="2" data-out="4">
+<rect x="490" y="25" width="445" height="490" rx="24" fill="#fee2e2" stroke="#ef4444" stroke-width="3"/>
+<text x="712" y="78" font-size="32" fill="#991b1b" text-anchor="middle" font-weight="800">👎 Contra</text>
+<g class="pop" style="transition-delay:2s"><rect x="515.0" y="110.0" width="395.0" height="56.0" rx="28.0" fill="#fff"/><text x="712.5" y="144.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#7f1d1d">🧠 schadet dem jungen Gehirn</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="515.0" y="182.0" width="395.0" height="56.0" rx="28.0" fill="#fff"/><text x="712.5" y="217.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">macht abhängig</text></g>
+<g class="pop" style="transition-delay:12s"><rect x="515.0" y="254.0" width="395.0" height="56.0" rx="28.0" fill="#fff"/><text x="712.5" y="288.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#7f1d1d">wirkt harmlos, mehr fangen an</text></g>
+<g class="pop" style="transition-delay:18s"><rect x="515.0" y="326.0" width="395.0" height="56.0" rx="28.0" fill="#fff"/><text x="712.5" y="361.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">🚗 Gefahr im Straßenverkehr</text></g>
+</g>
+<g data-in="3" data-out="4">
+<rect x="140" y="400" width="680" height="100" rx="24" fill="#fde047" stroke="#a16207" stroke-width="3" class="pop"/>
+<text x="480" y="442" font-size="23" fill="#713f12" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:3s">Meinung schreiben: beide Seiten nennen,</text>
+<text x="480" y="476" font-size="23" fill="#713f12" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:6s">dann begründen: „Ich bin dafür / dagegen, weil …“</text>
+</g>
+<!-- step 4: prevention and saying no -->
+<g data-in="4" data-out="5">
+<text x="480" y="70" font-size="36" fill="#14532d" text-anchor="middle" font-weight="800">Prävention = Vorbeugung</text>
+<circle class="pop" style="transition-delay:9s" cx="480" cy="250" r="110" fill="#dc2626"/>
+<text x="480" y="272" font-size="64" fill="#fff" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:9.5s">NEIN</text>
+<g class="pop" style="transition-delay:12s"><rect x="60.0" y="400.0" width="260.0" height="60.0" rx="30.0" fill="#fff" stroke="#22c55e" stroke-width="2"/><text x="190.0" y="437.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#14532d">klar und ruhig</text></g>
+<g class="pop" style="transition-delay:14s"><rect x="350.0" y="400.0" width="260.0" height="60.0" rx="30.0" fill="#fff" stroke="#22c55e" stroke-width="2"/><text x="480.0" y="437.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#14532d">ohne Erklärung</text></g>
+<g class="pop" style="transition-delay:17s"><rect x="640.0" y="400.0" width="260.0" height="60.0" rx="30.0" fill="#fff" stroke="#22c55e" stroke-width="2"/><text x="770.0" y="437.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#14532d">Nein wiederholen</text></g>
+</g>
+<!-- step 5: help -->
+<g data-in="5">
+<text x="480" y="70" font-size="36" fill="#14532d" text-anchor="middle" font-weight="800">Hilfe holen ist stark 💪</text>
+<g class="pop" style="transition-delay:5s"><rect x="40" y="130" width="200" height="170" rx="20" fill="#fff" stroke="#22c55e" stroke-width="3"/><text x="140" y="195" font-size="64" text-anchor="middle" dominant-baseline="central">👨‍👩‍👦</text><text x="140" y="275" font-size="22" fill="#0f172a" text-anchor="middle" font-weight="800">Eltern</text></g>
+<g class="pop" style="transition-delay:7s"><rect x="265" y="130" width="200" height="170" rx="20" fill="#fff" stroke="#22c55e" stroke-width="3"/><text x="365" y="195" font-size="64" text-anchor="middle" dominant-baseline="central">👩‍🏫</text><text x="365" y="275" font-size="22" fill="#0f172a" text-anchor="middle" font-weight="800">Lehrer</text></g>
+<g class="pop" style="transition-delay:11s"><rect x="490" y="130" width="200" height="170" rx="20" fill="#fff" stroke="#22c55e" stroke-width="3"/><text x="590" y="195" font-size="64" text-anchor="middle" dominant-baseline="central">🩺</text><text x="590" y="275" font-size="22" fill="#0f172a" text-anchor="middle" font-weight="800">Arzt</text></g>
+<g class="pop" style="transition-delay:13s"><rect x="715" y="130" width="200" height="170" rx="20" fill="#fff" stroke="#22c55e" stroke-width="3"/><text x="815" y="195" font-size="64" text-anchor="middle" dominant-baseline="central">🤝</text><text x="815" y="275" font-size="20" fill="#0f172a" text-anchor="middle" font-weight="800">Suchtberatung</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="230.0" y="350.0" width="500.0" height="60.0" rx="30.0" fill="#dcfce7"/><text x="480.0" y="387.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#166534">Schulsozialarbeiter, Vertrauensperson</text></g>
+</g>
+</svg>
+</template></div>
+<script>
+const DATA = {"meta": {"kicker": "Ethik · Klasse 7 · Klassenarbeits-Training", "title": "Klar im Kopf: Sucht und Drogen", "lead": "Was ist Sucht? Welche Drogen sind legal, welche verboten? Warum greifen Jugendliche zu Drogen, und was sind die Folgen? In fünf kurzen Kapiteln gehst du alle Themen von deinem Themenzettel durch. Plane etwa 40 Minuten ein.", "howto": "<b>So funktioniert's:<\/b> Jedes Kapitel hat einen kurzen Text, eine Erklär-Animation mit Sprecherin (Ton an! 🔊), ein Quiz und einen Klassenarbeits-Check mit Musterantwort. Für jede richtige Antwort und jede fertige Animation bekommst du ⭐. Am Ende wartet ein Abschlusstest mit Urkunde.<br><br><b>Achte auf die Aufgabenwörter:<\/b> <i>Nenne<\/i> = aufzählen ohne Erklärung. <i>Erkläre<\/i> = sagen, was etwas bedeutet und <u>warum<\/u> es so ist, am besten mit Beispiel. <i>Begründe<\/i> = Gründe für eine Meinung nennen."}, "chapters": [{"id": "k1", "title": "Was ist Sucht?", "emoji": "🔁", "color": "#7c3aed", "bg": "#ede9fe", "badge": "🧠", "badgeName": "Sucht-Erklärer", "recap": "<ul><li><b>Sucht<\/b> = Abhängigkeit von etwas. Man macht es immer wieder, es wird zur Routine, man kann nicht mehr darauf verzichten und vernachlässigt wichtige Sachen.<\/li><li><b>Stoffgebunden:<\/b> süchtig nach einem Stoff (Alkohol, Nikotin, Cannabis, Kokain, Tabletten).<\/li><li><b>Nicht stoffgebunden:<\/b> süchtig nach einer Handlung (Spielen, Internet, Kaufen, Sport, Magersucht).<\/li><li><b>Anzeichen:<\/b> starker Zwang, Kontrollverlust, Entzugserscheinungen, anderes wird vernachlässigt, man macht trotz Schäden weiter.<\/li><li>Sucht ist eine <b>Krankheit<\/b>. Man braucht Hilfe von Arzt oder Therapeut.<\/li><\/ul>", "blocks": [{"type": "text", "title": "Süchtig sein: Wenn man nicht mehr aufhören kann", "html": "<p class='lead'>In deinem Heft steht: <b>Sucht ist die Abhängigkeit von etwas. Man macht es immer wieder. Man vernachlässigt wichtige Sachen.<\/b> Auf deinem Themenzettel hast du ergänzt: <b>Es wird zur Routine.<\/b><\/p><p>Im Buch steht es so: Süchtig oder abhängig sein bedeutet, dass man <b>nicht darauf verzichten kann<\/b>, bestimmte Stoffe regelmäßig zu nehmen oder bestimmte Dinge unkontrollierbar häufig zu tun.<\/p><div class='vocab'><div><b>stoffgebundene Abhängigkeit<\/b>Sucht nach einem Stoff (einer Substanz), z. B. Alkohol, Nikotin, Cannabis, Kokain<\/div><div><b>nicht stoffgebundene Abhängigkeit<\/b>Sucht nach einer Handlung, z. B. Computerspielen, Internet, Einkaufen<\/div><div><b>Verhaltenssucht<\/b>ein Verhalten ist zur Sucht geworden, anderes Wort für nicht stoffgebundene Sucht<\/div><div><b>Entzugserscheinungen<\/b>Beschwerden, wenn man eine Droge lange genommen hat und sie plötzlich nicht mehr nimmt<\/div><div><b>Symptom<\/b>Beschwerde, die zu einer bestimmten Krankheit gehört<\/div><\/div><div class='box merke'>Abhängigkeit ist eine <b>Krankheit<\/b>. Wie andere Krankheiten muss sie von einem Arzt oder Therapeuten behandelt werden.<\/div>"}, {"type": "video", "title": "Sucht erklärt: Stoff oder Handlung?", "scene": "k1", "clips": [{"t": "Fangen wir mit der wichtigsten Frage an: Was ist Sucht? Sucht bedeutet Abhängigkeit von etwas. Man macht es immer wieder. Es wird zur Routine, und man kann nicht mehr darauf verzichten.", "src": "audio/k1_00_61b8836a.mp3", "dur": 11.05}, {"t": "Dabei bleibt anderes auf der Strecke. Wer süchtig ist, vernachlässigt wichtige Sachen: Freunde, Schule, Hobbys oder die Familie. Die Sucht bestimmt immer mehr den ganzen Tag.", "src": "audio/k1_01_f1a6100b.mp3", "dur": 12.03}, {"t": "Experten unterscheiden zwei Arten. Die erste ist die stoffgebundene Abhängigkeit. Hier ist man süchtig nach einem Stoff, den man zu sich nimmt. Beispiele sind Alkohol, Nikotin in Zigaretten, Cannabis, Kokain oder Tabletten.", "src": "audio/k1_02_982d9d18.mp3", "dur": 13.51}, {"t": "Die zweite Art ist die nicht stoffgebundene Abhängigkeit. Hier ist man süchtig nach einer Handlung, also nach etwas, das man tut. Beispiele sind Computerspielen, Internet, Einkaufen oder Sport. Man nennt das auch Verhaltenssucht.", "src": "audio/k1_03_22e573ff.mp3", "dur": 13.84}, {"t": "Auch Magersucht zählt für viele Wissenschaftler dazu. Sie beginnt oft mit einer normalen Diät und entwickelt sich schleichend. Die Betroffenen fühlen sich immer noch zu dick, obwohl sie schon sehr dünn sind. Essen und Nichtessen bestimmen ihr ganzes Denken.", "src": "audio/k1_04_353527d6.mp3", "dur": 14.35}, {"t": "Merke dir für die Arbeit: Stoffgebunden heißt Sucht nach einem Stoff. Nicht stoffgebunden heißt Sucht nach einer Handlung. Und in beiden Fällen gilt: Sucht ist eine Krankheit, bei der man Hilfe braucht.", "src": "audio/k1_05_75ed2962.mp3", "dur": 11.89}]}, {"type": "quiz", "title": "Quiz: Sucht erklären", "questions": [{"q": "Welche Erklärung von Sucht passt am besten?", "o": ["Abhängigkeit von etwas: Man macht es immer wieder und vernachlässigt wichtige Sachen", "Etwas einmal aus Neugier ausprobieren", "Etwas sehr gern mögen, aber jederzeit aufhören können", "Eine Erkältung, die nach einer Woche vorbei ist"], "a": 0, "e": "Sucht = Abhängigkeit. Es wird zur Routine, man kann nicht verzichten, und anderes wird vernachlässigt."}, {"q": "Was bedeutet <u>stoffgebundene<\/u> Abhängigkeit?", "o": ["Man ist süchtig nach einem Stoff, z. B. Alkohol oder Nikotin", "Man ist süchtig nach einer Handlung, z. B. Spielen", "Man ist süchtig nach Kleidung aus Stoff", "Man ist nur ein bisschen süchtig"], "a": 0, "e": "Stoffgebunden = Sucht nach einer Substanz, die man zu sich nimmt."}, {"q": "Welche Reihe enthält <u>nur nicht stoffgebundene<\/u> Süchte?", "o": ["Spielsucht, Internetsucht, Kaufsucht", "Alkohol, Nikotin, Cannabis", "Kokain, Spielsucht, Tabletten", "Koffein, Zigaretten, Magersucht"], "a": 0, "e": "Spielen, Internet und Kaufen sind Handlungen. Alkohol, Nikotin, Cannabis, Kokain, Tabletten und Koffein sind Stoffe."}, {"q": "Woran erkennt man eine Abhängigkeit <u>nicht<\/u>?", "o": ["Man kann problemlos wochenlang darauf verzichten", "Man hat einen starken Zwang, es zu tun", "Man kann den Konsum nicht mehr kontrollieren", "Man vernachlässigt andere Interessen"], "a": 0, "e": "Wer leicht verzichten kann, ist nicht abhängig. Zwang, Kontrollverlust und Vernachlässigung sind typische Anzeichen."}]}, {"type": "fact", "title": "Klassenarbeits-Check: Sucht erklären", "html": "<div class='box tipp'><b>Aufgabe:<\/b> „Erkläre, was Sucht ist.“<br><br><b>Musterantwort:<\/b> Sucht ist die Abhängigkeit von etwas. Man macht es immer wieder, es wird zur Routine, und man kann nicht mehr darauf verzichten. Dabei vernachlässigt man wichtige Sachen wie Freunde, Schule oder Familie. Sucht ist eine Krankheit, die behandelt werden muss.<\/div><div class='box tipp'><b>Aufgabe:<\/b> „Erkläre den Unterschied zwischen stoffgebundener und nicht stoffgebundener Abhängigkeit und nenne Beispiele.“<br><br><b>Musterantwort:<\/b> Bei der <b>stoffgebundenen<\/b> Abhängigkeit ist man süchtig nach einem Stoff, den man zu sich nimmt. Beispiele: Alkohol, Nikotin, Cannabis, Kokain, Tabletten. Bei der <b>nicht stoffgebundenen<\/b> Abhängigkeit ist man süchtig nach einer Handlung. Beispiele: Spielsucht, Internetsucht, Kaufsucht, Sportsucht, Magersucht.<\/div><div class='box merke'><b>Aus deinem Heft:<\/b> Anna, 16 Jahre, ist magersüchtig. Typisch ist die <b>zwanghafte Selbstkontrolle<\/b> mit einem strikten Essensplan (morgens Obst, mittags Kohlenhydrate, abends fasten). Sie musste in eine Klinik.<\/div>"}]}, {"id": "k2", "title": "Legale und illegale Drogen", "emoji": "⚖️", "color": "#0369a1", "bg": "#e0f2fe", "badge": "⚖️", "badgeName": "Gesetzes-Kenner", "recap": "<ul><li><b>Legale Drogen:<\/b> Herstellung, Handel, Besitz und Konsum sind erlaubt, zum Teil mit Altersbeschränkung. Beispiele: Alkohol, Nikotin (Tabak), Koffein, Medikamente, Schnüffelstoffe.<\/li><li><b>Illegale Drogen:<\/b> fallen unter das Betäubungsmittelgesetz und sind verboten. Beispiele: Kokain, Ecstasy, LSD, Speed, Crack, Magic Mushrooms. Es drohen Geldstrafen oder Gefängnis.<\/li><li><b>Legal ist nicht harmlos:<\/b> Auch Alkohol und Nikotin machen abhängig.<\/li><li><b>Legal Highs:<\/b> künstliche Drogen, die als Kräutermischung oder Badesalz getarnt verkauft werden. Der Name täuscht: gefährlich und verboten.<\/li><li><b>Cannabis:<\/b> Sonderfall, siehe Kapitel 5.<\/li><\/ul>", "blocks": [{"type": "text", "title": "Erlaubt oder verboten?", "html": "<p class='lead'>Drogen sind Stoffe, die einen Rausch auslösen können. Manche sind in Deutschland erlaubt, andere verboten.<\/p><div class='vocab'><div><b>legal<\/b>vom Gesetz erlaubt<\/div><div><b>illegal<\/b>vom Gesetz verboten<\/div><div><b>Konsum<\/b>Verbrauch, Nutzung<\/div><div><b>Betäubungsmittelgesetz<\/b>das Gesetz, das illegale Drogen verbietet<\/div><\/div><table class='t'><tr><th>Legale Drogen<\/th><th>Illegale Drogen<\/th><\/tr><tr><td>Alkohol<\/td><td>Kokain, Crack<\/td><\/tr><tr><td>Nikotin (Tabak, Zigaretten)<\/td><td>Ecstasy<\/td><\/tr><tr><td>Koffein (Kaffee)<\/td><td>Amphetamine (Speed)<\/td><\/tr><tr><td>Medikamente (Tabletten)<\/td><td>LSD<\/td><\/tr><tr><td>Schnüffelstoffe (Lack, Klebstoff)<\/td><td>Magic Mushrooms (Pilze)<\/td><\/tr><\/table><div class='box merke'><b>Altersgrenzen in Deutschland:<\/b> Bier und Wein ab 16 Jahren, Schnaps ab 18 Jahren, Zigaretten und Tabak ab 18 Jahren.<\/div><p><b>Und Cannabis?<\/b> Im Buch steht Cannabis noch bei den illegalen Drogen. Seit 2024 gilt ein neues Gesetz: Für Erwachsene ist es begrenzt erlaubt, für alle unter 18 bleibt es verboten. Mehr dazu in Kapitel 5.<\/p>"}, {"type": "video", "title": "Legal, illegal und die Falle Legal Highs", "scene": "k2", "clips": [{"t": "Drogen kann man in zwei Gruppen einteilen. Legale Drogen sind Stoffe, bei denen Herstellung, Handel und Besitz erlaubt sind. Auch der Konsum ist erlaubt. Dazu gehören Alkohol, Nikotin, Koffein, Medikamente und Schnüffelstoffe.", "src": "audio/k2_00_d7cfc86b.mp3", "dur": 13.75}, {"t": "Aber Achtung: Für manche legalen Drogen gibt es eine Altersbeschränkung. Bier und Wein gibt es erst ab 16 Jahren. Schnaps, Zigaretten und Tabak sind erst ab 18 Jahren erlaubt.", "src": "audio/k2_01_1c70a86c.mp3", "dur": 10.91}, {"t": "Illegale Drogen sind Stoffe, die unter das Betäubungsmittelgesetz fallen. Sie sind verboten. Beispiele sind Kokain, Ecstasy, Speed, LSD und Magic Mushrooms. Wer sie besitzt, verkauft, herstellt oder anbaut, muss mit einer Geldstrafe rechnen, in schweren Fällen sogar mit Gefängnis.", "src": "audio/k2_02_1c91496a.mp3", "dur": 18.85}, {"t": "Ganz wichtig: Legal heißt nicht harmlos. Alkohol und Nikotin sind erlaubt, machen aber trotzdem abhängig und krank. Legal bedeutet nur, dass das Gesetz es nicht verbietet.", "src": "audio/k2_03_287b0c93.mp3", "dur": 10.91}, {"t": "Und was sind Legal Highs? Das sind künstlich hergestellte Drogen. Sie werden getarnt verkauft, zum Beispiel als Kräutermischung, Badesalz oder Lufterfrischer. Der Name klingt erlaubt und harmlos. Beides stimmt nicht.", "src": "audio/k2_04_6c8acab1.mp3", "dur": 13.98}, {"t": "Niemand weiß genau, was in einem Legal High steckt und wie stark es wirkt. Deshalb sind sie besonders gefährlich. Es kann zu Herzrasen, Angst, Bewusstlosigkeit und sogar zum Tod kommen. Seit 2016 sind diese Stoffe in Deutschland durch ein eigenes Gesetz verboten.", "src": "audio/k2_05_6c56bf75.mp3", "dur": 15.88}]}, {"type": "quiz", "title": "Quiz: Legal oder illegal?", "questions": [{"q": "Welche Reihe enthält <u>nur legale<\/u> Drogen?", "o": ["Alkohol, Nikotin, Koffein", "Kokain, Ecstasy, LSD", "Alkohol, Kokain, Koffein", "Speed, Nikotin, Magic Mushrooms"], "a": 0, "e": "Alkohol, Nikotin und Koffein sind legal. Kokain, Ecstasy, LSD, Speed und Magic Mushrooms sind illegal."}, {"q": "Welches Gesetz verbietet illegale Drogen?", "o": ["Das Betäubungsmittelgesetz", "Das Grundgesetz", "Die Straßenverkehrsordnung", "Das Schulgesetz"], "a": 0, "e": "Illegale Drogen fallen unter das Betäubungsmittelgesetz."}, {"q": "Was stimmt über legale Drogen?", "o": ["Sie sind erlaubt, können aber trotzdem abhängig und krank machen", "Sie sind erlaubt und deshalb harmlos", "Sie sind für jedes Alter erlaubt", "Sie machen nie süchtig"], "a": 0, "e": "Legal heißt nur: nicht verboten. Alkohol und Nikotin machen abhängig, und es gibt Altersgrenzen."}, {"q": "Was sind Legal Highs?", "o": ["Künstliche Drogen, die getarnt als Kräutermischung oder Badesalz verkauft werden", "Erlaubte und harmlose Kräutertees", "Ein anderes Wort für Alkohol und Zigaretten", "Medikamente vom Arzt gegen Kopfschmerzen"], "a": 0, "e": "Der Name täuscht. Legal Highs sind gefährlich, weil niemand weiß, was drin ist, und sie sind verboten."}]}, {"type": "fact", "title": "Klassenarbeits-Check: Drogen nennen", "html": "<div class='box tipp'><b>Aufgabe:<\/b> „Nenne drei legale und drei illegale Drogen.“<br><br><b>Antwort:<\/b><br>Legal: Alkohol, Nikotin (Zigaretten), Koffein. Auch möglich: Medikamente, Schnüffelstoffe.<br>Illegal: Kokain, Ecstasy, LSD. Auch möglich: Speed, Crack, Magic Mushrooms.<\/div><div class='box tipp'><b>Aufgabe:<\/b> „Erkläre, was Legal Highs sind.“<br><br><b>Musterantwort:<\/b> Legal Highs sind künstlich hergestellte Drogen. Sie werden getarnt als Kräutermischung, Badesalz oder Lufterfrischer verkauft. Der Name klingt erlaubt und harmlos, aber das stimmt nicht. Man weiß nicht, was drin ist und wie stark sie wirken. Deshalb sind sie sehr gefährlich, und sie sind in Deutschland verboten.<\/div><div class='box wow'>Zu Legal Highs stand in deinem Heft und auf den Buchseiten nichts. Wenn ihr im Unterricht etwas anderes aufgeschrieben habt, gilt das aus dem Unterricht.<\/div>"}]}, {"id": "k3", "title": "Warum nehmen Jugendliche Drogen?", "emoji": "🤔", "color": "#c2410c", "bg": "#ffedd5", "badge": "🔍", "badgeName": "Gründe-Finder", "recap": "<ul><li><b>Gründe von außen:<\/b> Gruppenzwang, cool sein wollen, Freunde oder Familie machen es vor, Mobbing.<\/li><li><b>Gründe von innen:<\/b> Neugierde, Langeweile, Spaß, Genuss, Entspannung.<\/li><li><b>Probleme:<\/b> Überforderung, Trauer, Einsamkeit, Depression, Schuldgefühle, Unzufriedenheit mit sich selbst, wenig Selbstvertrauen.<\/li><li><b>Alkohol<\/b> ist besonders gefährlich, weil er immer verfügbar ist und für viele normal ist. Die Abhängigkeit entsteht schleichend.<\/li><li><b>Binge-Drinking<\/b> (Komasaufen) = so viel Alkohol wie möglich trinken, um schnell betrunken zu werden.<\/li><\/ul>", "blocks": [{"type": "text", "title": "Wieso konsumieren Menschen Drogen?", "html": "<p class='lead'>In deinem Heft hast du eine lange Liste mit Gründen. Du musst nicht alle auswendig können. Merke dir <b>drei Gruppen<\/b>, dann fallen dir die Gründe von selbst ein.<\/p><table class='t'><tr><th>👥 Andere Menschen<\/th><th>🎉 Das Gefühl<\/th><th>😔 Probleme<\/th><\/tr><tr><td>Gruppenzwang<\/td><td>Neugierde<\/td><td>Überforderung<\/td><\/tr><tr><td>um cool zu sein<\/td><td>Langeweile<\/td><td>Trauer, Einsamkeit<\/td><\/tr><tr><td>Freunde, Familie<\/td><td>Spaß, Genuss<\/td><td>Depression, Schuldgefühle<\/td><\/tr><tr><td>man wird gemobbt<\/td><td>Entspannung<\/td><td>Unzufriedenheit mit sich selbst<\/td><\/tr><\/table><p><b>Warum ist Alkohol für Minderjährige attraktiv?<\/b> Dein Hefteintrag: wegen Familie, Freunden oder Empfehlungen, und weil man wissen will, wie es sich anfühlt, betrunken zu sein.<\/p><div class='vocab'><div><b>Binge-Drinking<\/b>„Komasaufen“: so viel Alkohol wie möglich trinken, um schnell betrunken zu werden<\/div><div><b>Gruppenzwang<\/b>man macht mit, weil die anderen es tun und man dazugehören will<\/div><\/div>"}, {"type": "video", "title": "Drei Gruppen von Gründen", "scene": "k3", "clips": [{"t": "Warum greifen Jugendliche zu Drogen? Es gibt viele Gründe. Am besten sortierst du sie in drei Gruppen. Die erste Gruppe: andere Menschen. Dazu gehört der Gruppenzwang. Man will dazugehören und cool sein. Oder Freunde und Familie machen es vor.", "src": "audio/k3_00_babb260b.mp3", "dur": 15.37}, {"t": "Die zweite Gruppe: das Gefühl. Viele probieren aus Neugierde. Sie wollen wissen, wie es sich anfühlt. Andere nehmen Drogen aus Langeweile, zum Spaß, als Genuss oder zur Entspannung.", "src": "audio/k3_01_cc4f8448.mp3", "dur": 12.82}, {"t": "Die dritte Gruppe: Probleme. Manche Menschen sind überfordert, traurig oder einsam. Andere sind unzufrieden mit sich selbst, haben wenig Selbstvertrauen oder werden gemobbt. Sie hoffen, dass die Droge die Sorgen wegmacht.", "src": "audio/k3_02_008149a1.mp3", "dur": 13.56}, {"t": "Das funktioniert aber nur ganz kurz. Die Probleme sind danach noch da, und es kommt ein neues dazu: die Sucht. Denk an die Karikatur aus dem Buch. Ein Junge sitzt traurig in einer Bierflasche gefangen. Er kommt aus dem Alkoholkonsum nicht mehr heraus.", "src": "audio/k3_03_517f9df0.mp3", "dur": 16.35}, {"t": "Bei Alkohol ist die Gefahr besonders hoch. Er ist immer verfügbar, und für viele Menschen ist Trinken ganz normal. Die Abhängigkeit entwickelt sich schleichend, also langsam und fast unbemerkt, über eine lange Zeit.", "src": "audio/k3_04_80ce5dc0.mp3", "dur": 12.07}, {"t": "Ein Begriff aus dem Buch ist Binge-Drinking, auf Deutsch Komasaufen. Dabei trinken Jugendliche so viel Alkohol wie möglich, um schnell betrunken zu werden. Das macht aggressiv und leichtsinnig, zum Beispiel im Straßenverkehr.", "src": "audio/k3_05_44d1480f.mp3", "dur": 13.05}]}, {"type": "quiz", "title": "Quiz: Gründe", "questions": [{"q": "Was bedeutet Gruppenzwang?", "o": ["Man macht mit, weil die anderen es tun und man dazugehören will", "Man wird von der Polizei gezwungen", "Man muss in der Schule Gruppenarbeit machen", "Man will lieber allein sein"], "a": 0, "e": "Gruppenzwang: Die Clique trinkt oder raucht, und man traut sich nicht, Nein zu sagen."}, {"q": "Welcher Grund gehört zur Gruppe „Probleme“?", "o": ["Einsamkeit", "Neugierde", "Genuss", "Spaß"], "a": 0, "e": "Einsamkeit, Trauer, Überforderung, Depression und Schuldgefühle sind Probleme, die Menschen mit Drogen wegmachen wollen."}, {"q": "Warum ist die Gefahr, von Alkohol abhängig zu werden, besonders hoch?", "o": ["Er ist immer verfügbar, und Trinken ist für viele ganz normal", "Er ist verboten und deshalb spannend", "Er ist sehr teuer", "Man bekommt ihn nur in der Apotheke"], "a": 0, "e": "Alkohol gibt es überall, und er ist in der Bevölkerung weit verbreitet. Die Abhängigkeit entsteht schleichend."}, {"q": "Was ist Binge-Drinking?", "o": ["So viel Alkohol wie möglich trinken, um schnell betrunken zu werden", "Jeden Abend ein Glas Saft trinken", "Alkohol nur probieren und dann aufhören", "Ein Energydrink ohne Alkohol"], "a": 0, "e": "Binge-Drinking heißt auf Deutsch Besäufnis oder Komasaufen."}]}, {"type": "fact", "title": "Klassenarbeits-Check: Gründe nennen", "html": "<div class='box tipp'><b>Aufgabe:<\/b> „Nenne Gründe, warum Jugendliche Drogen nehmen.“<br><br><b>Antwort (mindestens fünf, Stichpunkte reichen):<\/b><ul><li>Gruppenzwang, um cool zu sein<\/li><li>Neugierde<\/li><li>Langeweile, Spaß<\/li><li>Entspannung<\/li><li>Probleme wie Überforderung, Trauer, Einsamkeit<\/li><li>Unzufriedenheit mit sich selbst, wenig Selbstvertrauen, Mobbing<\/li><\/ul><\/div><div class='box tipp'><b>Aufgabe:<\/b> „Beschreibe die Karikatur mit dem Jungen in der Flasche.“<br><br><b>Musterantwort:<\/b> Ein Junge sitzt zusammengekauert in einer Bierflasche. Er ist traurig und deprimiert. Die Karikatur zeigt: Alkohol macht Minderjährigen Probleme. Der Junge ist im Alkohol gefangen und kommt aus dem Konsum nicht mehr heraus.<\/div><div class='box wow'>Im Jahr 2009 mussten in Deutschland <b>26 400 Kinder und Jugendliche<\/b> wegen Alkoholmissbrauchs im Krankenhaus behandelt werden.<\/div>"}]}, {"id": "k4", "title": "Folgen für Einzelne und Gesellschaft", "emoji": "💥", "color": "#b91c1c", "bg": "#fee2e2", "badge": "🛡️", "badgeName": "Folgen-Checker", "recap": "<ul><li><b>Folgen für den Einzelnen:<\/b> Organe werden geschädigt oder sterben ab (z. B. Leber, Herz), körperliche Schäden bis zum Tod, psychische Probleme.<\/li><li><b>Folgen für die Gesellschaft<\/b> (also für alle anderen): Passivrauchen, Gefahr durch Aggressivität, Gewalt und Unfälle im Straßenverkehr, hohe Kosten, Probleme in der Familie (Vertrauensbruch, Gewalt, Kontaktverlust), Vernachlässigung von Mitmenschen und Arbeit, schlechtes Vorbild.<\/li><li><b>Trick:<\/b> Einzelfolgen treffen den Süchtigen selbst. Gesellschaftsfolgen treffen andere Menschen.<\/li><\/ul>", "blocks": [{"type": "text", "title": "Wen trifft es?", "html": "<p class='lead'>Sucht schadet nicht nur dem Menschen, der süchtig ist. Sie trifft auch seine Familie, Freunde und alle anderen. In deinem Heft hast du zwei Spalten.<\/p><table class='t'><tr><th>🧍 Einzelfolgen<\/th><th>👨‍👩‍👧‍👦 Gesellschaftsfolgen<\/th><\/tr><tr><td>Organe sterben ab<\/td><td>Passivrauchen<\/td><\/tr><tr><td>körperliche Schäden bis zum Tod<\/td><td>Gefahr: Aggressivität, Gewalt, Straßenverkehr<\/td><\/tr><tr><td>psychische Probleme<\/td><td>hohe Kosten<\/td><\/tr><tr><td><\/td><td>Probleme in der Familie: Vertrauensbruch, Gewalt, Kontaktverlust<\/td><\/tr><tr><td><\/td><td>Vernachlässigung von Mitmenschen und Arbeit<\/td><\/tr><tr><td><\/td><td>Verantwortung beim Transport von Personen<\/td><\/tr><tr><td><\/td><td>Vorbildfunktion, Prostitution<\/td><\/tr><\/table><div class='vocab'><div><b>Gesellschaft<\/b>alle Menschen, die zusammenleben: Familie, Nachbarn, Stadt, Land<\/div><div><b>psychisch<\/b>seelisch, das betrifft Gefühle und Gedanken<\/div><div><b>Passivrauchen<\/b>man raucht nicht selbst, atmet aber den Rauch von anderen ein<\/div><\/div>"}, {"type": "video", "title": "Folgen: für mich und für alle anderen", "scene": "k4", "clips": [{"t": "Drogen und Sucht haben Folgen. Wir sortieren sie in zwei Spalten. Links stehen die Folgen für den Einzelnen, also für den Menschen, der süchtig ist. Rechts stehen die Folgen für die Gesellschaft, also für alle anderen.", "src": "audio/k4_00_fc2fc75e.mp3", "dur": 12.17}, {"t": "Zuerst die Einzelfolgen. Der Körper leidet: Organe wie Leber und Herz werden geschädigt und können absterben. Es kommt zu körperlichen Schäden, im schlimmsten Fall bis zum Tod. Dazu kommen psychische Probleme, also seelische Probleme.", "src": "audio/k4_01_c06fd9c6.mp3", "dur": 14.68}, {"t": "Jetzt die Gesellschaft. Wer raucht, schadet auch den Menschen neben sich. Das nennt man Passivrauchen. Wer betrunken ist, wird schneller aggressiv und gewalttätig. Und im Straßenverkehr bringt er andere in Gefahr, besonders wenn er Personen transportiert, zum Beispiel als Busfahrer.", "src": "audio/k4_02_2b5a6c5a.mp3", "dur": 16.39}, {"t": "Auch die Familie leidet. Es gibt Streit, Vertrauensbruch, manchmal Gewalt, und der Kontakt geht verloren. Süchtige vernachlässigen ihre Mitmenschen und ihre Arbeit. Für Kinder sind sie ein schlechtes Vorbild.", "src": "audio/k4_03_0c167d4c.mp3", "dur": 13.51}, {"t": "Und es kostet viel Geld. Behandlungen im Krankenhaus, Unfälle und Menschen, die nicht mehr arbeiten können: Diese hohen Kosten zahlen am Ende alle zusammen.", "src": "audio/k4_04_ce060780.mp3", "dur": 9.15}, {"t": "Der Trick für die Arbeit: Frag dich immer, wen es trifft. Trifft es den Süchtigen selbst, ist es eine Einzelfolge. Trifft es andere Menschen, ist es eine Folge für die Gesellschaft.", "src": "audio/k4_05_4885e19d.mp3", "dur": 10.45}]}, {"type": "quiz", "title": "Quiz: Einzelfolge oder Gesellschaftsfolge?", "questions": [{"q": "Welche Folge ist eine <u>Einzelfolge<\/u>?", "o": ["Organe sterben ab", "Passivrauchen", "Hohe Kosten für alle", "Gefahr im Straßenverkehr für andere"], "a": 0, "e": "Geschädigte Organe treffen den Süchtigen selbst. Die anderen drei treffen andere Menschen."}, {"q": "Welche Folge ist eine Folge für die <u>Gesellschaft<\/u>?", "o": ["Probleme in der Familie durch Vertrauensbruch", "Psychische Probleme des Süchtigen", "Körperliche Schäden des Süchtigen", "Die Leber des Süchtigen wird krank"], "a": 0, "e": "Die Familie gehört zu den anderen Menschen, also zur Gesellschaft."}, {"q": "Was bedeutet Passivrauchen?", "o": ["Man atmet den Rauch von anderen ein, ohne selbst zu rauchen", "Man raucht nur am Wochenende", "Man raucht E-Zigaretten", "Man hat mit dem Rauchen aufgehört"], "a": 0, "e": "Passivrauchen schadet Menschen, die gar nicht selbst rauchen. Deshalb ist es eine Gesellschaftsfolge."}, {"q": "Warum ist ein betrunkener Busfahrer ein Problem für die Gesellschaft?", "o": ["Er trägt Verantwortung für die Fahrgäste und bringt sie in Gefahr", "Er schadet nur seiner eigenen Leber", "Busfahren ist langweilig", "Der Bus verbraucht dann mehr Benzin"], "a": 0, "e": "Dein Heft: „Verantwortung bei Transport von Personen“. Betrunkene überschätzen sich und achten nicht auf Verkehrsregeln."}]}, {"type": "fact", "title": "Klassenarbeits-Check: Folgen", "html": "<div class='box tipp'><b>Aufgabe:<\/b> „Nenne Folgen von Drogen für den Einzelnen und für die Gesellschaft.“<br><br><b>Antwort:<\/b><br><b>Für den Einzelnen:<\/b> Organe sterben ab, körperliche Schäden bis zum Tod, psychische Probleme.<br><b>Für die Gesellschaft:<\/b> Passivrauchen, Gefahr durch Aggressivität, Gewalt und Unfälle im Straßenverkehr, hohe Kosten, Probleme in der Familie (Vertrauensbruch, Gewalt, Kontaktverlust), Vernachlässigung von Mitmenschen und Arbeit.<\/div><div class='box merke'><b>So schreibst du es auf:<\/b> Mach zwei Überschriften oder zwei Spalten, genau wie in deinem Heft. Dann sieht die Lehrkraft sofort, dass du beide Seiten kennst.<\/div>"}]}, {"id": "k5", "title": "Cannabis-Legalisierung und Nein sagen", "emoji": "🌿", "color": "#15803d", "bg": "#dcfce7", "badge": "🗣️", "badgeName": "Argumente-Profi", "recap": "<ul><li><b>Legalisierung<\/b> = etwas, das verboten war, wird erlaubt.<\/li><li><b>Stand in Deutschland:<\/b> Seit April 2024 ist Cannabis für Erwachsene ab 18 Jahren in kleinen Mengen erlaubt. Für Kinder und Jugendliche bleibt es verboten.<\/li><li><b>Pro:<\/b> weniger Schwarzmarkt und Dealer, kontrollierte Qualität, Polizei und Gerichte werden entlastet, Erwachsene entscheiden selbst, Alkohol ist auch erlaubt.<\/li><li><b>Contra:<\/b> schadet dem Gehirn von Jugendlichen, macht abhängig, wirkt harmloser als es ist, mehr Menschen könnten kiffen, Gefahr im Straßenverkehr.<\/li><li><b>Prävention<\/b> = Vorbeugung. Nein sagen: klar, ruhig, ohne Erklärung. Hilfe: Eltern, Lehrer, Suchtberatung, Arzt.<\/li><\/ul>", "blocks": [{"type": "text", "title": "Soll Cannabis erlaubt sein?", "html": "<p class='lead'>In deinem Heft steht die Überschrift „Cannabis Legalisierung“ mit einer Pro-und-Contra-Tabelle. Die Tabelle ist noch leer. Hier sind die wichtigsten Argumente, damit du sie füllen kannst.<\/p><div class='vocab'><div><b>Legalisierung<\/b>etwas, das verboten war, wird vom Gesetz erlaubt<\/div><div><b>Pro<\/b>Argument dafür<\/div><div><b>Contra<\/b>Argument dagegen<\/div><div><b>Schwarzmarkt<\/b>verbotener Handel, z. B. durch Dealer<\/div><\/div><table class='t'><tr><th>👍 Pro (dafür)<\/th><th>👎 Contra (dagegen)<\/th><\/tr><tr><td>weniger Schwarzmarkt, Dealer verdienen weniger<\/td><td>schadet dem Gehirn, besonders bei Jugendlichen<\/td><\/tr><tr><td>kontrollierte Qualität, keine gestreckten Stoffe<\/td><td>macht abhängig<\/td><\/tr><tr><td>Polizei und Gerichte haben weniger Arbeit<\/td><td>wirkt harmlos, obwohl es das nicht ist<\/td><\/tr><tr><td>Erwachsene dürfen selbst entscheiden<\/td><td>mehr Menschen könnten anfangen zu kiffen<\/td><\/tr><tr><td>Alkohol ist auch erlaubt<\/td><td>Gefahr im Straßenverkehr<\/td><\/tr><\/table><div class='box merke'><b>Stand in Deutschland:<\/b> Seit April 2024 dürfen Erwachsene ab 18 Jahren kleine Mengen Cannabis besitzen. Für alle unter 18 bleibt es verboten.<\/div>"}, {"type": "video", "title": "Pro und Contra, und wie man Nein sagt", "scene": "k5", "clips": [{"t": "Legalisierung bedeutet: Etwas, das verboten war, wird erlaubt. In Deutschland ist Cannabis seit April 2024 für Erwachsene ab 18 Jahren in kleinen Mengen erlaubt. Für Kinder und Jugendliche bleibt es verboten. Ob das richtig ist, darüber wird viel gestritten.", "src": "audio/k5_00_742ee7da.mp3", "dur": 16.95}, {"t": "Was spricht dafür? Erstens: Der Schwarzmarkt wird kleiner, Dealer verdienen weniger. Zweitens: Die Qualität wird kontrolliert, es sind keine gefährlichen Stoffe beigemischt. Drittens: Polizei und Gerichte werden entlastet. Und viertens sagen viele: Alkohol ist ja auch erlaubt.", "src": "audio/k5_01_408f91b5.mp3", "dur": 18.3}, {"t": "Was spricht dagegen? Erstens: Cannabis schadet dem Gehirn, besonders bei Jugendlichen, weil ihr Gehirn noch wächst. Zweitens: Es kann abhängig machen. Drittens: Wenn etwas erlaubt ist, wirkt es harmlos, und mehr Menschen könnten damit anfangen. Viertens: Es ist gefährlich im Straßenverkehr.", "src": "audio/k5_02_06b1ddc6.mp3", "dur": 20.76}, {"t": "In der Arbeit sollst du vielleicht deine eigene Meinung schreiben. Dann gilt: Nenne Argumente von beiden Seiten und begründe am Schluss, was du selbst denkst. Eine falsche Meinung gibt es nicht, nur eine schlecht begründete.", "src": "audio/k5_03_99d92e82.mp3", "dur": 13.1}, {"t": "Zum Schluss noch ein Wort aus dem Buch: Prävention. Das heißt Vorbeugung. Man will verhindern, dass Menschen überhaupt süchtig werden. Dazu gehört, dass du Nein sagen kannst. Sag es klar und ruhig, eine Erklärung brauchst du nicht. Wenn jemand drängt, wiederhole dein Nein.", "src": "audio/k5_04_0923bc7b.mp3", "dur": 17.74}, {"t": "Und wenn du oder ein Freund ein Problem mit Drogen habt, holt euch Hilfe. Sprecht mit den Eltern, mit einer Lehrerin oder einem Lehrer, mit dem Schulsozialarbeiter, mit einem Arzt oder mit einer Suchtberatung. Hilfe holen ist stark.", "src": "audio/k5_05_1bae8661.mp3", "dur": 12.21}]}, {"type": "quiz", "title": "Quiz: Pro, Contra und Nein sagen", "questions": [{"q": "Was bedeutet Legalisierung?", "o": ["Etwas, das verboten war, wird erlaubt", "Etwas, das erlaubt war, wird verboten", "Etwas wird teurer gemacht", "Etwas wird nur für Kinder erlaubt"], "a": 0, "e": "Legal = erlaubt. Legalisierung = etwas erlauben, das vorher verboten war."}, {"q": "Welches ist ein <u>Pro<\/u>-Argument für die Cannabis-Legalisierung?", "o": ["Der Schwarzmarkt wird kleiner, und die Qualität wird kontrolliert", "Cannabis schadet dem Gehirn von Jugendlichen", "Cannabis kann abhängig machen", "Mehr Menschen könnten anfangen zu kiffen"], "a": 0, "e": "Weniger Schwarzmarkt und kontrollierte Qualität sprechen dafür. Die anderen drei sind Contra-Argumente."}, {"q": "Welches ist ein <u>Contra<\/u>-Argument?", "o": ["Cannabis schadet besonders dem Gehirn von Jugendlichen", "Polizei und Gerichte werden entlastet", "Erwachsene dürfen selbst entscheiden", "Dealer verdienen weniger"], "a": 0, "e": "Das Gehirn von Jugendlichen wächst noch. Deshalb ist Cannabis für sie besonders schädlich."}, {"q": "Jemand bietet dir eine Zigarette an und drängt dich. Was rät das Buch?", "o": ["Ruhig bleiben und das Nein wiederholen", "Mitmachen, um nicht uncool zu wirken", "Den anderen auslachen", "Eine lange Ausrede erfinden"], "a": 0, "e": "Sag Nein, klar und entspannt, auch ohne Erklärung. Wenn die anderen drängen: ruhig bleiben und wiederholen."}]}, {"type": "fact", "title": "Klassenarbeits-Check: Cannabis-Legalisierung", "html": "<div class='box tipp'><b>Aufgabe:<\/b> „Nenne Argumente für und gegen die Legalisierung von Cannabis und begründe deine Meinung.“<br><br><b>Musterantwort:<\/b> <b>Dafür<\/b> spricht, dass der Schwarzmarkt kleiner wird und die Qualität kontrolliert wird. Außerdem haben Polizei und Gerichte weniger Arbeit. <b>Dagegen<\/b> spricht, dass Cannabis dem Gehirn schadet, besonders bei Jugendlichen, und dass es abhängig machen kann. Wenn es erlaubt ist, wirkt es harmlos. <b>Meine Meinung:<\/b> Ich bin dafür / dagegen, weil … (dein wichtigstes Argument).<\/div><div class='box wow'>Die Pro-und-Contra-Tabelle in deinem Heft ist leer, und im Buch steht dazu nichts. Die Argumente hier sind die üblichen aus der Diskussion. Wenn ihr im Unterricht andere gesammelt habt, nimm die aus dem Unterricht dazu.<\/div><div class='box merke'><b>Hilfe holen bei:<\/b> Eltern, Lehrer, Sozialpädagoge der Schule, Suchtberatung, Arzt, Vertrauensperson.<\/div>"}]}], "final": {"title": "Der Abschlusstest", "intro": "<p class='lead'>8 Fragen quer durch alle Kapitel. Du hast pro Frage <b>einen Versuch<\/b>. Am Ende bekommst du deine Urkunde.<\/p><div class='box tipp'>Lies jede Frage genau und schließe zuerst die Antworten aus, die sicher falsch sind.<\/div>", "questions": [{"q": "Welche drei Merkmale gehören zur Erklärung von Sucht?", "o": ["Abhängigkeit, man macht es immer wieder, man vernachlässigt Wichtiges", "Neugier, einmal probieren, wieder aufhören", "Spaß, Freunde, Hobbys", "Verbot, Strafe, Gefängnis"], "a": 0, "e": "Sucht = Abhängigkeit von etwas. Es wird zur Routine, und wichtige Sachen werden vernachlässigt."}, {"q": "Tim sitzt jeden Tag acht Stunden am Computer und geht nicht mehr zum Fußball. Welche Art von Abhängigkeit ist das?", "o": ["Nicht stoffgebunden", "Stoffgebunden", "Gar keine", "Legal High"], "a": 0, "e": "Computerspielen ist eine Handlung, kein Stoff. Das ist eine nicht stoffgebundene Abhängigkeit (Verhaltenssucht)."}, {"q": "Welche Reihe enthält <u>nur stoffgebundene<\/u> Süchte?", "o": ["Alkohol, Nikotin, Kokain", "Internet, Spielen, Kaufen", "Alkohol, Spielen, Sport", "Magersucht, Cannabis, Internet"], "a": 0, "e": "Alkohol, Nikotin und Kokain sind Stoffe."}, {"q": "Welche Droge ist <u>illegal<\/u>?", "o": ["Ecstasy", "Koffein", "Alkohol", "Nikotin"], "a": 0, "e": "Ecstasy fällt unter das Betäubungsmittelgesetz. Koffein, Alkohol und Nikotin sind legal."}, {"q": "Warum sind Legal Highs so gefährlich?", "o": ["Niemand weiß, was drin ist und wie stark sie wirken", "Sie sind zu teuer", "Sie schmecken bitter", "Sie wirken überhaupt nicht"], "a": 0, "e": "Legal Highs sind künstliche Drogen mit unbekanntem Inhalt. Der Name täuscht: Sie sind gefährlich und verboten."}, {"q": "Welcher Grund für Drogenkonsum hat mit <u>anderen Menschen<\/u> zu tun?", "o": ["Gruppenzwang", "Langeweile", "Neugierde", "Entspannung"], "a": 0, "e": "Beim Gruppenzwang macht man mit, weil die anderen es tun und man dazugehören will."}, {"q": "Welche Zuordnung ist richtig?", "o": ["Einzelfolge: Organe sterben ab · Gesellschaftsfolge: Passivrauchen", "Einzelfolge: Passivrauchen · Gesellschaftsfolge: Organe sterben ab", "Einzelfolge: hohe Kosten für alle · Gesellschaftsfolge: psychische Probleme", "Beides sind nur Einzelfolgen"], "a": 0, "e": "Einzelfolgen treffen den Süchtigen selbst. Gesellschaftsfolgen treffen andere Menschen."}, {"q": "Welches Paar aus Pro und Contra zur Cannabis-Legalisierung stimmt?", "o": ["Pro: weniger Schwarzmarkt · Contra: schadet dem Gehirn von Jugendlichen", "Pro: macht abhängig · Contra: Polizei wird entlastet", "Pro: schadet dem Gehirn · Contra: kontrollierte Qualität", "Pro: Gefahr im Straßenverkehr · Contra: Dealer verdienen weniger"], "a": 0, "e": "Weniger Schwarzmarkt spricht dafür. Die Gefahr für das junge Gehirn spricht dagegen."}]}};
+(function(){
+"use strict";
+const KEY = "ethik-sucht-drogen-v1";
+const $ = s => document.querySelector(s);
+const main = $("#main");
+let state = {pos:0, xp:0, q:{}, v:{}, name:""};
+try{ const s = JSON.parse(localStorage.getItem(KEY)||"null"); if(s && typeof s==="object") state = Object.assign(state,s); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+/* ---------- flatten ---------- */
+const PAGES = [{type:"start"}];
+DATA.chapters.forEach((ch,ci)=>{
+  ch.blocks.forEach((b,bi)=>{ PAGES.push(Object.assign({ch:ci, bid:ch.id+"_"+bi}, b)); });
+  PAGES.push({type:"chapterEnd", ch:ci, bid:ch.id+"_end"});
+});
+PAGES.push({type:"quiz", ch:-1, bid:"final", final:true, title:DATA.final.title, intro:DATA.final.intro, questions:DATA.final.questions});
+PAGES.push({type:"cert", ch:-1, bid:"cert"});
+if(state.pos >= PAGES.length) state.pos = 0;
+
+function chColor(ci){ return ci>=0 ? DATA.chapters[ci] : {color:"#f59e0b", bg:"#fef3c7"}; }
+function setTheme(ci){
+  const c = chColor(ci);
+  document.documentElement.style.setProperty("--ch", c.color);
+  document.documentElement.style.setProperty("--chbg", c.bg);
+}
+function fmtMin(sec){ return Math.max(1,Math.round(sec/60)); }
+function pageSeconds(p){
+  if(p.type==="video") return p.clips.reduce((a,c)=>a+(c.dur||6),0);
+  if(p.type==="quiz") return p.questions.length*35;
+  if(p.type==="text"||p.type==="fact") return 75;
+  return 10;
+}
+function chapterSeconds(ci){ return PAGES.filter(p=>p.ch===ci).reduce((a,p)=>a+pageSeconds(p),0); }
+function totalSeconds(){ return PAGES.reduce((a,p)=>a+pageSeconds(p),0); }
+
+/* ---------- XP / toast ---------- */
+let toastT;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2400); }
+function addXP(n,msg){ state.xp += n; save(); renderTop(); if(msg) toast(msg); }
+function confetti(){
+  const box=document.createElement("div"); box.className="confetti";
+  const cols=["#f59e0b","#2563eb","#16a34a","#ec4899","#8b5cf6","#06b6d4"];
+  for(let i=0;i<70;i++){ const e=document.createElement("i"); e.style.left=Math.random()*100+"%"; e.style.background=cols[i%cols.length]; e.style.animationDelay=(Math.random()*.8)+"s"; e.style.animationDuration=(2+Math.random()*1.6)+"s"; box.appendChild(e); }
+  document.body.appendChild(box); setTimeout(()=>box.remove(),4200);
+}
+function chapterDone(ci){
+  return PAGES.filter(p=>p.ch===ci && p.type==="quiz").every(p=>p.questions.every((q,i)=>state.q[p.bid+"_"+i]));
+}
+function renderTop(){
+  $("#xp").textContent = "⭐ " + state.xp;
+  $("#bar").style.width = (100*state.pos/(PAGES.length-1)) + "%";
+  const nav = $("#nav"); nav.innerHTML="";
+  const cur = PAGES[state.pos];
+  DATA.chapters.forEach((ch,ci)=>{
+    const b=document.createElement("button");
+    b.innerHTML = ch.emoji+" "+(ci+1);
+    b.title = ch.title;
+    b.style.setProperty("--c",ch.color); b.style.setProperty("--cb",ch.bg);
+    if(cur.ch===ci) b.classList.add("cur");
+    if(chapterDone(ci)) b.classList.add("done");
+    b.onclick=()=>go(PAGES.findIndex(p=>p.ch===ci));
+    nav.appendChild(b);
+  });
+  const f=document.createElement("button"); f.innerHTML="🏆 Test"; f.title="Abschlusstest";
+  f.style.setProperty("--c","#d97706"); f.style.setProperty("--cb","#fef3c7");
+  if(cur.bid==="final"||cur.bid==="cert") f.classList.add("cur");
+  if(state.q["final_0"]) f.classList.add("done");
+  f.onclick=()=>go(PAGES.findIndex(p=>p.bid==="final"));
+  nav.appendChild(f);
+}
+
+/* ---------- navigation ---------- */
+let cleanup = null;
+function go(i){
+  if(cleanup){ cleanup(); cleanup=null; }
+  state.pos = Math.max(0,Math.min(PAGES.length-1,i)); save();
+  render(); window.scrollTo({top:0,behavior:"smooth"});
+}
+$("#home").onclick=()=>go(0);
+function navRow(opts={}){
+  const r=document.createElement("div"); r.className="navrow";
+  const back=document.createElement("button"); back.className="btn ghost"; back.textContent="← Zurück"; back.onclick=()=>go(state.pos-1);
+  if(state.pos===0) back.style.visibility="hidden";
+  const pos=document.createElement("span"); pos.className="pos"; pos.textContent = opts.label||"";
+  const sp=document.createElement("span"); sp.className="spacer";
+  const next=document.createElement("button"); next.className="btn"; next.textContent=opts.nextText||"Weiter →";
+  next.onclick=opts.onNext||(()=>go(state.pos+1));
+  r.append(back,pos,sp,next);
+  return {row:r, next};
+}
+function posLabel(p){
+  if(p.ch<0) return "";
+  const list=PAGES.filter(x=>x.ch===p.ch && x.type!=="chapterEnd");
+  const i=list.indexOf(p);
+  return i>=0 ? `Kapitel ${p.ch+1} · Schritt ${i+1} von ${list.length}` : "";
+}
+function el(tag,cls,html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+
+function render(){
+  const p = PAGES[state.pos];
+  setTheme(p.ch);
+  renderTop();
+  main.innerHTML="";
+  ({start:renderStart,text:renderText,fact:renderText,video:renderVideo,quiz:renderQuiz,chapterEnd:renderChapterEnd,cert:renderCert})[p.type](p);
+}
+
+/* ---------- start ---------- */
+function renderStart(){
+  const c=el("div","card");
+  const total=fmtMin(totalSeconds());
+  c.innerHTML = `
+  <div class="hero">
+    <div>
+      <span class="kicker">${DATA.meta.kicker}</span>
+      <h1>${DATA.meta.title}</h1>
+      <p class="lead">${DATA.meta.lead}</p>
+      <p class="muted"><b>Dauer:</b> ungefähr ${total} Minuten. Du kannst jederzeit Pause machen, dein Fortschritt wird gespeichert.</p>
+    </div>
+    <div class="art">🧠💬<br>⚖️🛡️</div>
+  </div>
+  <div class="box tipp">${DATA.meta.howto}</div>`;
+  const grid=el("div","chgrid");
+  DATA.chapters.forEach((ch,ci)=>{
+    const b=el("button","chcard"+(chapterDone(ci)?" done":""));
+    b.style.setProperty("--c",ch.color);
+    b.innerHTML=`<span class="e">${ch.emoji}</span><span><b>${ci+1}. ${ch.title}</b><small>ca. ${fmtMin(chapterSeconds(ci))} Min${chapterDone(ci)?" · erledigt ✓":""}</small></span>`;
+    b.onclick=()=>go(PAGES.findIndex(p=>p.ch===ci));
+    grid.appendChild(b);
+  });
+  const fb=el("button","chcard"); fb.style.setProperty("--c","#d97706");
+  fb.innerHTML=`<span class="e">🏆</span><span><b>Abschlusstest + Urkunde</b><small>${DATA.final.questions.length} Fragen</small></span>`;
+  fb.onclick=()=>go(PAGES.findIndex(p=>p.bid==="final"));
+  grid.appendChild(fb);
+  c.appendChild(el("h3",null,"Deine Kapitel")); c.appendChild(grid);
+  const startPos = state.pos>0 ? state.pos : 1;
+  const {row,next}=navRow({nextText: state.pos>0||state.xp>0 ? "Weitermachen →" : "Los geht's! →", onNext:()=>go(startPos>0?startPos:1)});
+  if(state.xp>0){
+    const reset=el("button","btn ghost","Neu starten"); reset.onclick=()=>{ if(confirm("Fortschritt und Sterne wirklich löschen?")){ state={pos:0,xp:0,q:{},v:{},name:state.name}; save(); go(1);} };
+    row.insertBefore(reset,next);
+  }
+  c.appendChild(row);
+  main.appendChild(c);
+  // remember last real position for "Weitermachen"
+  const last = state.lastPos||1; next.onclick=()=>go(state.xp>0?last:1);
+}
+
+/* ---------- text ---------- */
+function renderText(p){
+  const ch=DATA.chapters[p.ch];
+  const c=el("div","card textblock");
+  const kick = p.type==="fact" ? "Wissen extra" : (p.kicker||"Kurz erklärt");
+  c.innerHTML=`<span class="kicker">${ch.emoji} Kapitel ${p.ch+1} · ${kick}</span><h2>${p.title}</h2>${p.html}`;
+  const {row}=navRow({label:posLabel(p)});
+  c.appendChild(row); main.appendChild(c);
+}
+
+/* ---------- video ---------- */
+function renderVideo(p){
+  const ch=DATA.chapters[p.ch];
+  const wrap=el("div");
+  const head=el("div","card"); head.style.marginBottom="14px"; head.style.padding="16px 22px";
+  head.innerHTML=`<span class="kicker">${ch.emoji} Kapitel ${p.ch+1} · Erklär-Animation</span><h2 style="margin:0">${p.title}</h2>`;
+  wrap.appendChild(head);
+  const player=el("div","player");
+  const stage=el("div","stage");
+  const tpl=document.getElementById("scene-"+p.scene);
+  stage.innerHTML = tpl ? tpl.innerHTML : `<svg viewBox="0 0 960 540"><text x="480" y="270" fill="#fff" text-anchor="middle" font-size="30">Szene fehlt: ${p.scene}</text></svg>`;
+  const svg=stage.querySelector("svg");
+  if(svg) svg.setAttribute("aria-hidden","true");
+  const ov=el("div","overlay",`<button class="playbig" aria-label="Abspielen">▶</button><div class="ttl">${p.title}</div><div class="sub">${p.clips.length} Abschnitte · ca. ${fmtMin(p.clips.reduce((a,c)=>a+(c.dur||6),0))} Min</div>`);
+  stage.appendChild(ov);
+  const cap=el("div","caption");
+  const ctr=el("div","controls");
+  const bPrev=el("button",null,"⏮"); bPrev.title="Abschnitt zurück";
+  const bPlay=el("button",null,"▶"); bPlay.title="Abspielen / Pause (Leertaste)";
+  const bNext=el("button",null,"⏭"); bNext.title="Abschnitt vor";
+  const segs=el("div","segs");
+  const time=el("span","time");
+  const bRate=el("button",null,"1×"); bRate.title="Tempo";
+  const bCC=el("button","on","CC"); bCC.title="Untertitel an/aus";
+  ctr.append(bPrev,bPlay,bNext,segs,time,bRate,bCC);
+  player.append(stage,cap,ctr);
+  wrap.appendChild(player);
+  const {row,next}=navRow({label:posLabel(p)});
+  wrap.appendChild(row);
+  main.appendChild(wrap);
+
+  const totalDur=p.clips.reduce((a,c)=>a+(c.dur||6),0);
+  p.clips.forEach((c,i)=>{ const d=el("div"); d.style.flex=String(c.dur||6); d.appendChild(el("i")); d.onclick=()=>{ playClip(i); }; segs.appendChild(d); });
+  const audio=new Audio(); audio.preload="auto";
+  let idx=0, playing=false, timer=null, rate=1, fallbackStart=0;
+  const rates=[1,1.15,1.3];
+  function setStep(i, restart){
+    svg.querySelectorAll("[data-in]").forEach(e=>{
+      const a=+e.dataset.in, b=e.dataset.out!==undefined?+e.dataset.out:1e9;
+      const v=i>=a&&i<b;
+      if(restart && a===i && v){ e.classList.remove("vis"); }
+      e.classList.toggle("vis", v && !(restart && a===i));
+    });
+    if(restart){ void svg.getBoundingClientRect(); svg.querySelectorAll(`[data-in="${i}"]`).forEach(e=>{ const b=e.dataset.out!==undefined?+e.dataset.out:1e9; if(i<b) e.classList.add("vis"); }); }
+    svg.querySelectorAll("[data-hl]").forEach(e=>{ e.classList.toggle("hl", e.dataset.hl.split(",").map(Number).includes(i)); });
+  }
+  function fmt(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+  function updSegs(){
+    [...segs.children].forEach((d,i)=>{ d.classList.toggle("past", i<idx); if(i!==idx) d.firstChild.style.width=i<idx?"100%":"0"; });
+    const before=p.clips.slice(0,idx).reduce((a,c)=>a+(c.dur||6),0);
+    let cur=0; const c=p.clips[idx];
+    if(c && audio.src && !isNaN(audio.duration) && audio.duration>0){ cur=audio.currentTime; segs.children[idx].firstChild.style.width=(100*audio.currentTime/audio.duration)+"%"; }
+    else if(timer){ cur=(performance.now()-fallbackStart)/1000*rate; segs.children[idx].firstChild.style.width=Math.min(100,100*cur/(c.dur||6))+"%"; }
+    time.textContent=fmt(before+cur)+" / "+fmt(totalDur);
+  }
+  let raf=0; function loop(){ updSegs(); raf=requestAnimationFrame(loop); }
+  function stopTimers(){ clearTimeout(timer); timer=null; }
+  function playClip(i){
+    ov.style.display="none";
+    stopTimers();
+    idx=i; const c=p.clips[i];
+    const restart = svg.dataset.step==String(i);
+    svg.dataset.step=i;
+    setStep(i, restart);
+    cap.textContent=c.t;
+    playing=true; bPlay.textContent="⏸";
+    if(c.src){
+      audio.src=c.src; audio.playbackRate=rate;
+      audio.play().catch(()=>fallback(c));
+    } else fallback(c);
+    if(p.clips[i+1] && p.clips[i+1].src){ const pre=new Audio(); pre.preload="auto"; pre.src=p.clips[i+1].src; }
+    updSegs();
+  }
+  function fallback(c){
+    stopTimers();
+    const d=(c.dur||Math.max(4,c.t.split(/\s+/).length*0.42))*1000/rate;
+    fallbackStart=performance.now();
+    timer=setTimeout(ended,d);
+  }
+  function ended(){
+    stopTimers();
+    if(idx+1<p.clips.length){ playClip(idx+1); }
+    else finish();
+  }
+  function finish(){
+    playing=false; bPlay.textContent="↻";
+    idx=p.clips.length; updSegs(); idx=p.clips.length-1;
+    if(!state.v[p.bid]){ state.v[p.bid]=1; addXP(20,"🎬 Animation geschafft: +20 ⭐"); }
+    ov.innerHTML=`<div class="bigemoji">✅</div><div class="ttl">Super, geschafft!</div><div class="row" style="justify-content:center"><button class="btn ghost" id="rep">↻ Nochmal ansehen</button><button class="btn sun" id="cont">Weiter →</button></div>`;
+    ov.style.display="flex";
+    ov.querySelector("#rep").onclick=()=>playClip(0);
+    ov.querySelector("#cont").onclick=()=>go(state.pos+1);
+    next.classList.add("sun");
+  }
+  audio.addEventListener("ended", ended);
+  audio.addEventListener("error", ()=>{ if(playing) fallback(p.clips[idx]); });
+  function toggle(){
+    if(!playing){
+      if(ov.style.display!=="none" && idx>=p.clips.length-1 && svg.dataset.step==String(p.clips.length-1)){ playClip(0); return; }
+      if(svg.dataset.step===undefined){ playClip(0); return; }
+      playing=true; bPlay.textContent="⏸"; ov.style.display="none";
+      if(p.clips[idx].src && !timer){ audio.play().catch(()=>fallback(p.clips[idx])); } else fallback(p.clips[idx]);
+    } else {
+      playing=false; bPlay.textContent="▶"; audio.pause(); stopTimers();
+    }
+  }
+  ov.querySelector(".playbig").onclick=()=>playClip(0);
+  bPlay.onclick=toggle;
+  bPrev.onclick=()=>playClip(Math.max(0,idx-1));
+  bNext.onclick=()=>{ if(idx+1<p.clips.length) playClip(idx+1); else { audio.pause(); finish(); } };
+  bRate.onclick=()=>{ rate=rates[(rates.indexOf(rate)+1)%rates.length]; audio.playbackRate=rate; bRate.textContent=String(rate).replace(".",",")+"×"; };
+  bCC.onclick=()=>{ cap.classList.toggle("off"); bCC.classList.toggle("on"); };
+  const onKey=e=>{ if(e.code==="Space" && e.target.tagName!=="INPUT"){ e.preventDefault(); toggle(); } };
+  document.addEventListener("keydown",onKey);
+  setStep(0,false); cap.textContent="▶ Tippe auf Play. Ton an! 🔊";
+  raf=requestAnimationFrame(loop);
+  cleanup=()=>{ audio.pause(); audio.src=""; stopTimers(); cancelAnimationFrame(raf); document.removeEventListener("keydown",onKey); };
+}
+
+/* ---------- quiz ---------- */
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function renderQuiz(p){
+  const ch = p.ch>=0 ? DATA.chapters[p.ch] : {emoji:"🏆"};
+  const c=el("div","card");
+  main.appendChild(c);
+  let qi = p.questions.findIndex((q,i)=>!state.q[p.bid+"_"+i]);
+  if(qi<0) return showSummary();
+  function intro(){
+    if(!p.intro) return showQ();
+    c.innerHTML=`<span class="kicker">${ch.emoji} ${p.final?"Abschlusstest":"Kapitel "+(p.ch+1)+" · Quiz"}</span><h2>${p.title}</h2><div class="textblock">${p.intro}</div>`;
+    const {row}=navRow({label:posLabel(p), nextText:"Test starten →", onNext:showQ}); c.appendChild(row);
+  }
+  function dots(){
+    return `<div class="qdots">${p.questions.map((q,i)=>{ const r=state.q[p.bid+"_"+i]; return `<i class="${r?(r.ok?"ok":"bad"):""}${i===qi?" cur":""}"></i>`; }).join("")}</div>`;
+  }
+  function showQ(){
+    const q=p.questions[qi];
+    c.innerHTML=`<span class="kicker">${ch.emoji} ${p.final?"Abschlusstest":"Kapitel "+(p.ch+1)+" · Quiz"}</span>
+      <div class="qhead"><span class="qcount">Frage ${qi+1} von ${p.questions.length}</span><span class="spacer"></span>${dots()}</div>
+      <div class="qtext">${q.q}</div>`;
+    const area=el("div"); c.appendChild(area);
+    const fb=el("div"); c.appendChild(fb);
+    const {row,next}=navRow({label:p.title, nextText: qi+1<p.questions.length?"Nächste Frage →":"Auswertung →", onNext:()=>{ qi++; if(qi<p.questions.length) showQ(); else showSummary(); }});
+    next.disabled=true; c.appendChild(row);
+    const done=(ok,pts,html)=>{
+      state.q[p.bid+"_"+qi]={ok}; save();
+      if(ok) addXP(pts, pts+" ⭐ für dich!"); else renderTop();
+      fb.className="feedback "+(ok?"ok":"bad");
+      fb.innerHTML=(ok?"<b>✔ Richtig!</b> ":"<b>✘ Leider nicht.</b> ")+html;
+      c.querySelector(".qdots").outerHTML=dots();
+      next.disabled=false; next.classList.add("sun");
+      fb.scrollIntoView({behavior:"smooth",block:"nearest"});
+    };
+    if(q.type==="order"){
+      const picked=[]; const box=el("div","order-picked");
+      q.items.forEach(()=>box.appendChild(el("div")));
+      const hint=el("p","muted","Tippe die Begriffe in der richtigen Reihenfolge an.");
+      const opts=el("div","opts");
+      const reset=el("button","btn ghost","↺ Neu sortieren"); reset.style.marginTop="10px";
+      const items=shuffle(q.items.map((t,i)=>({t,i})));
+      const btns=items.map((it,k)=>{ const b=el("button","opt",`<span class="k">${"ABCDEFG"[k]}</span><span>${it.t}</span>`); b.onclick=()=>{ if(b.disabled) return; picked.push(it); b.disabled=true; b.style.opacity=.45; refresh(); }; opts.appendChild(b); return b; });
+      function refresh(){
+        [...box.children].forEach((d,i)=>{ d.textContent=picked[i]?picked[i].t:""; d.className=picked[i]?"f":""; });
+        if(picked.length===q.items.length){
+          const ok=picked.every((it,i)=>it.i===i);
+          [...box.children].forEach((d,i)=>d.className=picked[i].i===i?"ok":"bad");
+          btns.forEach(b=>b.disabled=true); reset.remove();
+          done(ok, 15, (ok?"":"Richtig ist: <b>"+q.items.join(" → ")+"</b>. ")+(q.e||""));
+        }
+      }
+      reset.onclick=()=>{ picked.length=0; btns.forEach(b=>{b.disabled=false;b.style.opacity=1;}); refresh(); };
+      area.append(hint,box,opts,reset);
+    } else {
+      const opts=el("div","opts");
+      const order=shuffle(q.o.map((t,i)=>({t,i})));
+      order.forEach((o,k)=>{
+        const b=el("button","opt",`<span class="k">${"ABCD"[k]}</span><span>${o.t}</span>`);
+        b.onclick=()=>{
+          const ok=o.i===q.a;
+          [...opts.children].forEach((x,kk)=>{ x.disabled=true; if(order[kk].i===q.a) x.classList.add("ok"); });
+          if(!ok) b.classList.add("bad");
+          done(ok,10,q.e||"");
+        };
+        opts.appendChild(b);
+      });
+      area.appendChild(opts);
+    }
+  }
+  function showSummary(){
+    const n=p.questions.length, ok=p.questions.filter((q,i)=>(state.q[p.bid+"_"+i]||{}).ok).length;
+    const ratio=ok/n, stars=ratio>=.9?3:ratio>=.6?2:ratio>0?1:0;
+    const msg = ratio>=.9?"Wow, fast alles richtig! Du bist bereit.":ratio>=.6?"Gut gemacht! Schau dir die rot markierten Fragen nochmal an.":"Kein Problem, genau dafür üben wir. Schau dir die Animation nochmal an und versuch es erneut.";
+    c.innerHTML=`<span class="kicker">${ch.emoji} ${p.final?"Abschlusstest":"Kapitel "+(p.ch+1)+" · Quiz"}</span>
+      <div class="summary"><div class="stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div><h2>${ok} von ${n} richtig</h2><p class="lead">${msg}</p>${dots()}</div>`;
+    if(ratio>=.9) confetti();
+    const again=el("button","btn ghost","↻ Quiz wiederholen");
+    again.onclick=()=>{ p.questions.forEach((q,i)=>delete state.q[p.bid+"_"+i]); save(); qi=0; intro(); };
+    const {row,next}=navRow({label:posLabel(p), nextText: p.final?"Zur Urkunde →":"Weiter →"});
+    row.insertBefore(again,next);
+    c.appendChild(row);
+    if(p.ch>=0 && chapterDone(p.ch)) renderTop();
+  }
+  intro();
+}
+
+/* ---------- chapter end ---------- */
+function renderChapterEnd(p){
+  const ch=DATA.chapters[p.ch];
+  const quizzes=PAGES.filter(x=>x.ch===p.ch && x.type==="quiz");
+  let n=0,ok=0; quizzes.forEach(qz=>qz.questions.forEach((q,i)=>{ n++; if((state.q[qz.bid+"_"+i]||{}).ok) ok++; }));
+  const c=el("div","card summary");
+  c.innerHTML=`<div class="bigemoji">${ch.badge}</div><span class="kicker">Kapitel ${p.ch+1} geschafft</span><h2>Abzeichen: ${ch.badgeName}</h2>
+    <p class="lead">Du hast <b>${ok} von ${n}</b> Fragen in diesem Kapitel richtig beantwortet.</p>
+    <div class="box merke" style="text-align:left">${ch.recap}</div>`;
+  const nextCh = p.ch+1<DATA.chapters.length ? DATA.chapters[p.ch+1] : null;
+  const {row}=navRow({nextText: nextCh ? `Weiter zu Kapitel ${p.ch+2}: ${nextCh.emoji} →` : "Zum Abschlusstest 🏆 →"});
+  c.appendChild(row); main.appendChild(c);
+  if(!state.v[p.bid]){ state.v[p.bid]=1; save(); confetti(); toast(ch.badge+" Abzeichen „"+ch.badgeName+"“ erhalten!"); }
+}
+
+/* ---------- certificate ---------- */
+function renderCert(){
+  const fq=DATA.final.questions; const ok=fq.filter((q,i)=>(state.q["final_"+i]||{}).ok).length;
+  const ratio=ok/fq.length; const title=ratio>=.9?"Sucht-Profi":ratio>=.7?"Sucht-Experte":ratio>=.5?"Durchblicker":"Einsteiger";
+  const badges=DATA.chapters.map((ch,ci)=>chapterDone(ci)?`<span title="${ch.badgeName}">${ch.badge}</span>`:`<span title="${ch.badgeName} (noch offen)" style="opacity:.25;filter:grayscale(1)">${ch.badge}</span>`).join(" ");
+  const c=el("div","card");
+  c.innerHTML=`<div class="cert">
+    <div class="bigemoji">🏆</div>
+    <h1>Urkunde</h1>
+    <p class="lead">Hiermit wird bestätigt, dass</p>
+    <div class="name" id="cn">${state.name?escapeHtml(state.name):"&nbsp;"}</div>
+    <p class="lead">das Training <b>„Sucht und Drogen“</b> erfolgreich durchgearbeitet hat.</p>
+    <h2 style="color:#b45309">Titel: ${title}</h2>
+    <p>Abschlusstest: <b>${ok} von ${fq.length}</b> richtig · Sterne gesammelt: <b>⭐ ${state.xp}</b></p>
+    <p style="font-size:30px">${badges}</p>
+    <p class="muted">${new Date().toLocaleDateString("de-DE")}</p>
+  </div>
+  <div class="row noprint" style="margin-top:18px;justify-content:center">
+    <input id="nm" placeholder="Dein Name" value="${state.name?escapeHtml(state.name):""}">
+    <button class="btn sun" id="pr">🖨️ Urkunde drucken</button>
+  </div>`;
+  const {row}=navRow({nextText:"Zur Übersicht", onNext:()=>go(0)});
+  c.appendChild(row); main.appendChild(c);
+  c.querySelector("#nm").oninput=e=>{ state.name=e.target.value; save(); c.querySelector("#cn").innerHTML=state.name?escapeHtml(state.name):"&nbsp;"; };
+  c.querySelector("#pr").onclick=()=>window.print();
+  if(ratio>=.7) confetti();
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m])); }
+
+// remember last position for "Weitermachen"
+const _go=go;
+go=function(i){ _go(i); if(state.pos>0){ state.lastPos=state.pos; save(); } };
+$("#home").onclick=()=>go(0);
+render();
+})();
+</script>
+</body>
+</html>
