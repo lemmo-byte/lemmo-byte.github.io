@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holz-Werkstatt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eaf4ff; --bg2:#f7fbff; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#d6e4f5;
+  --blue:#2563eb; --blue2:#1d4ed8; --sun:#f59e0b; --ok:#16a34a; --okbg:#dcfce7; --bad:#dc2626; --badbg:#fee2e2;
+  --ch:#2563eb; --chbg:#dbeafe;
+  --r:18px; --shadow:0 6px 24px rgba(30,64,175,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 60%);color:var(--ink);font-family:'Nunito',system-ui,'Segoe UI',sans-serif;font-size:17px;line-height:1.55;min-height:100vh}
+button{font:inherit;cursor:pointer}
+a{color:var(--blue)}
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:19px;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.brand .logo{font-size:26px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+.nav button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-weight:800;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.nav button.cur{border-color:var(--c);color:var(--c);background:var(--cb)}
+.nav button.done::after{content:"✓";color:var(--ok);font-weight:900}
+.xp{font-weight:900;background:#fff7e6;border:2px solid #fde3a7;color:#b45309;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.bar{height:6px;background:#e2ecf8}
+.bar>div{height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb);width:0;transition:width .5s}
+/* ---------- layout ---------- */
+main{max-width:1000px;margin:0 auto;padding:22px 16px 80px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:26px 28px;border:1px solid var(--line)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ch);background:var(--chbg);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+h1{font-size:34px;line-height:1.15;margin:.1em 0 .4em;font-weight:900}
+h2{font-size:26px;line-height:1.2;margin:.1em 0 .5em;font-weight:900}
+h3{font-size:19px;margin:1em 0 .3em;font-weight:900}
+p{margin:.5em 0}
+.lead{font-size:19px;color:#1e293b}
+.muted{color:var(--muted)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.btn{border:0;border-radius:14px;padding:12px 22px;font-weight:900;font-size:17px;background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue2);transition:transform .08s, box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blue2)}
+.btn.ghost{background:#fff;color:var(--blue);box-shadow:0 0 0 2px var(--line) inset}
+.btn.sun{background:var(--sun);box-shadow:0 4px 0 #b45309}
+.btn[disabled]{opacity:.45;cursor:default}
+.navrow{display:flex;gap:12px;margin-top:22px;align-items:center}
+.pos{font-weight:800;color:var(--muted);font-size:14px}
+/* text blocks */
+.textblock ul{padding-left:1.2em;margin:.4em 0}
+.textblock li{margin:.25em 0}
+.box{border-radius:14px;padding:14px 18px;margin:14px 0;border:2px solid}
+.box.merke{background:#fff7e6;border-color:#fcd34d}
+.box.merke::before{content:"📌 Merke";display:block;font-weight:900;color:#b45309;margin-bottom:4px}
+.box.tipp{background:#ecfeff;border-color:#67e8f9}
+.box.tipp::before{content:"🎯 Klassenarbeits-Tipp";display:block;font-weight:900;color:#0e7490;margin-bottom:4px}
+.box.wow{background:#f5f3ff;border-color:#c4b5fd}
+.box.wow::before{content:"🤯 Kaum zu glauben";display:block;font-weight:900;color:#6d28d9;margin-bottom:4px}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.vocab div{background:var(--chbg);border-radius:12px;padding:10px 12px}
+.vocab b{display:block;color:var(--ch)}
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:16px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.t th{background:var(--chbg)}
+.bigemoji{font-size:64px;line-height:1}
+/* ---------- video player ---------- */
+.player{max-width:min(100%,calc((100vh - 300px) * 16 / 9));min-width:min(100%,560px);margin:0 auto;background:#0b1730;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.stage{position:relative;aspect-ratio:16/9;background:#0b1730}
+.stage svg{display:block;width:100%;height:100%}
+.stage svg text{font-family:'Nunito',system-ui,sans-serif}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(8,20,45,.55);color:#fff;text-align:center;padding:16px}
+.overlay .playbig{width:92px;height:92px;border-radius:50%;border:0;background:#fff;color:var(--blue);font-size:38px;box-shadow:0 8px 30px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding-left:6px}
+.overlay .ttl{font-weight:900;font-size:24px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.overlay .sub{opacity:.85;font-weight:700}
+.caption{background:#0f2244;color:#f1f5ff;padding:12px 18px;min-height:76px;font-size:17.5px;line-height:1.45;font-weight:600}
+.caption.off{display:none}
+.controls{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0b1730;color:#cfe0ff;flex-wrap:wrap}
+.controls button{background:#16305e;border:0;color:#fff;border-radius:10px;min-width:42px;height:40px;font-size:17px;font-weight:900;padding:0 10px}
+.controls button.on{background:#2563eb}
+.segs{flex:1;display:flex;gap:3px;min-width:160px;height:12px;cursor:pointer}
+.segs div{background:#28457a;border-radius:4px;position:relative;overflow:hidden}
+.segs div i{position:absolute;inset:0;width:0;background:#60a5fa}
+.segs div.past i{width:100%}
+.time{font-variant-numeric:tabular-nums;font-weight:800;font-size:14px;min-width:84px;text-align:right}
+/* scene element animation system */
+.stage [data-in]{opacity:0;transition:opacity .6s ease}
+.stage [data-in].vis{opacity:1}
+.stage .pop{transform-box:fill-box;transform-origin:center;transform:scale(.3);transition:opacity .45s ease, transform .6s cubic-bezier(.3,1.6,.5,1)}
+.stage .pop.vis{transform:scale(1)}
+.stage .up{transform:translateY(26px);transition:opacity .6s ease, transform .6s ease}
+.stage .up.vis{transform:none}
+.stage .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease .1s, opacity .2s}
+.stage .draw.vis{stroke-dashoffset:0}
+.stage .vis .pop:not([data-in]),.stage .vis .up:not([data-in]){transform:none}
+.stage .vis .draw:not([data-in]){stroke-dashoffset:0}
+.stage .flow{stroke-dasharray:14 10;animation:flow 1s linear infinite}
+.stage .flowslow{stroke-dasharray:14 10;animation:flow 2.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.stage .spin{transform-box:fill-box;transform-origin:center;animation:spin 7s linear infinite}
+.stage .spinfast{transform-box:fill-box;transform-origin:center;animation:spin 1.6s linear infinite}
+.stage .spinrev{transform-box:fill-box;transform-origin:center;animation:spin 7s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage .bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.stage .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.8}}
+.stage .twinkle{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.35}}
+.stage .band{fill-opacity:.32;transition:fill-opacity .5s, stroke-width .3s}
+.stage .band.hl{fill-opacity:.95;stroke:#fff;stroke-width:3}
+.stage .hlt{transition:opacity .4s}
+.stage .dimx{opacity:.45;transition:opacity .4s}
+.stage .dimx.hl{opacity:1}
+/* ---------- quiz ---------- */
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.qcount{font-weight:900;color:var(--ch)}
+.qdots{display:flex;gap:5px}
+.qdots i{width:12px;height:12px;border-radius:50%;background:#e2e8f0;display:block}
+.qdots i.ok{background:var(--ok)} .qdots i.bad{background:var(--bad)} .qdots i.cur{outline:3px solid var(--ch);outline-offset:1px}
+.qtext{font-size:22px;font-weight:900;line-height:1.3;margin:8px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 16px;font-weight:700;font-size:17px;color:var(--ink);transition:transform .08s, border-color .2s, background .2s}
+.opt:hover:not([disabled]){border-color:var(--ch);transform:translateY(-1px)}
+.opt .k{flex:none;width:32px;height:32px;border-radius:9px;background:var(--chbg);color:var(--ch);font-weight:900;display:flex;align-items:center;justify-content:center}
+.opt.ok{border-color:var(--ok);background:var(--okbg)} .opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)} .opt.bad .k{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.order-picked{display:grid;gap:8px;margin:0 0 14px;counter-reset:o}
+.order-picked div{border:2px dashed var(--line);border-radius:12px;padding:9px 14px;min-height:44px;font-weight:800;color:var(--muted);display:flex;gap:10px;align-items:center}
+.order-picked div::before{counter-increment:o;content:counter(o);width:26px;height:26px;border-radius:8px;background:var(--chbg);color:var(--ch);display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}
+.order-picked div.f{border-style:solid;border-color:var(--ch);color:var(--ink);background:#fff}
+.order-picked div.ok{border-color:var(--ok);background:var(--okbg)}
+.order-picked div.bad{border-color:var(--bad);background:var(--badbg)}
+.feedback{margin-top:16px;border-radius:14px;padding:14px 18px;font-weight:600}
+.feedback.ok{background:var(--okbg);border:2px solid #86efac}
+.feedback.bad{background:var(--badbg);border:2px solid #fca5a5}
+.feedback b{font-weight:900}
+.summary{text-align:center}
+.stars{font-size:46px;letter-spacing:6px;color:#f59e0b}
+.summary .qdots{justify-content:center;margin-top:8px}
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;opacity:0;transform:translateX(-50%) translateY(160%);background:#0f172a;color:#fff;border-radius:16px;padding:12px 20px;font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.3,1.4,.5,1);z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+/* start screen */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}
+.hero .art{font-size:110px;text-align:center;line-height:1.1}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:18px}
+.chcard{border:2px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;text-align:left;display:flex;gap:12px;align-items:center;color:var(--ink)}
+.chcard:hover{border-color:var(--c)}
+.chcard .e{font-size:34px}
+.chcard b{display:block;font-weight:900}
+.chcard small{color:var(--muted);font-weight:700}
+.chcard.done{background:#f0fdf4;border-color:#86efac}
+/* certificate */
+.cert{border:6px double #f59e0b;border-radius:22px;padding:34px 24px;text-align:center;background:linear-gradient(180deg,#fffdf5,#fff)}
+.cert h1{font-size:40px;color:#b45309}
+.cert .name{font-size:32px;font-weight:900;border-bottom:3px solid #fcd34d;display:inline-block;min-width:240px;padding:0 10px;margin:8px 0}
+.cert input{font:inherit;font-size:20px;padding:8px 12px;border-radius:10px;border:2px solid var(--line)}
+@media (max-width:720px){
+  body{font-size:16px}
+  h1{font-size:27px} h2{font-size:22px}
+  .card{padding:20px 18px}
+  .hero{grid-template-columns:1fr} .hero .art{font-size:72px}
+  .qtext{font-size:19px}
+  .caption{font-size:16px;min-height:64px}
+  .brand .txt{display:none}
+  .time{display:none}
+  .top-in{flex-wrap:nowrap;gap:8px;padding:8px 12px}
+  .nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav button{flex:none}
+  .overlay .playbig{width:58px;height:58px;font-size:24px}
+  .overlay .ttl{font-size:17px}
+  .overlay .sub{display:none}
+  .overlay .bigemoji{font-size:40px}
+  .btn{padding:11px 16px;font-size:16px;white-space:nowrap}
+  .navrow .pos{display:none}
+  .controls button{min-width:38px;height:36px}
+}
+@media print{
+  body{background:#fff}
+  .top,.navrow,.noprint{display:none!important}
+  main{padding:0}
+  .card{box-shadow:none;border:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand" id="home"><span class="logo">🪚</span><span class="txt">Holz-Werkstatt</span></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="xp" id="xp" title="Deine Sterne">⭐ 0</div>
+  </div>
+  <div class="bar"><div id="bar"></div></div>
+</header>
+<main id="main"></main>
+<div class="toast" id="toast"></div>
+<div id="scenes" hidden><template id="scene-k1"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m-k1-dc2626" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect width="960" height="540" fill="#f0f9ff"/>
+<!-- step 0: two rulers -->
+<g data-in="0" data-out="2">
+<text x="480" y="52" font-size="32" fill="#0c4a6e" text-anchor="middle" font-weight="800">Maße übertragen: zwei Maßstäbe</text>
+<g class="pop" style="transition-delay:5s">
+<g transform="translate(70 120)"><rect x="0" y="0" width="260" height="34" rx="4" fill="#fde047" stroke="#a16207" stroke-width="3"/><rect x="230" y="34" width="34" height="150" rx="4" fill="#fde047" stroke="#a16207" stroke-width="3" transform="rotate(20 247 34)"/><g stroke="#713f12" stroke-width="2"><line x1="20" y1="0" x2="20" y2="14"/><line x1="50" y1="0" x2="50" y2="14"/><line x1="80" y1="0" x2="80" y2="14"/><line x1="110" y1="0" x2="110" y2="14"/><line x1="140" y1="0" x2="140" y2="14"/><line x1="170" y1="0" x2="170" y2="14"/><line x1="200" y1="0" x2="200" y2="14"/></g><circle cx="247" cy="17" r="5" fill="#713f12"/></g>
+<text x="230" y="350" font-size="28" fill="#713f12" text-anchor="middle" font-weight="800">Gliedermaßstab</text>
+<g><rect x="80.0" y="375.0" width="300.0" height="52.0" rx="26.0" fill="#fff" stroke="#a16207" stroke-width="2"/><text x="230.0" y="408.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#713f12">große Werkstücke</text></g>
+</g>
+<g class="pop" style="transition-delay:9s">
+<rect x="540" y="170" width="350" height="40" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+<g stroke="#334155" stroke-width="2"><line x1="560" y1="170" x2="560" y2="190"/><line x1="580" y1="170" x2="580" y2="182"/><line x1="600" y1="170" x2="600" y2="190"/><line x1="620" y1="170" x2="620" y2="182"/><line x1="640" y1="170" x2="640" y2="190"/><line x1="660" y1="170" x2="660" y2="182"/><line x1="680" y1="170" x2="680" y2="190"/><line x1="700" y1="170" x2="700" y2="182"/><line x1="720" y1="170" x2="720" y2="190"/><line x1="740" y1="170" x2="740" y2="182"/><line x1="760" y1="170" x2="760" y2="190"/><line x1="780" y1="170" x2="780" y2="182"/><line x1="800" y1="170" x2="800" y2="190"/><line x1="820" y1="170" x2="820" y2="182"/><line x1="840" y1="170" x2="840" y2="190"/></g><circle cx="872" cy="190" r="6" fill="#f0f9ff" stroke="#475569" stroke-width="2"/>
+<text x="715" y="350" font-size="28" fill="#334155" text-anchor="middle" font-weight="800">Stahlmaßstab</text>
+<g><rect x="535.0" y="375.0" width="360.0" height="52.0" rx="26.0" fill="#fff" stroke="#475569" stroke-width="2"/><text x="715.0" y="408.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#334155">genaues Messen und Anreißen</text></g>
+</g>
+</g>
+<!-- step 1: pencil -->
+<g data-in="1" data-out="2">
+<rect width="960" height="540" fill="#f0f9ff"/>
+<text x="480" y="52" font-size="32" fill="#0c4a6e" text-anchor="middle" font-weight="800">Anreißen</text>
+<rect x="120" y="300" width="720" height="110" fill="#fcd9a8" stroke="#a16207" stroke-width="3"/>
+<rect x="160" y="262" width="640" height="38" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+<line pathLength="1" class="draw" style="transition-delay:9s" x1="170" y1="304" x2="560" y2="304" stroke="#111827" stroke-width="4"/>
+<g transform="rotate(-38 570 300)"><rect x="570" y="290" width="190" height="20" fill="#facc15" stroke="#854d0e" stroke-width="2"/><path d="M570 290 L540 300 L570 310 z" fill="#fde68a" stroke="#854d0e" stroke-width="2"/><path d="M548 297 L540 300 L548 303 z" fill="#111827"/></g>
+<g class="pop" style="transition-delay:1s"><rect x="60.0" y="100.0" width="300.0" height="54.0" rx="27.0" fill="#16a34a"/><text x="210.0" y="134.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#fff">✏️ spitzer Bleistift</text></g>
+<g class="pop" style="transition-delay:4s"><rect x="390.0" y="100.0" width="510.0" height="54.0" rx="27.0" fill="#dc2626"/><text x="645.0" y="134.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#fff">🚫 kein Kugelschreiber, kein Filzstift</text></g>
+<g class="pop" style="transition-delay:10s"><rect x="230.0" y="440.0" width="500.0" height="56.0" rx="28.0" fill="#fff" stroke="#0ea5e9" stroke-width="2"/><text x="480.0" y="475.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#0c4a6e">Bleistift schräg an die untere Kante</text></g>
+</g>
+<!-- step 2: three angles -->
+<g data-in="2" data-out="3">
+<text x="480" y="52" font-size="32" fill="#0c4a6e" text-anchor="middle" font-weight="800">Drei Winkel</text>
+<g class="pop" style="transition-delay:2s">
+<rect x="50" y="90" width="270" height="400" rx="22" fill="#fff" stroke="#0ea5e9" stroke-width="3"/>
+<path d="M90 330 L270 330 M90 330 L217 203" stroke="#0369a1" stroke-width="12" stroke-linecap="round" fill="none"/>
+<path d="M150 330 A60 60 0 0 0 132 288" fill="none" stroke="#f59e0b" stroke-width="5"/>
+<text x="185" y="305" font-size="26" fill="#b45309" text-anchor="middle" font-weight="800">45°</text>
+<text x="185" y="410" font-size="25" fill="#0c4a6e" text-anchor="middle" font-weight="800">Gehrungswinkel</text>
+<text x="185" y="450" font-size="22" fill="#b45309" text-anchor="middle" font-weight="800">45° Winkel</text>
+</g>
+<g class="pop" style="transition-delay:5.5s">
+<rect x="345" y="90" width="270" height="400" rx="22" fill="#fff" stroke="#0ea5e9" stroke-width="3"/>
+<path d="M385 330 L565 330 M385 330 L530 240" stroke="#0369a1" stroke-width="12" stroke-linecap="round" fill="none"/>
+<path d="M385 330 L490 190" stroke="#93c5fd" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 14" fill="none"/>
+<circle cx="385" cy="330" r="12" fill="#f59e0b"/>
+<text x="480" y="410" font-size="25" fill="#0c4a6e" text-anchor="middle" font-weight="800">Schmiegewinkel</text>
+<text x="480" y="450" font-size="22" fill="#b45309" text-anchor="middle" font-weight="800">beliebige Winkel</text>
+</g>
+<g class="pop" style="transition-delay:10s">
+<rect x="640" y="90" width="270" height="400" rx="22" fill="#fff" stroke="#0ea5e9" stroke-width="3"/>
+<path d="M690 330 L860 330 M690 330 L690 160" stroke="#0369a1" stroke-width="12" stroke-linecap="round" fill="none"/>
+<rect x="690" y="298" width="32" height="32" fill="none" stroke="#f59e0b" stroke-width="5"/>
+<text x="790" y="270" font-size="26" fill="#b45309" text-anchor="middle" font-weight="800">90°</text>
+<text x="775" y="410" font-size="25" fill="#0c4a6e" text-anchor="middle" font-weight="800">Anschlagwinkel</text>
+<text x="775" y="450" font-size="22" fill="#b45309" text-anchor="middle" font-weight="800">90° Winkel</text>
+</g>
+</g>
+<!-- step 3: three specialists -->
+<g data-in="3" data-out="4">
+<text x="480" y="52" font-size="32" fill="#0c4a6e" text-anchor="middle" font-weight="800">Drei Spezialisten</text>
+<g class="pop" style="transition-delay:2s">
+<rect x="50" y="90" width="270" height="400" rx="22" fill="#fff" stroke="#0ea5e9" stroke-width="3"/>
+<circle cx="185" cy="230" r="70" fill="#fcd9a8" stroke="#a16207" stroke-width="4"/>
+<path d="M120 300 L250 160" stroke="#0369a1" stroke-width="8" stroke-linecap="round"/>
+<circle cx="185" cy="230" r="8" fill="#dc2626"/>
+<text x="185" y="390" font-size="25" fill="#0c4a6e" text-anchor="middle" font-weight="800">Zentrierwinkel</text>
+<text x="185" y="430" font-size="19" fill="#b45309" text-anchor="middle" font-weight="800">Kreismittelpunkt</text>
+<text x="185" y="456" font-size="19" fill="#b45309" text-anchor="middle" font-weight="800">ermitteln</text>
+</g>
+<g class="pop" style="transition-delay:6s">
+<rect x="345" y="90" width="270" height="400" rx="22" fill="#fff" stroke="#0ea5e9" stroke-width="3"/>
+<path d="M480 140 L430 310 M480 140 L530 310" stroke="#475569" stroke-width="9" stroke-linecap="round"/>
+<circle cx="480" cy="140" r="12" fill="#334155"/>
+<path d="M395 320 A90 60 0 0 0 565 320" fill="none" stroke="#111827" stroke-width="3" stroke-dasharray="6 6"/>
+<text x="480" y="390" font-size="25" fill="#0c4a6e" text-anchor="middle" font-weight="800">Reißzirkel</text>
+<text x="480" y="430" font-size="19" fill="#b45309" text-anchor="middle" font-weight="800">Kreise und</text>
+<text x="480" y="456" font-size="19" fill="#b45309" text-anchor="middle" font-weight="800">Kreisbögen</text>
+</g>
+<g class="pop" style="transition-delay:10s">
+<rect x="640" y="90" width="270" height="400" rx="22" fill="#fff" stroke="#0ea5e9" stroke-width="3"/>
+<ellipse cx="775" cy="170" rx="34" ry="46" fill="#7c2d12"/>
+<rect x="770" y="210" width="10" height="100" fill="#94a3b8"/><path d="M770 310 L775 335 L780 310 z" fill="#475569"/>
+<text x="775" y="390" font-size="25" fill="#0c4a6e" text-anchor="middle" font-weight="800">Vorstecher</text>
+<text x="775" y="430" font-size="19" fill="#b45309" text-anchor="middle" font-weight="800">Markierung für</text>
+<text x="775" y="456" font-size="19" fill="#b45309" text-anchor="middle" font-weight="800">die Bohrspitze</text>
+</g>
+</g>
+<!-- step 4: vorstechen steps -->
+<g data-in="4" data-out="5">
+<text x="480" y="52" font-size="32" fill="#0c4a6e" text-anchor="middle" font-weight="800">So geht Vorstechen</text>
+<rect x="60" y="330" width="840" height="80" fill="#fcd9a8" stroke="#a16207" stroke-width="3"/>
+<g class="pop" style="transition-delay:1.5s"><path d="M150 318 L180 342 M180 318 L150 342" stroke="#111827" stroke-width="5" stroke-linecap="round"/><g><rect x="70.0" y="430.0" width="190.0" height="50.0" rx="25.0" fill="#fff" stroke="#0ea5e9" stroke-width="2"/><text x="165.0" y="461.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#0c4a6e">1 Kreuz</text></g></g>
+<g class="pop" style="transition-delay:4.5s"><g transform="rotate(30 390 330)"><ellipse cx="390" cy="210" rx="26" ry="36" fill="#7c2d12"/><rect x="386" y="242" width="8" height="78" fill="#94a3b8"/><path d="M386 320 L390 334 L394 320 z" fill="#475569"/></g><g><rect x="285.0" y="430.0" width="210.0" height="50.0" rx="25.0" fill="#fff" stroke="#0ea5e9" stroke-width="2"/><text x="390.0" y="461.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#0c4a6e">2 schräg ansetzen</text></g></g>
+<g class="pop" style="transition-delay:6.5s"><ellipse cx="620" cy="210" rx="26" ry="36" fill="#7c2d12"/><rect x="616" y="242" width="8" height="78" fill="#94a3b8"/><path d="M616 320 L620 334 L624 320 z" fill="#475569"/><g><rect x="520.0" y="430.0" width="190.0" height="50.0" rx="25.0" fill="#fff" stroke="#0ea5e9" stroke-width="2"/><text x="615.0" y="461.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#0c4a6e">3 aufrichten</text></g></g>
+<g class="pop" style="transition-delay:8.5s"><ellipse cx="810" cy="216" rx="26" ry="36" fill="#7c2d12"/><rect x="806" y="248" width="8" height="78" fill="#94a3b8"/><path d="M806 326 L810 344 L814 326 z" fill="#475569"/><text x="810" y="130" font-size="56" text-anchor="middle" dominant-baseline="central">🖐️</text><path d="M860 110 L860 170" fill="none" stroke="#dc2626" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k1-dc2626)"/><g><rect x="735.0" y="430.0" width="190.0" height="50.0" rx="25.0" fill="#fff" stroke="#0ea5e9" stroke-width="2"/><text x="830.0" y="461.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#0c4a6e">4 Schlag auf Griff</text></g></g>
+</g>
+<!-- step 5: safety -->
+<g data-in="5">
+<text x="480" y="60" font-size="34" fill="#b91c1c" text-anchor="middle" font-weight="800">⚠️ Sicherheit</text>
+<g class="pop" style="transition-delay:1s"><rect x="110.0" y="110.0" width="740.0" height="70.0" rx="35.0" fill="#fff" stroke="#ef4444" stroke-width="2"/><text x="480.0" y="153.64" text-anchor="middle" font-size="24.0" font-weight="800" fill="#7f1d1d">Vorstecher sofort in den Werkzeugblock</text></g>
+<g class="pop" style="transition-delay:5s"><rect x="110.0" y="205.0" width="740.0" height="70.0" rx="35.0" fill="#fff" stroke="#ef4444" stroke-width="2"/><text x="480.0" y="247.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#7f1d1d">Transport: Hand um die gesamte Metallspitze</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="110.0" y="330.0" width="740.0" height="70.0" rx="35.0" fill="#fff" stroke="#0ea5e9" stroke-width="2"/><text x="480.0" y="372.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#0c4a6e">Messwerkzeuge nur zum Messen und Anreißen</text></g>
+<g class="pop" style="transition-delay:12s"><rect x="110.0" y="425.0" width="740.0" height="70.0" rx="35.0" fill="#16a34a"/><text x="480.0" y="468.64" text-anchor="middle" font-size="24.0" font-weight="800" fill="#fff">sorgfältig damit umgehen</text></g>
+</g>
+</svg>
+</template>
+<template id="scene-k2"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m-k2-2563eb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="m-k2-dc2626" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<style>
+.k2-push{animation:k2push 2.4s ease-in-out infinite}
+@keyframes k2push{0%,100%{transform:translateX(0)}50%{transform:translateX(-46px)}}
+.k2-pull{animation:k2pull 2.4s ease-in-out infinite}
+@keyframes k2pull{0%,100%{transform:translateX(0)}50%{transform:translateX(46px)}}
+</style>
+<rect width="960" height="540" fill="#fffbeb"/>
+<!-- step 0: three saws -->
+<g data-in="0" data-out="1">
+<text x="480" y="52" font-size="32" fill="#78350f" text-anchor="middle" font-weight="800">Drei Sägen</text>
+<g class="pop" style="transition-delay:2s">
+<rect x="40" y="90" width="280" height="410" rx="22" fill="#fff" stroke="#d97706" stroke-width="3"/>
+<rect x="70" y="190" width="170" height="60" fill="#cbd5e1" stroke="#475569" stroke-width="3"/><rect x="70" y="180" width="170" height="14" fill="#475569"/>
+<path d="M70 250 l10 10 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10 l10 -10" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="240" y="176" width="60" height="26" rx="10" fill="#7c2d12"/>
+<text x="180" y="340" font-size="27" fill="#78350f" text-anchor="middle" font-weight="800">Feinsäge</text>
+<text x="180" y="385" font-size="20" fill="#b45309" text-anchor="middle" font-weight="800">feine, gerade</text><text x="180" y="412" font-size="20" fill="#b45309" text-anchor="middle" font-weight="800">Schnitte</text>
+</g>
+<g class="pop" style="transition-delay:6s">
+<rect x="340" y="90" width="280" height="410" rx="22" fill="#fff" stroke="#d97706" stroke-width="3"/>
+<path d="M380 250 L380 190 L540 190 L540 250" fill="none" stroke="#475569" stroke-width="8" stroke-linejoin="round"/>
+<line x1="380" y1="250" x2="540" y2="250" stroke="#334155" stroke-width="4"/>
+<rect x="540" y="236" width="60" height="24" rx="10" fill="#7c2d12"/>
+<text x="480" y="340" font-size="27" fill="#78350f" text-anchor="middle" font-weight="800">Puksäge</text>
+<text x="480" y="385" font-size="20" fill="#b45309" text-anchor="middle" font-weight="800">kleine Schnitte</text>
+</g>
+<g class="pop" style="transition-delay:9s">
+<rect x="640" y="90" width="280" height="410" rx="22" fill="#fff" stroke="#d97706" stroke-width="3"/>
+<path d="M860 270 L860 130 Q860 115 845 115 L715 115 Q700 115 700 130 L700 270" fill="none" stroke="#475569" stroke-width="8"/>
+<line x1="700" y1="270" x2="860" y2="270" stroke="#334155" stroke-width="3"/>
+<rect x="852" y="270" width="18" height="50" rx="8" fill="#7c2d12"/>
+<text x="780" y="370" font-size="27" fill="#78350f" text-anchor="middle" font-weight="800">Laubsäge</text>
+<text x="780" y="415" font-size="20" fill="#b45309" text-anchor="middle" font-weight="800">kurvige Schnitte</text>
+</g>
+</g>
+<!-- steps 1-2: teeth -->
+<g data-in="1" data-out="3">
+<text x="480" y="52" font-size="32" fill="#78350f" text-anchor="middle" font-weight="800">Wohin zeigen die Zähne?</text>
+<!-- push saw -->
+<rect x="60" y="100" width="840" height="170" rx="22" fill="#fff" stroke="#d97706" stroke-width="3"/>
+<g class="k2-push">
+<rect x="240" y="140" width="420" height="50" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+<path d="M240 190 l0 24 l42 -24 l0 24 l42 -24 l0 24 l42 -24 l0 24 l42 -24 l0 24 l42 -24 l0 24 l42 -24 l0 24 l42 -24 l0 24 l42 -24 l0 24 l42 -24 l0 24 l42 -24" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+<rect x="660" y="135" width="110" height="60" rx="18" fill="#7c2d12"/>
+<text x="715" y="173" font-size="19" fill="#fff" text-anchor="middle" font-weight="800">Griff</text>
+</g>
+<path d="M200 235 L110 235" fill="none" stroke="#dc2626" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k2-dc2626)" class="flow"/>
+<g class="pop" style="transition-delay:5s"><rect x="80.0" y="115.0" width="150.0" height="44.0" rx="22.0" fill="#fee2e2"/><text x="155.0" y="144.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#991b1b">weg vom Griff</text></g>
+<g class="pop" style="transition-delay:8s"><rect x="790.0" y="205.0" width="100.0" height="50.0" rx="25.0" fill="#dc2626"/><text x="840.0" y="238.64" text-anchor="middle" font-size="24.0" font-weight="800" fill="#fff">Stoß</text></g>
+</g>
+<g data-in="2" data-out="3">
+<rect x="60" y="290" width="840" height="170" rx="22" fill="#fff" stroke="#d97706" stroke-width="3"/>
+<g class="k2-pull">
+<rect x="240" y="330" width="420" height="50" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+<path d="M660 380 l0 24 l-42 -24 l0 24 l-42 -24 l0 24 l-42 -24 l0 24 l-42 -24 l0 24 l-42 -24 l0 24 l-42 -24 l0 24 l-42 -24 l0 24 l-42 -24 l0 24 l-42 -24 l0 24 l-42 -24" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+<rect x="660" y="325" width="110" height="60" rx="18" fill="#7c2d12"/>
+<text x="715" y="363" font-size="19" fill="#fff" text-anchor="middle" font-weight="800">Griff</text>
+</g>
+<path d="M110 425 L200 425" fill="none" stroke="#2563eb" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k2-2563eb)" class="flow"/>
+<g class="pop" style="transition-delay:1s"><rect x="80.0" y="305.0" width="150.0" height="44.0" rx="22.0" fill="#dbeafe"/><text x="155.0" y="334.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#1e3a8a">zum Griff</text></g>
+<g class="pop" style="transition-delay:3s"><rect x="790.0" y="395.0" width="100.0" height="50.0" rx="25.0" fill="#2563eb"/><text x="840.0" y="428.64" text-anchor="middle" font-size="24.0" font-weight="800" fill="#fff">Zug</text></g>
+<g class="pop" style="transition-delay:9s">
+<path d="M300 500 l15 -22 l15 22 l15 -22 l15 22 l15 -22 l15 22 l15 -22 l15 22 l15 -22 l15 22" fill="none" stroke="#475569" stroke-width="4"/>
+<text x="640" y="500" font-size="21" fill="#78350f" text-anchor="middle" font-weight="800">gleichmäßige Zähne = Zug und Stoß</text>
+</g>
+</g>
+<!-- step 3: clamp + guide -->
+<g data-in="3" data-out="4">
+<text x="480" y="52" font-size="32" fill="#78350f" text-anchor="middle" font-weight="800">Arbeitsweise 1: einspannen</text>
+<rect x="250" y="230" width="460" height="60" fill="#fcd9a8" stroke="#a16207" stroke-width="3"/>
+<rect x="470" y="170" width="50" height="60" fill="#d6a05a" stroke="#a16207" stroke-width="3" class="pop" style="transition-delay:6s"/>
+<rect x="150" y="290" width="660" height="40" fill="#78716c"/>
+<rect x="200" y="200" width="60" height="130" rx="6" fill="#475569"/><rect x="700" y="200" width="60" height="130" rx="6" fill="#475569"/>
+<g class="pop" style="transition-delay:1.5s"><rect x="80.0" y="380.0" width="360.0" height="56.0" rx="28.0" fill="#fff" stroke="#d97706" stroke-width="2"/><text x="260.0" y="415.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#78350f">fest einspannen: federt nicht</text></g>
+<g class="pop" style="transition-delay:7s"><rect x="520.0" y="380.0" width="360.0" height="56.0" rx="28.0" fill="#fff" stroke="#d97706" stroke-width="2"/><text x="700.0" y="415.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#78350f">Holzstück als Führung</text></g>
+<g class="pop" style="transition-delay:12s"><rect x="230.0" y="460.0" width="500.0" height="56.0" rx="28.0" fill="#fde047"/><text x="480.0" y="495.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#713f12">bestimmter Winkel: Sägelade</text></g>
+</g>
+<!-- step 4: next to line, kerbe -->
+<g data-in="4" data-out="5">
+<text x="480" y="52" font-size="32" fill="#78350f" text-anchor="middle" font-weight="800">Arbeitsweise 2: ansetzen</text>
+<rect x="100" y="190" width="760" height="110" fill="#fcd9a8" stroke="#a16207" stroke-width="3"/>
+<line x1="560" y1="190" x2="560" y2="300" stroke="#111827" stroke-width="4"/>
+<rect class="pop" style="transition-delay:3s" x="566" y="150" width="10" height="170" fill="#475569"/>
+<text x="330" y="255" font-size="26" fill="#78350f" text-anchor="middle" font-weight="800">Werkstück</text>
+<text x="720" y="255" font-size="26" fill="#a16207" text-anchor="middle" font-weight="800">Abfallstück</text>
+<g class="pop" style="transition-delay:1s"><rect x="330.0" y="100.0" width="300.0" height="46.0" rx="23.0" fill="#111827"/><text x="480.0" y="129.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#fff">Bleistiftmarkierung</text></g>
+<g class="pop" style="transition-delay:4s"><rect x="100.0" y="340.0" width="760.0" height="56.0" rx="28.0" fill="#fff" stroke="#d97706" stroke-width="2"/><text x="480.0" y="375.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#78350f">neben der Markierung im Abfallstück sägen</text></g>
+<g class="pop" style="transition-delay:10s"><rect x="100.0" y="420.0" width="760.0" height="56.0" rx="28.0" fill="#fde047"/><text x="480.0" y="455.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#713f12">gegen Abrutschen: Kerbe mit der Dreikantfeile</text></g>
+</g>
+<!-- step 5: senkrecht, ausreißen, seife -->
+<g data-in="5">
+<text x="480" y="52" font-size="32" fill="#78350f" text-anchor="middle" font-weight="800">Arbeitsweise 3: sägen</text>
+<rect x="120" y="260" width="330" height="70" fill="#fcd9a8" stroke="#a16207" stroke-width="3"/>
+<rect x="278" y="120" width="12" height="230" fill="#475569"/>
+<path d="M290 260 L330 260 L330 220" fill="none" stroke="#dc2626" stroke-width="4"/><text x="360" y="225" font-size="20" fill="#dc2626" text-anchor="middle" font-weight="800">90°</text>
+<g class="pop" style="transition-delay:1s"><rect x="520.0" y="110.0" width="380.0" height="56.0" rx="28.0" fill="#fff" stroke="#d97706" stroke-width="2"/><text x="710.0" y="145.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#78350f">senkrecht zum Werkstück</text></g>
+<g class="pop" style="transition-delay:3.5s"><rect x="520.0" y="185.0" width="380.0" height="56.0" rx="28.0" fill="#fff" stroke="#d97706" stroke-width="2"/><text x="710.0" y="220.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#78350f">nicht zu fest drücken</text></g>
+<g class="pop" style="transition-delay:7s"><rect x="520.0" y="260.0" width="380.0" height="70.0" rx="35.0" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="710.0" y="301.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#991b1b">am Ende: weniger Druck</text></g>
+<text x="710" y="362" font-size="19" fill="#991b1b" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:9s">sonst reißt die Unterseite aus</text>
+<g class="pop" style="transition-delay:13s"><rect x="150.0" y="430.0" width="660.0" height="64.0" rx="32.0" fill="#16a34a"/><text x="480.0" y="469.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#fff">💡 Sägeblatt mit Kerze oder Seife einreiben</text></g>
+</g>
+</svg>
+</template>
+<template id="scene-k3"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m-k3-94a3b8" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker><marker id="m-k3-a16207" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a16207"/></marker><marker id="m-k3-dc2626" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<style>
+.k3-stroke{animation:k3stroke 3s ease-in-out infinite}
+@keyframes k3stroke{0%,100%{transform:translateX(60px)}55%{transform:translateX(-60px)}}
+</style>
+<defs>
+<pattern id="k3dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="#475569"/><circle cx="11" cy="11" r="2.4" fill="#475569"/></pattern>
+<pattern id="k3hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="10" stroke="#475569" stroke-width="2"/></pattern>
+</defs>
+<rect width="960" height="540" fill="#f5f3ff"/>
+<!-- step 0: raspel -->
+<g data-in="0" data-out="2">
+<text x="480" y="52" font-size="34" fill="#5b21b6" text-anchor="middle" font-weight="800">Raspel = grob</text>
+<rect x="120" y="150" width="430" height="60" rx="6" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+<rect x="120" y="150" width="430" height="60" rx="6" fill="url(#k3dots)"/>
+<rect x="550" y="160" width="40" height="40" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+<rect x="590" y="145" width="220" height="70" rx="30" fill="#7c2d12"/>
+<g class="pop" style="transition-delay:7s"><circle cx="330" cy="120" r="20" fill="#7c3aed"/><text x="330" y="128" font-size="22" fill="#fff" text-anchor="middle" font-weight="800">1</text><text x="330" y="255" font-size="22" fill="#5b21b6" text-anchor="middle" font-weight="800">Raspelkörper</text></g>
+<g class="pop" style="transition-delay:10.5s"><circle cx="570" cy="120" r="20" fill="#7c3aed"/><text x="570" y="128" font-size="22" fill="#fff" text-anchor="middle" font-weight="800">2</text><text x="570" y="255" font-size="22" fill="#5b21b6" text-anchor="middle" font-weight="800">Zwinge</text></g>
+<g class="pop" style="transition-delay:12s"><circle cx="700" cy="120" r="20" fill="#7c3aed"/><text x="700" y="128" font-size="22" fill="#fff" text-anchor="middle" font-weight="800">3</text><text x="720" y="255" font-size="22" fill="#5b21b6" text-anchor="middle" font-weight="800">Heft (Griff)</text></g>
+</g>
+<g data-in="0" data-out="1">
+<g class="pop" style="transition-delay:3s"><rect x="150.0" y="330.0" width="660.0" height="60.0" rx="30.0" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="480.0" y="367.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#5b21b6">grobe, formgebende Bearbeitung von Vollholz</text></g>
+<g class="pop" style="transition-delay:1s"><rect x="330.0" y="420.0" width="300.0" height="54.0" rx="27.0" fill="#7c3aed"/><text x="480.0" y="454.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#fff">nach dem Sägen</text></g>
+</g>
+<!-- step 1: feile -->
+<g data-in="1" data-out="2">
+<rect x="0" y="290" width="960" height="250" fill="#f5f3ff"/>
+<text x="480" y="318" font-size="34" fill="#0369a1" text-anchor="middle" font-weight="800">Feile = fein</text>
+<path d="M120 370 L500 370 L560 392 L560 398 L500 420 L120 420 z" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+<path d="M120 370 L500 370 L500 420 L120 420 z" fill="url(#k3hatch)"/>
+<rect x="556" y="366" width="254" height="58" rx="26" fill="#7c2d12"/>
+<g class="pop" style="transition-delay:9s"><circle cx="300" cy="460" r="18" fill="#0369a1"/><text x="300" y="467" font-size="20" fill="#fff" text-anchor="middle" font-weight="800">2</text><text x="300" y="505" font-size="19" fill="#0c4a6e" text-anchor="middle" font-weight="800">Feilenblatt, schräger Hieb</text></g>
+<g class="pop" style="transition-delay:13s"><circle cx="530" cy="460" r="18" fill="#0369a1"/><text x="530" y="467" font-size="20" fill="#fff" text-anchor="middle" font-weight="800">3</text><text x="530" y="505" font-size="19" fill="#0c4a6e" text-anchor="middle" font-weight="800">Angel</text></g>
+<g class="pop" style="transition-delay:14.5s"><circle cx="690" cy="460" r="18" fill="#0369a1"/><text x="690" y="467" font-size="20" fill="#fff" text-anchor="middle" font-weight="800">4</text><text x="690" y="505" font-size="19" fill="#0c4a6e" text-anchor="middle" font-weight="800">Heft</text></g>
+<g class="pop" style="transition-delay:4s"><rect x="830.0" y="368.0" width="110.0" height="54.0" rx="27.0" fill="#0369a1"/><text x="885.0" y="402.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#fff">glätten</text></g>
+</g>
+<!-- step 2: forms -->
+<g data-in="2" data-out="3">
+<text x="480" y="52" font-size="32" fill="#5b21b6" text-anchor="middle" font-weight="800">Formen (Querschnitt)</text>
+<text x="110" y="150" font-size="24" fill="#5b21b6" text-anchor="start" font-weight="800">Raspeln</text>
+<g class="pop" style="transition-delay:3s"><rect x="290" y="120" width="120" height="34" fill="#cbd5e1" stroke="#475569" stroke-width="3"/><text x="350" y="195" font-size="19" fill="#0f172a" text-anchor="middle" font-weight="800">flach</text></g>
+<g class="pop" style="transition-delay:4s"><path d="M470 154 A60 44 0 0 1 590 154 z" fill="#cbd5e1" stroke="#475569" stroke-width="3"/><text x="530" y="195" font-size="19" fill="#0f172a" text-anchor="middle" font-weight="800">halbrund</text></g>
+<g class="pop" style="transition-delay:5s"><circle cx="710" cy="134" r="26" fill="#cbd5e1" stroke="#475569" stroke-width="3"/><text x="710" y="195" font-size="19" fill="#0f172a" text-anchor="middle" font-weight="800">rund</text></g>
+<line x1="80" y1="240" x2="880" y2="240" stroke="#c4b5fd" stroke-width="3"/>
+<text x="110" y="350" font-size="24" fill="#0369a1" text-anchor="start" font-weight="800">Feilen</text>
+<g class="pop" style="transition-delay:7s"><rect x="250" y="310" width="110" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="3"/><text x="305" y="390" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">Flachstumpffeile</text></g>
+<g class="pop" style="transition-delay:8.5s"><path d="M420 344 A55 40 0 0 1 530 344 z" fill="#e2e8f0" stroke="#475569" stroke-width="3"/><text x="475" y="390" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">Halbrundfeile</text></g>
+<g class="pop" style="transition-delay:10s"><circle cx="640" cy="322" r="24" fill="#e2e8f0" stroke="#475569" stroke-width="3"/><text x="640" y="390" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">Rundfeile</text></g>
+<g class="pop" style="transition-delay:11.5s"><path d="M760 348 L800 286 L840 348 z" fill="#e2e8f0" stroke="#475569" stroke-width="3"/><text x="800" y="390" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">Dreikantfeile</text></g>
+</g>
+<!-- step 3: stroke -->
+<g data-in="3" data-out="4">
+<text x="480" y="52" font-size="32" fill="#5b21b6" text-anchor="middle" font-weight="800">Raspeln und Feilen arbeiten auf Stoß</text>
+<rect x="330" y="290" width="300" height="80" fill="#fcd9a8" stroke="#a16207" stroke-width="3"/>
+<rect x="290" y="330" width="60" height="110" rx="6" fill="#475569"/><rect x="610" y="330" width="60" height="110" rx="6" fill="#475569"/>
+<g class="k3-stroke">
+<rect x="260" y="262" width="330" height="26" fill="#e2e8f0" stroke="#475569" stroke-width="3"/><rect x="260" y="262" width="330" height="26" fill="url(#k3hatch)"/>
+<rect x="590" y="252" width="150" height="46" rx="20" fill="#7c2d12"/>
+<text x="700" y="232" font-size="40" text-anchor="middle" dominant-baseline="central">✋</text><text x="290" y="232" font-size="40" text-anchor="middle" dominant-baseline="central">🤚</text>
+</g>
+<path d="M560 180 L340 180" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k3-dc2626)" class="flow"/>
+<text x="450" y="158" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="800">mit Druck vom Körper weg</text>
+<path d="M340 110 L560 110" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k3-94a3b8)" class="pop" style="transition-delay:13s"/>
+<text x="450" y="98" font-size="20" fill="#64748b" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:13s">ohne Druck zurück</text>
+<g class="pop" style="transition-delay:1s"><rect x="120.0" y="465.0" width="330.0" height="52.0" rx="26.0" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="285.0" y="498.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#5b21b6">Werkstück fest einspannen</text></g>
+<g class="pop" style="transition-delay:4s"><rect x="490.0" y="465.0" width="360.0" height="52.0" rx="26.0" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="670.0" y="497.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#5b21b6">eine Hand am Heft, eine am Blattende</text></g>
+</g>
+<!-- step 4: rules -->
+<g data-in="4" data-out="5">
+<text x="480" y="52" font-size="32" fill="#5b21b6" text-anchor="middle" font-weight="800">Zwei Regeln</text>
+<rect x="60" y="90" width="400" height="400" rx="22" fill="#fff" stroke="#ef4444" stroke-width="3"/>
+<rect x="110" y="170" width="300" height="110" fill="#fcd9a8" stroke="#a16207" stroke-width="3"/>
+<g stroke="#a16207" stroke-width="2"><line x1="110" y1="195" x2="410" y2="195"/><line x1="110" y1="220" x2="410" y2="220"/><line x1="110" y1="245" x2="410" y2="245"/></g>
+<path d="M380 150 L140 150" fill="none" stroke="#a16207" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k3-a16207)"/><text x="260" y="135" font-size="18" fill="#a16207" text-anchor="middle" font-weight="800">Faserrichtung</text>
+<text x="260" y="350" font-size="23" fill="#991b1b" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:1s">Nie gegen die</text>
+<text x="260" y="382" font-size="23" fill="#991b1b" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:1s">Holzfaser raspeln</text>
+<rect x="500" y="90" width="400" height="400" rx="22" fill="#fff" stroke="#16a34a" stroke-width="3"/>
+<path d="M560 280 L560 190 L780 190 L840 220 L840 280 z" fill="#fcd9a8" stroke="#a16207" stroke-width="3"/>
+<line pathLength="1" class="draw" style="transition-delay:6s" x1="780" y1="190" x2="840" y2="220" stroke="#16a34a" stroke-width="8"/>
+<text x="840" y="170" font-size="20" fill="#166534" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:7s">Fase</text>
+<text x="700" y="350" font-size="23" fill="#166534" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:5s">Kante anfasen:</text>
+<text x="700" y="382" font-size="23" fill="#166534" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:8s">Holz reißt nicht aus</text>
+</g>
+<!-- step 5: care -->
+<g data-in="5">
+<text x="480" y="52" font-size="32" fill="#5b21b6" text-anchor="middle" font-weight="800">Pflege</text>
+<g class="pop" style="transition-delay:1s"><rect x="110.0" y="100.0" width="740.0" height="68.0" rx="34.0" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="480.0" y="142.28" text-anchor="middle" font-size="23.0" font-weight="800" fill="#5b21b6">🧹 reinigen mit der Feilenbürste</text></g>
+<g class="pop" style="transition-delay:5s"><rect x="110.0" y="190.0" width="740.0" height="68.0" rx="34.0" fill="#fff" stroke="#ef4444" stroke-width="2"/><text x="480.0" y="231.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#991b1b">🚫 kein anderes Werkzeug aus Metall berühren</text></g>
+<text x="480" y="320" font-size="26" fill="#5b21b6" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:11s">Heft locker?</text>
+<g class="pop" style="transition-delay:13s"><rect x="80.0" y="345.0" width="390.0" height="68.0" rx="34.0" fill="#fde047"/><text x="275.0" y="385.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#713f12">aus 15 bis 20 cm Höhe fallen lassen</text></g>
+<g class="pop" style="transition-delay:18s"><rect x="490.0" y="345.0" width="390.0" height="68.0" rx="34.0" fill="#fde047"/><text x="685.0" y="385.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#713f12">sonst: Holzspäne ins Heft</text></g>
+</g>
+</svg>
+</template>
+<template id="scene-k4"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><defs></defs>
+<rect width="960" height="540" fill="#fef2f2"/>
+<!-- step 0 -->
+<g data-in="0" data-out="1">
+<text x="480" y="70" font-size="38" fill="#7f1d1d" text-anchor="middle" font-weight="800">Fügen = Teile verbinden</text>
+<g class="pop" style="transition-delay:6s"><rect x="50" y="150" width="195" height="230" rx="22" fill="#fff" stroke="#b91c1c" stroke-width="3"/><text x="147" y="235" font-size="76" text-anchor="middle" dominant-baseline="central">🔨</text><text x="147" y="340" font-size="26" fill="#7f1d1d" text-anchor="middle" font-weight="800">nageln</text></g>
+<g class="pop" style="transition-delay:7s"><rect x="270" y="150" width="195" height="230" rx="22" fill="#fff" stroke="#b91c1c" stroke-width="3"/><text x="367" y="235" font-size="76" text-anchor="middle" dominant-baseline="central">🪛</text><text x="367" y="340" font-size="26" fill="#7f1d1d" text-anchor="middle" font-weight="800">schrauben</text></g>
+<g class="pop" style="transition-delay:8s"><rect x="490" y="150" width="195" height="230" rx="22" fill="#fff" stroke="#b91c1c" stroke-width="3"/><rect x="560" y="200" width="56" height="76" rx="10" fill="#d6a05a" stroke="#a16207" stroke-width="3"/><g stroke="#a16207" stroke-width="2"><line x1="572" y1="206" x2="572" y2="270"/><line x1="588" y1="206" x2="588" y2="270"/><line x1="604" y1="206" x2="604" y2="270"/></g><text x="587" y="340" font-size="26" fill="#7f1d1d" text-anchor="middle" font-weight="800">dübeln</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="710" y="150" width="195" height="230" rx="22" fill="#fff" stroke="#b91c1c" stroke-width="3"/><text x="807" y="235" font-size="76" text-anchor="middle" dominant-baseline="central">🧴</text><text x="807" y="340" font-size="26" fill="#7f1d1d" text-anchor="middle" font-weight="800">leimen</text></g>
+</g>
+<!-- step 1: nageln -->
+<g data-in="1" data-out="3">
+<text x="480" y="52" font-size="34" fill="#7f1d1d" text-anchor="middle" font-weight="800">🔨 Nageln: einfach und schnell</text>
+<rect x="90" y="250" width="330" height="40" fill="#fcd9a8" stroke="#a16207" stroke-width="3"/>
+<rect x="90" y="290" width="330" height="130" fill="#e8b878" stroke="#a16207" stroke-width="3"/>
+<rect x="250" y="246" width="8" height="120" fill="#475569"/><rect x="238" y="238" width="32" height="10" rx="3" fill="#334155"/>
+<path d="M440 250 L440 290" stroke="#b91c1c" stroke-width="4"/><text x="470" y="278" font-size="20" fill="#b91c1c" text-anchor="middle" font-weight="800">1×</text>
+<path d="M60 246 L60 366" stroke="#b91c1c" stroke-width="4"/><text x="40" y="315" font-size="20" fill="#b91c1c" text-anchor="middle" font-weight="800">3×</text>
+<g class="pop" style="transition-delay:3s"><rect x="90.0" y="100.0" width="380.0" height="54.0" rx="27.0" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="280.0" y="134.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">Nagel 3-mal so lang wie Brett dick</text></g>
+<g class="pop" style="transition-delay:8s"><rect x="90.0" y="170.0" width="380.0" height="54.0" rx="27.0" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="280.0" y="204.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">mittig entlang der Nagellinie</text></g>
+</g>
+<g data-in="1" data-out="2">
+<rect x="540" y="290" width="360" height="130" fill="#e8b878" stroke="#a16207" stroke-width="3"/>
+<g class="pop" style="transition-delay:11s" stroke="#475569" stroke-width="8" stroke-linecap="round"><line x1="610" y1="250" x2="640" y2="370"/><line x1="720" y1="250" x2="690" y2="370"/><line x1="790" y1="250" x2="820" y2="370"/></g>
+<g class="pop" style="transition-delay:12s"><rect x="540.0" y="140.0" width="360.0" height="60.0" rx="30.0" fill="#b91c1c"/><text x="720.0" y="177.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#fff">V-förmig hält besser</text></g>
+</g>
+<g data-in="2" data-out="3">
+<rect x="520" y="90" width="400" height="360" fill="#fef2f2"/>
+<rect x="640" y="230" width="14" height="150" fill="#475569"/><rect x="622" y="380" width="50" height="14" rx="4" fill="#334155"/>
+<rect x="600" y="394" width="250" height="26" fill="#94a3b8"/><text x="760" y="445" font-size="17" fill="#475569" text-anchor="middle" font-weight="800">Metallunterlage</text>
+<path d="M640 230 L647 214 L654 230 z" fill="#475569"/>
+<text x="700" y="170" font-size="70" text-anchor="middle" dominant-baseline="central" class="pop" style="transition-delay:3s">🔨</text>
+<g class="pop" style="transition-delay:5s"><rect x="540.0" y="100.0" width="130.0" height="40.0" rx="20.0" fill="#fde047"/><text x="605.0" y="126.48" text-anchor="middle" font-size="18.0" font-weight="800" fill="#713f12">stauchen</text></g>
+<text x="800" y="290" font-size="20" fill="#7f1d1d" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:9s">stumpfe Spitze:</text>
+<text x="800" y="318" font-size="20" fill="#7f1d1d" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:9s">Holz spaltet nicht</text>
+</g>
+<!-- step 3: schrauben -->
+<g data-in="3" data-out="4">
+<text x="480" y="52" font-size="34" fill="#7f1d1d" text-anchor="middle" font-weight="800">🪛 Schrauben: wieder lösbar</text>
+<rect x="90" y="230" width="300" height="50" fill="#fcd9a8" stroke="#a16207" stroke-width="3"/>
+<rect x="90" y="280" width="300" height="150" fill="#e8b878" stroke="#a16207" stroke-width="3"/>
+<path d="M215 230 L265 230 L248 250 L232 250 z" fill="#475569"/>
+<rect x="232" y="250" width="16" height="30" fill="#64748b"/>
+<path d="M232 280 l16 8 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l16 8 l-8 14 l-8 -14 z" fill="#64748b" stroke="#334155" stroke-width="2"/>
+<text x="430" y="262" font-size="18" fill="#b91c1c" text-anchor="start" font-weight="800">Schaft</text>
+<text x="430" y="340" font-size="18" fill="#475569" text-anchor="start" font-weight="800">Gewinde</text>
+<g class="pop" style="transition-delay:4s"><rect x="520.0" y="100.0" width="390.0" height="56.0" rx="28.0" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="715.0" y="135.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">Senkkopf: verdeckte Schraubung</text></g>
+<g class="pop" style="transition-delay:8s"><rect x="520.0" y="175.0" width="390.0" height="56.0" rx="28.0" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="715.0" y="209.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#7f1d1d">Schaft so lang wie oberes Brett dick</text></g>
+<g class="pop" style="transition-delay:13s"><rect x="520.0" y="250.0" width="390.0" height="56.0" rx="28.0" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="715.0" y="285.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">hartes Holz vorbohren</text></g>
+<g class="pop" style="transition-delay:16s"><rect x="520.0" y="325.0" width="390.0" height="56.0" rx="28.0" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="715.0" y="360.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">senkrecht eindrehen</text></g>
+</g>
+<!-- step 4: duebeln -->
+<g data-in="4" data-out="5">
+<text x="480" y="52" font-size="34" fill="#7f1d1d" text-anchor="middle" font-weight="800">Dübeln: sichtbar oder unsichtbar</text>
+<rect x="90" y="190" width="300" height="80" fill="#fcd9a8" stroke="#a16207" stroke-width="3"/>
+<rect x="90" y="270" width="300" height="80" fill="#e8b878" stroke="#a16207" stroke-width="3"/>
+<rect x="215" y="225" width="50" height="100" fill="#fef2f2" stroke="#7c2d12" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="219" y="229" width="42" height="84" rx="8" fill="#d6a05a" stroke="#a16207" stroke-width="3"/>
+<g stroke="#a16207" stroke-width="2"><line x1="230" y1="234" x2="230" y2="308"/><line x1="240" y1="234" x2="240" y2="308"/><line x1="250" y1="234" x2="250" y2="308"/></g>
+<text x="240" y="395" font-size="19" fill="#7c2d12" text-anchor="middle" font-weight="800">Loch 3 mm tiefer</text>
+<g class="pop" style="transition-delay:5s"><rect x="470.0" y="100.0" width="440.0" height="56.0" rx="28.0" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="690.0" y="135.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">mit Leim: sehr haltbar</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="470.0" y="175.0" width="440.0" height="56.0" rx="28.0" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="690.0" y="209.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#7f1d1d">Dübel halb so dick wie das Brett</text></g>
+<g class="pop" style="transition-delay:13s"><rect x="470.0" y="250.0" width="440.0" height="56.0" rx="28.0" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="690.0" y="284.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#7f1d1d">Loch 3 mm tiefer als Dübellänge</text></g>
+<g class="pop" style="transition-delay:18s"><rect x="470.0" y="325.0" width="440.0" height="56.0" rx="28.0" fill="#fde047"/><text x="690.0" y="359.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#713f12">verdeckt: Dübelspitzen zum Markieren</text></g>
+</g>
+<!-- step 5: leimen -->
+<g data-in="5">
+<text x="480" y="52" font-size="34" fill="#7f1d1d" text-anchor="middle" font-weight="800">🧴 Leimen: unlösbar</text>
+<rect x="100" y="210" width="280" height="50" fill="#fcd9a8" stroke="#a16207" stroke-width="3"/>
+<rect x="100" y="266" width="280" height="50" fill="#e8b878" stroke="#a16207" stroke-width="3"/>
+<rect x="100" y="260" width="280" height="6" fill="#fef08a"/>
+<path d="M220 170 L260 170 L260 360 L220 360" fill="none" stroke="#475569" stroke-width="12" class="pop" style="transition-delay:13s"/>
+<text x="240" y="405" font-size="20" fill="#475569" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:13s">Leimzwinge</text>
+<g class="pop" style="transition-delay:3s"><rect x="470.0" y="100.0" width="440.0" height="56.0" rx="28.0" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="690.0" y="134.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#7f1d1d">Flächen trocken, fett- und staubfrei</text></g>
+<g class="pop" style="transition-delay:8s"><rect x="470.0" y="175.0" width="440.0" height="56.0" rx="28.0" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="690.0" y="210.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">Leim dünn und gleichmäßig</text></g>
+<g class="pop" style="transition-delay:12s"><rect x="470.0" y="250.0" width="440.0" height="56.0" rx="28.0" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="690.0" y="285.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#7f1d1d">mit der Leimzwinge pressen</text></g>
+<g class="pop" style="transition-delay:16s"><rect x="470.0" y="325.0" width="440.0" height="56.0" rx="28.0" fill="#fde047"/><text x="690.0" y="359.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#713f12">überschüssigen Leim sofort entfernen</text></g>
+</g>
+</svg>
+</template>
+<template id="scene-k5"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m-k5-15803d" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="m-k5-38bdf8" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/></marker><marker id="m-k5-7c2d12" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c2d12"/></marker></defs>
+<style>
+.k5-shrink{transform-box:fill-box;transform-origin:center;animation:k5shrink 4s ease-in-out infinite}
+@keyframes k5shrink{0%,100%{transform:scale(1)}50%{transform:scale(.8)}}
+.k5-swell{transform-box:fill-box;transform-origin:center;animation:k5swell 4s ease-in-out infinite}
+@keyframes k5swell{0%,100%{transform:scale(.8)}50%{transform:scale(1)}}
+</style>
+<rect width="960" height="540" fill="#f0fdf4"/>
+<!-- step 0: tree to sawmill -->
+<g data-in="0" data-out="1">
+<text x="480" y="60" font-size="34" fill="#14532d" text-anchor="middle" font-weight="800">Vom Baum zum Schnittholz</text>
+<text x="150" y="260" font-size="130" text-anchor="middle" dominant-baseline="central" class="pop" style="transition-delay:.5s">🌲</text>
+<path d="M250 260 L350 260" fill="none" stroke="#15803d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k5-15803d)" pathLength="1" class="draw" style="transition-delay:2s"/>
+<g class="pop" style="transition-delay:3s"><rect x="380" y="180" width="220" height="160" rx="16" fill="#fff" stroke="#15803d" stroke-width="3"/><text x="490" y="240" font-size="70" text-anchor="middle" dominant-baseline="central">🏭</text><text x="490" y="318" font-size="24" fill="#14532d" text-anchor="middle" font-weight="800">Sägewerk</text></g>
+<path d="M620 260 L720 260" fill="none" stroke="#15803d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k5-15803d)" pathLength="1" class="draw" style="transition-delay:5s"/>
+<g class="pop" style="transition-delay:6s"><rect x="745" y="215" width="170" height="24" fill="#fcd9a8" stroke="#a16207" stroke-width="3"/><rect x="745" y="247" width="170" height="24" fill="#fcd9a8" stroke="#a16207" stroke-width="3"/><rect x="745" y="279" width="170" height="24" fill="#fcd9a8" stroke="#a16207" stroke-width="3"/><text x="830" y="350" font-size="24" fill="#14532d" text-anchor="middle" font-weight="800">Schnittholz</text></g>
+</g>
+<!-- steps 1-2: trunk cross-section -->
+<g data-in="1" data-out="3">
+<text x="480" y="48" font-size="30" fill="#14532d" text-anchor="middle" font-weight="800">Handelsformen im Stammquerschnitt</text>
+<circle cx="270" cy="300" r="205" fill="#7c2d12"/>
+<circle cx="270" cy="300" r="190" fill="#f3d2a2"/>
+<g fill="none" stroke="#d6a05a" stroke-width="2"><circle cx="270" cy="300" r="150"/><circle cx="270" cy="300" r="110"/><circle cx="270" cy="300" r="70"/><circle cx="270" cy="300" r="34"/></g>
+</g>
+<g data-in="1" data-out="3">
+<g class="pop" style="transition-delay:2s"><path d="M96 240 A190 190 0 0 0 96 360 z" fill="#b45309" fill-opacity=".8" stroke="#7c2d12" stroke-width="3"/><circle cx="60" cy="300" r="20" fill="#15803d"/><text x="60" y="308" font-size="22" fill="#fff" text-anchor="middle" font-weight="800">1</text></g>
+<g class="pop" style="transition-delay:7s"><rect x="104" y="200" width="20" height="200" fill="#fde68a" stroke="#a16207" stroke-width="3"/><rect x="130" y="170" width="20" height="260" fill="#fde68a" stroke="#a16207" stroke-width="3"/><circle cx="127" cy="145" r="20" fill="#15803d"/><text x="127" y="153" font-size="22" fill="#fff" text-anchor="middle" font-weight="800">2</text></g>
+<g class="pop" style="transition-delay:12s"><rect x="158" y="150" width="44" height="300" fill="#fbbf24" stroke="#a16207" stroke-width="3"/><circle cx="180" cy="125" r="20" fill="#15803d"/><text x="180" y="133" font-size="22" fill="#fff" text-anchor="middle" font-weight="800">3</text></g>
+<g class="pop" style="transition-delay:3s"><rect x="520.0" y="110.0" width="390.0" height="60.0" rx="30.0" fill="#fff" stroke="#15803d" stroke-width="2"/><text x="715.0" y="148.28" text-anchor="middle" font-size="23.0" font-weight="800" fill="#14532d">1 Schwarten: ganz außen</text></g>
+<g class="pop" style="transition-delay:8s"><rect x="520.0" y="190.0" width="390.0" height="60.0" rx="30.0" fill="#fff" stroke="#15803d" stroke-width="2"/><text x="715.0" y="228.28" text-anchor="middle" font-size="23.0" font-weight="800" fill="#14532d">2 Bretter: dünn und breit</text></g>
+<g class="pop" style="transition-delay:13s"><rect x="520.0" y="270.0" width="390.0" height="60.0" rx="30.0" fill="#fff" stroke="#15803d" stroke-width="2"/><text x="715.0" y="308.28" text-anchor="middle" font-size="23.0" font-weight="800" fill="#14532d">3 Bohlen: dicker</text></g>
+</g>
+<g data-in="2" data-out="3">
+<g class="pop" style="transition-delay:1s"><rect x="370" y="180" width="34" height="34" fill="#a3e635" stroke="#3f6212" stroke-width="3"/><rect x="370" y="222" width="34" height="34" fill="#a3e635" stroke="#3f6212" stroke-width="3"/><rect x="370" y="344" width="34" height="34" fill="#a3e635" stroke="#3f6212" stroke-width="3"/><circle cx="430" cy="218" r="20" fill="#15803d"/><text x="430" y="226" font-size="22" fill="#fff" text-anchor="middle" font-weight="800">4</text></g>
+<g class="pop" style="transition-delay:7s"><rect x="212" y="225" width="140" height="150" fill="#f97316" fill-opacity=".85" stroke="#7c2d12" stroke-width="3"/><circle cx="282" cy="300" r="20" fill="#15803d"/><text x="282" y="308" font-size="22" fill="#fff" text-anchor="middle" font-weight="800">5</text></g>
+<g class="pop" style="transition-delay:2s"><rect x="520.0" y="350.0" width="390.0" height="60.0" rx="30.0" fill="#fff" stroke="#15803d" stroke-width="2"/><text x="715.0" y="388.28" text-anchor="middle" font-size="23.0" font-weight="800" fill="#14532d">4 Leisten: schmal</text></g>
+<g class="pop" style="transition-delay:8s"><rect x="520.0" y="430.0" width="390.0" height="60.0" rx="30.0" fill="#fff" stroke="#15803d" stroke-width="2"/><text x="715.0" y="467.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#14532d">5 Kantholz: Block aus der Mitte</text></g>
+</g>
+<!-- step 3: drying -->
+<g data-in="3" data-out="4">
+<text x="480" y="52" font-size="32" fill="#14532d" text-anchor="middle" font-weight="800">Trocknen</text>
+<text x="150" y="160" font-size="60" text-anchor="middle" dominant-baseline="central">💧</text><text x="150" y="225" font-size="20" fill="#0369a1" text-anchor="middle" font-weight="800">viel Wasser</text>
+<g class="pop" style="transition-delay:8s">
+<g fill="#fcd9a8" stroke="#a16207" stroke-width="3"><rect x="300" y="140" width="360" height="22"/><rect x="300" y="192" width="360" height="22"/><rect x="300" y="244" width="360" height="22"/><rect x="300" y="296" width="360" height="22"/></g>
+<g fill="#7c2d12"><rect x="330" y="162" width="20" height="30"/><rect x="610" y="162" width="20" height="30"/><rect x="330" y="214" width="20" height="30"/><rect x="610" y="214" width="20" height="30"/><rect x="330" y="266" width="20" height="30"/><rect x="610" y="266" width="20" height="30"/></g>
+<path d="M370 177 L590 177" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k5-38bdf8)" class="flow"/><path d="M370 229 L590 229" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k5-38bdf8)" class="flow"/><path d="M370 281 L590 281" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k5-38bdf8)" class="flow"/>
+<text x="760" y="235" font-size="22" fill="#0369a1" text-anchor="middle" font-weight="800">Luft</text>
+<text x="480" y="355" font-size="22" fill="#14532d" text-anchor="middle" font-weight="800">gestapelt, im Freien oder in Trockenkammern</text>
+</g>
+<g class="pop" style="transition-delay:13s"><rect x="110.0" y="400.0" width="740.0" height="64.0" rx="32.0" fill="#15803d"/><text x="480.0" y="439.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#fff">danach: Halbzeuge (Leisten, Stäbe, gehobelte Bretter)</text></g>
+</g>
+<!-- step 4: holz arbeitet -->
+<g data-in="4" data-out="5">
+<text x="480" y="52" font-size="34" fill="#14532d" text-anchor="middle" font-weight="800">Holz arbeitet</text>
+<g class="pop" style="transition-delay:2s">
+<rect x="80" y="100" width="380" height="260" rx="22" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
+<rect class="k5-shrink" x="170" y="150" width="200" height="90" fill="#fcd9a8" stroke="#a16207" stroke-width="3"/>
+<text x="270" y="290" font-size="28" fill="#b45309" text-anchor="middle" font-weight="800">Schwinden</text>
+<text x="270" y="325" font-size="20" fill="#b45309" text-anchor="middle" font-weight="800">trocknet: wird kleiner</text>
+</g>
+<g class="pop" style="transition-delay:7s">
+<rect x="500" y="100" width="380" height="260" rx="22" fill="#fff" stroke="#0ea5e9" stroke-width="3"/>
+<rect class="k5-swell" x="590" y="150" width="200" height="90" fill="#fcd9a8" stroke="#a16207" stroke-width="3"/>
+<text x="690" y="290" font-size="28" fill="#0369a1" text-anchor="middle" font-weight="800">Quellen</text>
+<text x="690" y="325" font-size="20" fill="#0369a1" text-anchor="middle" font-weight="800">Feuchtigkeit: wird größer</text>
+</g>
+<g class="pop" style="transition-delay:14s"><rect x="90.0" y="400.0" width="780.0" height="70.0" rx="35.0" fill="#fde047"/><text x="480.0" y="442.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#713f12">weiter weg von der Stammmitte = stärkere Verformung</text></g>
+</g>
+<!-- step 5: furnier -->
+<g data-in="5">
+<text x="480" y="52" font-size="34" fill="#14532d" text-anchor="middle" font-weight="800">Furniere</text>
+<rect x="200" y="250" width="560" height="90" fill="#e8d5b5" stroke="#a16207" stroke-width="3"/>
+<text x="480" y="305" font-size="22" fill="#78350f" text-anchor="middle" font-weight="800">weniger wertvolles Holz</text>
+<rect class="pop" style="transition-delay:9s" x="200" y="232" width="560" height="18" fill="#7c2d12" stroke="#431407" stroke-width="2"/>
+<g class="pop" style="transition-delay:2s"><rect x="130.0" y="110.0" width="700.0" height="60.0" rx="30.0" fill="#fff" stroke="#15803d" stroke-width="2"/><text x="480.0" y="147.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#14532d">dünne Blätter aus wertvollen Hölzern</text></g>
+<path d="M480 180 L480 222" fill="none" stroke="#7c2d12" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k5-7c2d12)" class="pop" style="transition-delay:9s"/>
+<g class="pop" style="transition-delay:11s"><rect x="180.0" y="390.0" width="600.0" height="64.0" rx="32.0" fill="#15803d"/><text x="480.0" y="430.28" text-anchor="middle" font-size="23.0" font-weight="800" fill="#fff">aufgeleimt: wertet das Holz auf</text></g>
+</g>
+</svg>
+</template>
+<template id="scene-k6"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><defs></defs>
+<defs>
+<pattern id="k6span" width="22" height="16" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="9" height="3" fill="#92400e" transform="rotate(20 6 4)"/><rect x="12" y="9" width="8" height="3" fill="#b45309" transform="rotate(-25 16 10)"/><rect x="3" y="11" width="6" height="2" fill="#78350f"/></pattern>
+<pattern id="k6faser" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".9" fill="#92400e"/><circle cx="4.5" cy="4.5" r=".9" fill="#a16207"/></pattern>
+</defs>
+<rect width="960" height="540" fill="#fefce8"/>
+<!-- step 0 -->
+<g data-in="0" data-out="1">
+<text x="480" y="60" font-size="36" fill="#713f12" text-anchor="middle" font-weight="800">Holzwerkstoffe</text>
+<text x="480" y="100" font-size="22" fill="#713f12" text-anchor="middle" font-weight="700">Platten aus …</text>
+<g class="pop" style="transition-delay:2s"><rect x="90.0" y="125.0" width="240.0" height="56.0" rx="28.0" fill="#fff" stroke="#a16207" stroke-width="2"/><text x="210.0" y="160.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#713f12">Holzspänen</text></g>
+<g class="pop" style="transition-delay:3s"><rect x="360.0" y="125.0" width="240.0" height="56.0" rx="28.0" fill="#fff" stroke="#a16207" stroke-width="2"/><text x="480.0" y="160.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#713f12">Holzfasern</text></g>
+<g class="pop" style="transition-delay:4s"><rect x="630.0" y="125.0" width="240.0" height="56.0" rx="28.0" fill="#fff" stroke="#a16207" stroke-width="2"/><text x="750.0" y="160.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#713f12">Holzresten</text></g>
+<g class="pop" style="transition-delay:7s"><rect x="90" y="250" width="370" height="200" rx="22" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/><text x="275" y="310" font-size="60" text-anchor="middle" dominant-baseline="central">♻️</text><text x="275" y="385" font-size="24" fill="#166534" text-anchor="middle" font-weight="800">umweltschonend</text><text x="275" y="418" font-size="18" fill="#166534" text-anchor="middle" font-weight="700">minderwertiges Holz wird genutzt</text></g>
+<g class="pop" style="transition-delay:12s"><rect x="500" y="250" width="370" height="200" rx="22" fill="#dbeafe" stroke="#3b82f6" stroke-width="3"/><text x="685" y="310" font-size="60" text-anchor="middle" dominant-baseline="central">📏</text><text x="685" y="385" font-size="24" fill="#1e3a8a" text-anchor="middle" font-weight="800">arbeiten nicht</text><text x="685" y="418" font-size="18" fill="#1e3a8a" text-anchor="middle" font-weight="700">kaum Schwinden und Quellen</text></g>
+</g>
+<!-- step 1: span -->
+<g data-in="1" data-out="2">
+<text x="480" y="52" font-size="34" fill="#713f12" text-anchor="middle" font-weight="800">1 Spanwerkstoffe</text>
+<rect x="80" y="110" width="300" height="80" fill="#f3d2a2" stroke="#a16207" stroke-width="3"/><rect x="80" y="110" width="300" height="80" fill="url(#k6span)"/>
+<text x="230" y="225" font-size="22" fill="#713f12" text-anchor="middle" font-weight="800">Spanplatte, OSB-Platte</text>
+<text x="230" y="275" font-size="19" fill="#713f12" text-anchor="middle" font-weight="700" class="pop" style="transition-delay:6s">Späne + Bindemittel,</text>
+<text x="230" y="300" font-size="19" fill="#713f12" text-anchor="middle" font-weight="700" class="pop" style="transition-delay:6s">bei hoher Temperatur gepresst</text>
+<g class="pop" style="transition-delay:11s"><rect x="470.0" y="100.0" width="430.0" height="54.0" rx="27.0" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="685.0" y="134.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#166534">👍 preiswert</text></g>
+<g class="pop" style="transition-delay:13s"><rect x="470.0" y="168.0" width="430.0" height="54.0" rx="27.0" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="685.0" y="202.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#166534">👍 gut zu schrauben und zu nageln</text></g>
+<g class="pop" style="transition-delay:17s"><rect x="470.0" y="250.0" width="430.0" height="54.0" rx="27.0" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="685.0" y="284.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#991b1b">👎 quillt bei Feuchtigkeit</text></g>
+<g class="pop" style="transition-delay:20s"><rect x="110.0" y="400.0" width="740.0" height="64.0" rx="32.0" fill="#fde047"/><text x="480.0" y="439.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#713f12">Verwendung: Möbelbau, Wand- und Deckenverkleidung</text></g>
+</g>
+<!-- steps 2-3: faser -->
+<g data-in="2" data-out="4">
+<text x="480" y="52" font-size="34" fill="#713f12" text-anchor="middle" font-weight="800">2 Faserwerkstoffe</text>
+<text x="480" y="88" font-size="20" fill="#713f12" text-anchor="middle" font-weight="700">Holzfasern mit Leim gepresst</text>
+<g class="pop" style="transition-delay:7s"><rect x="50" y="115" width="270" height="130" rx="20" fill="#fff" stroke="#a16207" stroke-width="3"/><rect x="80" y="135" width="210" height="22" fill="#b98a4e"/><rect x="80" y="135" width="210" height="22" fill="url(#k6faser)"/><text x="185" y="195" font-size="30" fill="#713f12" text-anchor="middle" font-weight="800">HDF</text><text x="185" y="226" font-size="19" fill="#713f12" text-anchor="middle" font-weight="700">harte Faserplatte</text></g>
+<g class="pop" style="transition-delay:10s"><rect x="345" y="115" width="270" height="130" rx="20" fill="#fff" stroke="#a16207" stroke-width="3"/><rect x="375" y="130" width="210" height="30" fill="#d6b07a"/><rect x="375" y="130" width="210" height="30" fill="url(#k6faser)"/><text x="480" y="195" font-size="30" fill="#713f12" text-anchor="middle" font-weight="800">MDF</text><text x="480" y="226" font-size="19" fill="#713f12" text-anchor="middle" font-weight="700">mitteldichte Faserplatte</text></g>
+<g class="pop" style="transition-delay:13s"><rect x="640" y="115" width="270" height="130" rx="20" fill="#fff" stroke="#a16207" stroke-width="3"/><rect x="670" y="125" width="210" height="38" fill="#ecd9b6"/><rect x="670" y="125" width="210" height="38" fill="url(#k6faser)"/><text x="775" y="195" font-size="30" fill="#713f12" text-anchor="middle" font-weight="800">LDF</text><text x="775" y="226" font-size="19" fill="#713f12" text-anchor="middle" font-weight="700">leichte Faserplatte</text></g>
+</g>
+<g data-in="3" data-out="4">
+<g class="pop" style="transition-delay:.5s"><rect x="50.0" y="265.0" width="270.0" height="48.0" rx="24.0" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="185.0" y="295.48" text-anchor="middle" font-size="18.0" font-weight="800" fill="#166534">👍 kein Verziehen</text></g>
+<g class="pop" style="transition-delay:2.5s"><rect x="50.0" y="322.0" width="270.0" height="48.0" rx="24.0" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="185.0" y="352.48" text-anchor="middle" font-size="18.0" font-weight="800" fill="#166534">👍 große Flächen</text></g>
+<g class="pop" style="transition-delay:5s"><rect x="345.0" y="265.0" width="270.0" height="48.0" rx="24.0" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="480.0" y="295.48" text-anchor="middle" font-size="18.0" font-weight="800" fill="#166534">👍 leicht zu bearbeiten</text></g>
+<g class="pop" style="transition-delay:7s"><rect x="345.0" y="322.0" width="270.0" height="48.0" rx="24.0" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="480.0" y="352.48" text-anchor="middle" font-size="18.0" font-weight="800" fill="#166534">👍 sehr gut lackierbar</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="345.0" y="379.0" width="270.0" height="48.0" rx="24.0" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="480.0" y="409.48" text-anchor="middle" font-size="18.0" font-weight="800" fill="#991b1b">👎 hohes Gewicht</text></g>
+<g class="pop" style="transition-delay:10.5s"><rect x="640.0" y="265.0" width="270.0" height="48.0" rx="24.0" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="775.0" y="295.48" text-anchor="middle" font-size="18.0" font-weight="800" fill="#166534">👍 leicht</text></g>
+<g class="pop" style="transition-delay:12s"><rect x="640.0" y="322.0" width="270.0" height="48.0" rx="24.0" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="775.0" y="352.12" text-anchor="middle" font-size="17.0" font-weight="800" fill="#166534">👍 wärme- und schalldämmend</text></g>
+<g class="pop" style="transition-delay:14.5s"><rect x="640.0" y="379.0" width="270.0" height="48.0" rx="24.0" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="775.0" y="409.12" text-anchor="middle" font-size="17.0" font-weight="800" fill="#991b1b">👎 feuchtigkeitsempfindlich</text></g>
+<g class="pop" style="transition-delay:18s"><rect x="230.0" y="455.0" width="500.0" height="56.0" rx="28.0" fill="#fde047"/><text x="480.0" y="490.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#713f12">z. B. Schrankrückwand</text></g>
+</g>
+<!-- step 4: lagen -->
+<g data-in="4" data-out="5">
+<text x="480" y="52" font-size="34" fill="#713f12" text-anchor="middle" font-weight="800">3 Lagenwerkstoffe</text>
+<g>
+<rect x="90" y="120" width="300" height="20" fill="#fcd9a8" stroke="#a16207" stroke-width="2"/>
+<rect x="90" y="140" width="300" height="20" fill="#d6a05a" stroke="#a16207" stroke-width="2" class="pop" style="transition-delay:4s"/>
+<rect x="90" y="160" width="300" height="20" fill="#fcd9a8" stroke="#a16207" stroke-width="2" class="pop" style="transition-delay:5s"/>
+<rect x="90" y="180" width="300" height="20" fill="#d6a05a" stroke="#a16207" stroke-width="2" class="pop" style="transition-delay:9s"/>
+<rect x="90" y="200" width="300" height="20" fill="#fcd9a8" stroke="#a16207" stroke-width="2" class="pop" style="transition-delay:9.5s"/>
+</g>
+<text x="240" y="262" font-size="22" fill="#713f12" text-anchor="middle" font-weight="800">Furniersperrholz</text>
+<text x="240" y="296" font-size="19" fill="#713f12" text-anchor="middle" font-weight="700" class="pop" style="transition-delay:4s">3 oder mehr Holzlagen,</text>
+<text x="240" y="320" font-size="19" fill="#713f12" text-anchor="middle" font-weight="700" class="pop" style="transition-delay:4s">aufeinander geleimt</text>
+<g class="pop" style="transition-delay:10s"><rect x="110.0" y="340.0" width="260.0" height="46.0" rx="23.0" fill="#a16207"/><text x="240.0" y="369.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#fff">viele Schichten: Multiplex</text></g>
+<g class="pop" style="transition-delay:13s"><rect x="470.0" y="110.0" width="430.0" height="54.0" rx="27.0" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="685.0" y="144.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#166534">👍 günstiger als Vollholz</text></g>
+<g class="pop" style="transition-delay:15s"><rect x="470.0" y="178.0" width="430.0" height="54.0" rx="27.0" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="685.0" y="212.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#166534">👍 gut schraub- und nagelbar</text></g>
+<g class="pop" style="transition-delay:19s"><rect x="110.0" y="420.0" width="740.0" height="64.0" rx="32.0" fill="#fde047"/><text x="480.0" y="459.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#713f12">Verwendung: Rückwände, Regale, Schubkastenböden</text></g>
+</g>
+<!-- step 5: vollholz -->
+<g data-in="5">
+<text x="480" y="52" font-size="34" fill="#713f12" text-anchor="middle" font-weight="800">4 Holzwerkstoffe aus Vollholz</text>
+<rect x="50" y="90" width="410" height="420" rx="22" fill="#fff" stroke="#a16207" stroke-width="3"/>
+<g stroke="#a16207" stroke-width="2"><rect x="100" y="130" width="62" height="70" fill="#fcd9a8"/><rect x="162" y="130" width="62" height="70" fill="#e8b878"/><rect x="224" y="130" width="62" height="70" fill="#fcd9a8"/><rect x="286" y="130" width="62" height="70" fill="#d6a05a"/><rect x="348" y="130" width="62" height="70" fill="#fcd9a8"/></g>
+<text x="255" y="245" font-size="26" fill="#713f12" text-anchor="middle" font-weight="800">Leimholzplatte</text>
+<text x="255" y="285" font-size="19" fill="#713f12" text-anchor="middle" font-weight="700">verleimte Stäbe aus Vollholz</text>
+<g class="pop" style="transition-delay:5s"><rect x="80.0" y="310.0" width="350.0" height="48.0" rx="24.0" fill="#fef9c3"/><text x="255.0" y="340.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#713f12">ohne Absperrfurnier</text></g>
+<rect x="500" y="90" width="410" height="420" rx="22" fill="#fff" stroke="#a16207" stroke-width="3"/>
+<g class="pop" style="transition-delay:8s" stroke="#a16207" stroke-width="2"><rect x="550" y="142" width="62" height="46" fill="#fcd9a8"/><rect x="612" y="142" width="62" height="46" fill="#e8b878"/><rect x="674" y="142" width="62" height="46" fill="#fcd9a8"/><rect x="736" y="142" width="62" height="46" fill="#d6a05a"/><rect x="798" y="142" width="62" height="46" fill="#fcd9a8"/><rect x="550" y="130" width="310" height="12" fill="#7c2d12"/><rect x="550" y="188" width="310" height="12" fill="#7c2d12"/></g>
+<text x="705" y="245" font-size="26" fill="#713f12" text-anchor="middle" font-weight="800">Tischlerplatte</text>
+<text x="705" y="285" font-size="19" fill="#713f12" text-anchor="middle" font-weight="700">Stäbe aus Vollholz</text>
+<g class="pop" style="transition-delay:10s"><rect x="530.0" y="310.0" width="350.0" height="48.0" rx="24.0" fill="#7c2d12"/><text x="705.0" y="340.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#fff">mit Absperrfurnier</text></g>
+<g class="pop" style="transition-delay:13s"><rect x="530.0" y="372.0" width="350.0" height="48.0" rx="24.0" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="705.0" y="402.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#166534">👍 formstabil und leicht</text></g>
+<g class="pop" style="transition-delay:16s"><rect x="530.0" y="434.0" width="350.0" height="48.0" rx="24.0" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="705.0" y="464.48" text-anchor="middle" font-size="18.0" font-weight="800" fill="#991b1b">👎 relativ teuer, nicht für draußen</text></g>
+</g>
+</svg>
+</template></div>
+<script>
+const DATA = {"meta": {"kicker": "Technik · Klasse 7 · Klassenarbeits-Training", "title": "Holz-Werkstatt: Holzbearbeitung und Werkstoff Holz", "lead": "Messen, sägen, raspeln, feilen, fügen, und dazu alles über Bretter, Bohlen und Holzwerkstoffe. In sechs kurzen Kapiteln gehst du deine sieben Arbeitsblätter durch. Plane etwa 40 Minuten ein.", "howto": "<b>So funktioniert's:<\/b> Jedes Kapitel hat einen kurzen Text, eine Erklär-Animation mit Sprecherin (Ton an! 🔊) und ein Quiz. Für jede richtige Antwort und jede fertige Animation bekommst du ⭐. Am Ende wartet ein Abschlusstest mit Urkunde.<br><br><b>Tipp:<\/b> Viele Quizfragen sind Lückensätze wie auf deinen Arbeitsblättern. Sprich das Lückenwort laut aus, bevor du klickst. So merkst du es dir am besten."}, "chapters": [{"id": "k1", "title": "Messen und Anreißen", "emoji": "📐", "color": "#0369a1", "bg": "#e0f2fe", "badge": "📏", "badgeName": "Mess-Profi", "recap": "<ul><li><b>Gliedermaßstab:<\/b> für große Werkstücke. <b>Stahlmaßstab:<\/b> für genaues Messen und Anreißen.<\/li><li><b>Anreißen:<\/b> mit spitzem Bleistift, schräg an der unteren Kante des Messwerkzeugs. Nie Kugelschreiber oder Filzstift.<\/li><li><b>Winkel:<\/b> Gehrungswinkel 45°, Schmiegewinkel beliebige Winkel, Anschlagwinkel 90°.<\/li><li><b>Zentrierwinkel:<\/b> Kreismittelpunkt ermitteln. <b>Reißzirkel:<\/b> Kreise und Kreisbögen. <b>Vorstecher:<\/b> Markierung für die Bohrspitze.<\/li><li><b>Vorstechen:<\/b> Kreuz markieren, Vorstecher schräg ansetzen, aufrichten, einmal mit der Handfläche auf den Griff schlagen.<\/li><li><b>Sicherheit:<\/b> Vorstecher sofort in den Werkzeugblock. Beim Transport die Hand um die ganze Metallspitze.<\/li><\/ul>", "blocks": [{"type": "text", "title": "Erst messen, dann sägen", "html": "<p class='lead'>Bevor du sägst, überträgst du die <b>Maße<\/b> aus der Stückliste oder der technischen Zeichnung auf dein Werkstück. Das Aufzeichnen nennt man <b>Anreißen<\/b>.<\/p><table class='t'><tr><th>Werkzeug<\/th><th>geeignet für<\/th><\/tr><tr><td><b>Gliedermaßstab<\/b> (Zollstock)<\/td><td>große Werkstücke<\/td><\/tr><tr><td><b>Stahlmaßstab<\/b><\/td><td>genaues Messen und Anreißen<\/td><\/tr><tr><td><b>Gehrungswinkel<\/b><\/td><td>45° Winkel<\/td><\/tr><tr><td><b>Schmiegewinkel<\/b><\/td><td>beliebige Winkel (verstellbar)<\/td><\/tr><tr><td><b>Anschlagwinkel<\/b><\/td><td>90° Winkel<\/td><\/tr><tr><td><b>Zentrierwinkel<\/b><\/td><td>Kreismittelpunkt ermitteln<\/td><\/tr><tr><td><b>Reißzirkel<\/b><\/td><td>Kreise und Kreisbögen<\/td><\/tr><tr><td><b>Vorstecher<\/b><\/td><td>Markierung für die Bohrspitze<\/td><\/tr><\/table><div class='box merke'>Angerissen wird mit einem spitzen <b>Bleistift<\/b>. Niemals Kugelschreiber oder Filzstift, sonst kannst du den Strich nicht mehr entfernen (radieren). Den Bleistift setzt du <b>schräg<\/b> an die untere Kante des Messwerkzeugs.<\/div>"}, {"type": "video", "title": "Messwerkzeuge und Vorstechen", "scene": "k1", "clips": [{"t": "Am Anfang steht das Messen. Du überträgst die Maße aus der Stückliste auf dein Holz. Dafür gibt es zwei Maßstäbe. Der Gliedermaßstab ist für große Werkstücke. Der Stahlmaßstab ist für genaues Messen und Anreißen.", "src": "audio/k1_00_4f526ba3.mp3", "dur": 12.68}, {"t": "Angerissen wird immer mit einem spitzen Bleistift. Niemals mit Kugelschreiber oder Filzstift, denn diese Striche kannst du nicht mehr entfernen. Den Bleistift setzt du schräg an die untere Kante des Messwerkzeugs.", "src": "audio/k1_01_1fc46f5b.mp3", "dur": 11.98}, {"t": "Für Winkel gibt es drei Helfer. Der Gehrungswinkel ist für 45 Grad. Der Schmiegewinkel ist verstellbar und für beliebige Winkel. Der Anschlagwinkel ist für 90 Grad, also den rechten Winkel.", "src": "audio/k1_02_9744ac95.mp3", "dur": 11.38}, {"t": "Dann gibt es drei Spezialisten. Mit dem Zentrierwinkel ermittelst du den Kreismittelpunkt. Mit dem Reißzirkel zeichnest du Kreise und Kreisbögen. Und der Vorstecher macht die Markierung für die Bohrspitze.", "src": "audio/k1_03_3016e366.mp3", "dur": 11.15}, {"t": "So geht Vorstechen: Du markierst den Bohrpunkt mit einem Kreuz. Dann setzt du den Vorstecher schräg an, richtest ihn auf und schlägst einmal mit der Handfläche auf den Griff. So verläuft die Bohrspitze beim Bohren nicht.", "src": "audio/k1_04_503f296d.mp3", "dur": 12.21}, {"t": "Und die Sicherheit: Der Vorstecher kommt immer sofort zurück in den Werkzeugblock. Beim Transport greifst du mit der Hand um die gesamte Metallspitze. Messwerkzeuge verwendest du nur zum Messen und Anreißen, und du gehst sorgfältig mit ihnen um.", "src": "audio/k1_05_d023a40e.mp3", "dur": 13.75}]}, {"type": "quiz", "title": "Quiz: Messen und Anreißen", "questions": [{"q": "Welcher Maßstab ist für <u>große Werkstücke<\/u> geeignet?", "o": ["Gliedermaßstab", "Stahlmaßstab", "Reißzirkel", "Vorstecher"], "a": 0, "e": "Gliedermaßstab: große Werkstücke. Stahlmaßstab: genaues Messen und Anreißen."}, {"q": "Welche Zuordnung stimmt?", "o": ["Gehrungswinkel 45° · Schmiegewinkel beliebig · Anschlagwinkel 90°", "Gehrungswinkel 90° · Schmiegewinkel 45° · Anschlagwinkel beliebig", "Gehrungswinkel beliebig · Schmiegewinkel 90° · Anschlagwinkel 45°", "Alle drei sind nur für 90°"], "a": 0, "e": "Gehrung = 45°. Der Schmiegewinkel ist verstellbar (beliebig). Der Anschlagwinkel hat 90°."}, {"q": "Lückensatz: „Dein Werkstück aus Holz wird mit einem spitzen ___ angerissen.“", "o": ["Bleistift", "Kugelschreiber", "Filzstift", "Vorstecher"], "a": 0, "e": "Nur Bleistift. Kugelschreiber und Filzstift lassen sich nicht mehr entfernen."}, {"q": "Wofür brauchst du den Zentrierwinkel?", "o": ["Um den Kreismittelpunkt zu ermitteln", "Um Kreise zu zeichnen", "Um einen 45° Winkel anzureißen", "Um die Bohrspitze zu markieren"], "a": 0, "e": "Zentrierwinkel: Kreismittelpunkt. Reißzirkel: Kreise und Kreisbögen. Vorstecher: Markierung für die Bohrspitze."}, {"type": "order", "q": "Vorstechen: Bring die Schritte in die richtige Reihenfolge.", "items": ["Bohrpunkt mit einem Kreuz markieren", "Vorstecher schräg ansetzen", "Vorstecher aufrichten", "Einmal mit der Handfläche auf den Griff schlagen"], "e": "Kreuz → schräg ansetzen → aufrichten → auf den Griff schlagen. Danach sofort in den Werkzeugblock."}]}]}, {"id": "k2", "title": "Trennen von Holz: Sägen", "emoji": "🪚", "color": "#b45309", "bg": "#fef3c7", "badge": "🪚", "badgeName": "Säge-Champion", "recap": "<ul><li><b>Feinsäge:<\/b> arbeitet auf Stoß, feine gerade Schnitte. <b>Puksäge:<\/b> kleine Schnitte. <b>Laubsäge:<\/b> arbeitet auf Zug, kurvige Schnitte.<\/li><li><b>Sägezähne:<\/b> Zähne weg vom Griff = Stoß. Zähne zum Griff = Zug.<\/li><li><b>Sägelade<\/b> (Gehrungslade): Werkstück in einem bestimmten Winkel zuschneiden.<\/li><li><b>Arbeitsweise:<\/b> fest einspannen, Holzstück als Führung, neben der Markierung im Abfallstück sägen, Kerbe mit der Dreikantfeile, senkrecht sägen, am Ende Druck verringern, damit die Unterseite nicht ausreißt.<\/li><li><b>Tipp:<\/b> Sägeblatt mit Kerze oder Seife einreiben.<\/li><\/ul>", "blocks": [{"type": "text", "title": "Die richtige Säge für jeden Schnitt", "html": "<p class='lead'>Mit einer <b>Säge<\/b> kannst du Holzleisten auf Maß absägen (ablängen) oder die Form verändern.<\/p><table class='t'><tr><th>Säge<\/th><th>arbeitet auf<\/th><th>Verwendung<\/th><\/tr><tr><td><b>Feinsäge<\/b><\/td><td>Stoß<\/td><td>feine, gerade Schnitte<\/td><\/tr><tr><td><b>Puksäge<\/b><\/td><td>Zug<\/td><td>kleine Schnitte<\/td><\/tr><tr><td><b>Laubsäge<\/b><\/td><td>Zug<\/td><td>kurvige Schnitte<\/td><\/tr><\/table><p>Die Tabelle steht so auf deinem Arbeitsblatt.<\/p><div class='vocab'><div><b>auf Stoß<\/b>die Säge schneidet, wenn du sie von dir wegschiebst<\/div><div><b>auf Zug<\/b>die Säge schneidet, wenn du sie zu dir herziehst<\/div><div><b>Sägelade<\/b>auch Gehrungslade: Hilfsmittel, um in einem bestimmten Winkel zu sägen<\/div><div><b>ablängen<\/b>auf die richtige Länge absägen<\/div><\/div><div class='box merke'>Zeigen die Zähne <b>weg vom Griff<\/b>, arbeitet die Säge auf <b>Stoß<\/b>. Zeigen die Zähne <b>zum Griff<\/b>, arbeitet sie auf <b>Zug<\/b>.<\/div>"}, {"type": "video", "title": "Stoß oder Zug? Und so sägst du richtig", "scene": "k2", "clips": [{"t": "Es gibt drei wichtige Sägen. Die Feinsäge ist für feine, gerade Schnitte. Die Puksäge ist für kleine Schnitte. Und die Laubsäge mit ihrem großen Bügel ist für kurvige Schnitte.", "src": "audio/k2_00_d74acefb.mp3", "dur": 10.59}, {"t": "Die Sägezähne sind so geformt, dass sie in eine Richtung wirken oder in beide. Zeigen die Zähne weg vom Griff, dann arbeitet die Säge auf Stoß. Sie schneidet also, wenn du sie von dir wegschiebst.", "src": "audio/k2_01_00e5533d.mp3", "dur": 11.7}, {"t": "Zeigen die Zähne zum Griff, dann arbeitet die Säge auf Zug. Sie schneidet, wenn du sie zu dir herziehst. Sind die Zähne gleichmäßig wie kleine Dreiecke, dann arbeitet die Säge auf Zug und Stoß.", "src": "audio/k2_02_e7b0cd4f.mp3", "dur": 11.42}, {"t": "Jetzt die Arbeitsweise. Spanne dein Werkstück fest ein, damit es nicht federt. Spanne zusätzlich ein Holzstück als Führung mit ein, dann wird der Schnitt gerade. Brauchst du einen bestimmten Winkel, hilft die Sägelade.", "src": "audio/k2_03_234ee7e7.mp3", "dur": 12.82}, {"t": "Säge immer neben deiner Bleistiftmarkierung im Abfallstück, sodass man die Markierung noch sieht. Damit du am Anfang nicht abrutschst, ziehst du die Säge ein- bis zweimal zu dir oder feilst mit der Dreikantfeile eine kleine Kerbe.", "src": "audio/k2_04_9f819b70.mp3", "dur": 12.68}, {"t": "Säge senkrecht zum Werkstück und drücke nicht zu fest. Am Ende hältst du das Reststück fest und verringerst den Druck, damit die Unterseite nicht ausreißt. Und ein Tipp: Reibe das Sägeblatt mit einer Kerze oder mit Seife ein, dann gleitet es besser.", "src": "audio/k2_05_963ecd37.mp3", "dur": 13.93}]}, {"type": "quiz", "title": "Quiz: Sägen", "questions": [{"q": "Welche Säge nimmst du für <u>kurvige<\/u> Schnitte?", "o": ["Laubsäge", "Feinsäge", "Puksäge", "Sägelade"], "a": 0, "e": "Laubsäge: kurvige Schnitte. Feinsäge: feine, gerade Schnitte. Puksäge: kleine Schnitte."}, {"q": "Lückensatz: „Zeigen die Zähne weg vom Griff, dann arbeitet die Säge auf ___.“", "o": ["Stoß", "Zug", "Druck", "Kante"], "a": 0, "e": "Weg vom Griff = Stoß. Zum Griff = Zug."}, {"q": "Wozu dient die Sägelade (Gehrungslade)?", "o": ["Um das Werkstück in einem bestimmten Winkel zuzuschneiden", "Um das Sägeblatt aufzubewahren", "Um Kreise auszusägen", "Um Sägespäne aufzufangen"], "a": 0, "e": "In der Sägelade führen Schlitze das Sägeblatt, zum Beispiel für 45° oder 90°."}, {"q": "Wo setzt du die Säge an?", "o": ["Neben der Markierung im Abfallstück", "Genau auf der Markierung", "Neben der Markierung im Werkstück", "Irgendwo, das wird später gefeilt"], "a": 0, "e": "Du sägst neben der Markierung im Abfallstück, damit man sie noch sieht. Danach feilst du den Sägeschnitt."}, {"q": "Warum verringerst du am Ende des Schnitts den Druck?", "o": ["Damit die Unterseite nicht ausreißt", "Damit die Säge nicht heiß wird", "Damit es leiser ist", "Damit die Markierung verschwindet"], "a": 0, "e": "Am Ende das Reststück festhalten und weniger drücken, sonst reißt die Unterseite aus."}]}]}, {"id": "k3", "title": "Raspeln und Feilen", "emoji": "🛠️", "color": "#7c3aed", "bg": "#ede9fe", "badge": "✨", "badgeName": "Feil-Künstler", "recap": "<ul><li><b>Raspel:<\/b> für die grobe, formgebende Bearbeitung nach dem Sägen. Teile: Raspelkörper (1), Zwinge (2), Heft (3).<\/li><li><b>Feile:<\/b> für die feine Bearbeitung, zum Glätten. Teile: Feilenblatt (2) mit schrägem Feilenhieb, Angel (3), Heft (4).<\/li><li><b>Formen:<\/b> Raspeln flach, halbrund, rund. Feilen flachstumpf, halbrund, rund, dreikant.<\/li><li><b>Beide arbeiten auf Stoß:<\/b> mit Druck vom Körper weg, ohne Druck zurück.<\/li><li>Nie gegen die Holzfaser raspeln. Kante anfasen, dann reißt das Holz nicht aus.<\/li><li><b>Pflege:<\/b> mit der Feilenbürste reinigen, kein Kontakt mit anderen Werkzeugen aus Metall.<\/li><\/ul>", "blocks": [{"type": "text", "title": "Erst grob, dann fein", "html": "<p class='lead'>Nach dem Sägen ist die Kante rau. Zuerst kommt die <b>Raspel<\/b> für die <b>grobe<\/b> Form, dann die <b>Feile<\/b> für die <b>feine<\/b> Bearbeitung.<\/p><table class='t'><tr><th><\/th><th>Raspel<\/th><th>Feile<\/th><\/tr><tr><td>Aufgabe<\/td><td>grobe, formgebende Bearbeitung von Vollholz<\/td><td>feine Bearbeitung, raue Oberfläche glätten<\/td><\/tr><tr><td>Teile<\/td><td>Raspelkörper (1), Zwinge (2), Heft (3)<\/td><td>Feilenblatt (2) mit schrägem Feilenhieb, Angel (3), Heft (4)<\/td><\/tr><tr><td>Formen<\/td><td>Flachraspel, Halbrundraspel, Rundraspel<\/td><td>Flachstumpffeile, Halbrundfeile, Rundfeile, Dreikantfeile<\/td><\/tr><tr><td>arbeitet auf<\/td><td>Stoß<\/td><td>Stoß<\/td><\/tr><\/table><div class='vocab'><div><b>Heft<\/b>der Griff von Raspel und Feile<\/div><div><b>Angel<\/b>das spitze Ende der Feile, das im Heft steckt<\/div><div><b>Zwinge<\/b>der Ring, der den Raspelkörper im Heft hält<\/div><div><b>Hieb<\/b>die Zähne von Raspel und Feile<\/div><div><b>anfasen<\/b>eine Kante leicht abschrägen<\/div><\/div>"}, {"type": "video", "title": "Raspel, Feile und die richtige Bewegung", "scene": "k3", "clips": [{"t": "Nach dem Sägen kommt zuerst die Raspel. Sie ist für die grobe, formgebende Bearbeitung von Vollholz. Eine Raspel besteht aus dem Raspelkörper mit den Raspelzähnen, der Zwinge und dem Heft. Das Heft ist der Griff.", "src": "audio/k3_00_10b9dc46.mp3", "dur": 12.82}, {"t": "Danach kommt die Feile. Sie ist für die feine Bearbeitung. Mit ihr glättest du die raue Oberfläche vom Raspeln oder Sägen. Die Feile besteht aus dem Feilenblatt mit dem schrägen Feilenhieb. Die Angel steckt im Heft.", "src": "audio/k3_01_1dca00b3.mp3", "dur": 13.61}, {"t": "Beide gibt es in verschiedenen Formen. Raspeln gibt es flach, halbrund und rund. Bei den Feilen gibt es die Flachstumpffeile, die Halbrundfeile, die Rundfeile und die Dreikantfeile.", "src": "audio/k3_02_88343968.mp3", "dur": 10.68}, {"t": "So arbeitest du: Spanne das Werkstück fest ein. Eine Hand umfasst das Heft, die andere das Ende des Blatts. Raspeln und Feilen arbeiten auf Stoß. Du führst das Werkzeug mit Druck vom Körper weg und ohne Druck wieder zurück.", "src": "audio/k3_03_0b0fb4f1.mp3", "dur": 14.16}, {"t": "Zwei wichtige Regeln: Rasple nie gegen die Holzfaser. Und fase die Kante von deinem Werkstück an, dann reißt das Holz nicht aus. Anfasen heißt, die Kante leicht abschrägen.", "src": "audio/k3_04_a1b99b02.mp3", "dur": 10.77}, {"t": "Zur Pflege: Raspeln und Feilen reinigst du mit der Feilenbürste. Sie dürfen keine anderen Werkzeuge aus Metall berühren, sonst werden die Hiebe stumpf. Ist das Heft locker, lässt du die Feile aus 15 bis 20 Zentimetern Höhe mit dem Heft auf die Werkbank fallen. Hilft das nicht, schiebst du Holzspäne ins Heft.", "src": "audio/k3_05_feeeda76.mp3", "dur": 19.13}]}, {"type": "quiz", "title": "Quiz: Raspeln und Feilen", "questions": [{"q": "Lückensatz: „Raspeln werden verwendet für die ___, formgebende Bearbeitung von Vollholz.“", "o": ["grobe", "feine", "nasse", "letzte"], "a": 0, "e": "Raspel = grob. Feile = fein."}, {"q": "Wie heißt der Griff von Raspel und Feile?", "o": ["Heft", "Angel", "Zwinge", "Hieb"], "a": 0, "e": "Der Griff heißt Heft. Die Angel ist das Ende der Feile, das im Heft steckt."}, {"q": "Wie führst du Raspel und Feile?", "o": ["Mit Druck vom Körper weg, ohne Druck zurück", "Mit Druck zum Körper hin, ohne Druck weg", "In beide Richtungen mit viel Druck", "Nur im Kreis"], "a": 0, "e": "Beide arbeiten auf Stoß: Druck vom Körper weg, ohne Druck zurück."}, {"q": "Warum fast du die Kante deines Werkstücks an?", "o": ["Damit das Holz nicht ausreißt", "Damit die Feile scharf bleibt", "Damit das Werkstück schwerer wird", "Damit der Leim besser hält"], "a": 0, "e": "Eine angefaste (leicht abgeschrägte) Kante reißt nicht aus."}, {"q": "Womit reinigst du Raspeln und Feilen?", "o": ["Mit der Feilenbürste", "Mit Wasser und Seife", "Mit einem Stahlmaßstab", "Mit Schleifpapier"], "a": 0, "e": "Mit der Feilenbürste. Außerdem dürfen sie keine anderen Werkzeuge aus Metall berühren."}]}]}, {"id": "k4", "title": "Fügen von Holz", "emoji": "🔨", "color": "#b91c1c", "bg": "#fee2e2", "badge": "🔩", "badgeName": "Verbindungs-Meister", "recap": "<ul><li><b>Fügen<\/b> = mehrere Teile verbinden: nageln, schrauben, dübeln, leimen.<\/li><li><b>Nageln:<\/b> einfachste und schnellste Art. Nagel 3-mal so lang wie das Brett dick, mittig entlang der Nagellinie, V-förmig hält besser, Nagelspitze stauchen, damit das Holz nicht spaltet.<\/li><li><b>Schrauben:<\/b> wenn die Verbindung wieder gelöst werden muss. Senkkopfschrauben für verdeckte Schraubungen. Schaft so lang wie das obere Brett dick, hartes Holz vorbohren, senkrecht eindrehen.<\/li><li><b>Dübeln:<\/b> sichtbar oder unsichtbar, mit Leim sehr haltbar. Dübeldurchmesser halb so groß wie die Brettdicke, Loch 3 mm tiefer als die Dübellänge, Dübelspitzen zum Markieren.<\/li><li><b>Leimen:<\/b> für unlösbare Verbindungen. Flächen trocken, fett- und staubfrei. Leim dünn und gleichmäßig, mit der Leimzwinge pressen, überschüssigen Leim sofort entfernen.<\/li><\/ul>", "blocks": [{"type": "text", "title": "Vier Wege, Holz zu verbinden", "html": "<p class='lead'>Das Verbinden von mehreren Teilen nennt man <b>Fügen<\/b>. Holz kann man <b>nageln, schrauben, dübeln<\/b> oder <b>leimen<\/b>.<\/p><table class='t'><tr><th>Verbindung<\/th><th>Merkmal<\/th><th>Beachte<\/th><\/tr><tr><td><b>Nageln<\/b><\/td><td>einfachste und schnellste Art<\/td><td>Nagel 3-mal so lang wie das Brett dick · mittig entlang der Nagellinie · V-förmig hält besser · Spitze stauchen<\/td><\/tr><tr><td><b>Schrauben<\/b><\/td><td>kann wieder gelöst werden<\/td><td>Schaft so lang wie das obere Brett dick · hartes Holz vorbohren · senkrecht eindrehen<\/td><\/tr><tr><td><b>Dübeln<\/b><\/td><td>sichtbar oder unsichtbar, mit Leim sehr haltbar<\/td><td>Dübel halb so dick wie das Brett · Loch 3 mm tiefer · Dübelspitzen zum Markieren<\/td><\/tr><tr><td><b>Leimen<\/b><\/td><td>unlösbare Verbindung<\/td><td>Flächen trocken, fett- und staubfrei · dünn und gleichmäßig · Leimzwinge<\/td><\/tr><\/table><div class='vocab'><div><b>stauchen<\/b>die Nagelspitze mit einem leichten Hammerschlag stumpf machen<\/div><div><b>Senkkopfschraube<\/b>Schraube, deren Kopf im Holz verschwindet (verdeckte Schraubung)<\/div><div><b>Dübelspitzen<\/b>kleine Markierstifte für verdeckte Dübelungen<\/div><div><b>Abbindezeit<\/b>die Zeit, die der Leim zum Festwerden braucht<\/div><\/div>"}, {"type": "video", "title": "Nageln, schrauben, dübeln, leimen", "scene": "k4", "clips": [{"t": "Das Verbinden von mehreren Teilen nennt man Fügen. Bei Holz gibt es vier Möglichkeiten: nageln, schrauben, dübeln und leimen. Wir schauen sie uns der Reihe nach an.", "src": "audio/k4_00_06aff45d.mp3", "dur": 10.17}, {"t": "Nageln ist die einfachste und schnellste Art. Der Nagel soll dreimal so lang sein, wie das Brett dick ist. Du schlägst die Nägel mittig entlang einer Nagellinie ein. Haltbarer wird es, wenn die Nägel V-förmig eingeschlagen werden.", "src": "audio/k4_01_553d90fa.mp3", "dur": 13.14}, {"t": "Ein Trick gegen das Spalten: Mit einem leichten Hammerschlag auf die Nagelspitze wird der Nagel gestaucht. Die stumpfe Spitze drückt die Holzfasern nicht auseinander, und das Holz spaltet sich nicht so leicht.", "src": "audio/k4_02_7e1e3fa8.mp3", "dur": 11.28}, {"t": "Schrauben nimmst du, wenn die Verbindung wieder gelöst werden muss. Senkkopfschrauben sind für verdeckte Schraubungen. Der Schraubenschaft soll so lang sein, wie das obere Brett dick ist. Härteres Holz musst du vorbohren. Und du drehst die Schraube senkrecht ein.", "src": "audio/k4_03_8094608b.mp3", "dur": 14.68}, {"t": "Dübel kann man sichtbar und unsichtbar anbringen. Mit Leim wird die Verbindung sehr haltbar. Der Dübeldurchmesser ist halb so groß wie die Brettdicke. Das Dübelloch bohrst du etwa 3 Millimeter tiefer als die Dübellänge. Bei einer verdeckten Dübelung markierst du die Bohrungen mit Dübelspitzen.", "src": "audio/k4_04_713c4bb1.mp3", "dur": 16.63}, {"t": "Leim ist für unlösbare Verbindungen. Die Flächen müssen trocken, fettfrei und staubfrei sein. Den Leim trägst du dünn und gleichmäßig auf. Dann presst du die Teile mit der Leimzwinge zusammen. Überschüssigen Leim entfernst du sofort.", "src": "audio/k4_05_381846cf.mp3", "dur": 13.93}]}, {"type": "quiz", "title": "Quiz: Fügen", "questions": [{"q": "Was bedeutet Fügen?", "o": ["Mehrere Teile verbinden", "Holz in Stücke sägen", "Eine Kante glätten", "Holz trocknen"], "a": 0, "e": "Fügen = verbinden. Holz kann man nageln, schrauben, dübeln oder leimen."}, {"q": "Wie lang soll ein Nagel sein?", "o": ["3-mal so lang, wie das zu nagelnde Brett dick ist", "Genau so lang, wie das Brett dick ist", "Halb so lang, wie das Brett dick ist", "10-mal so lang, wie das Brett dick ist"], "a": 0, "e": "Faustregel vom Arbeitsblatt: Nagellänge = 3 × Brettdicke."}, {"q": "Welche Verbindung wählst du, wenn sie später wieder <u>gelöst<\/u> werden muss?", "o": ["Schrauben", "Leimen", "Nageln mit gestauchten Nägeln", "Dübeln mit Leim"], "a": 0, "e": "Schraubverbindungen kann man wieder lösen. Leim ist für unlösbare Verbindungen."}, {"q": "Wie tief bohrst du das Dübelloch?", "o": ["Etwa 3 mm tiefer als die Dübellänge", "Genau so tief wie der Dübel lang ist", "Halb so tief wie der Dübel lang ist", "Einmal ganz durch das Brett"], "a": 0, "e": "3 mm tiefer, damit der Dübel und der Leim Platz haben."}, {"q": "Wie müssen die Flächen beim Leimen sein?", "o": ["Trocken, fettfrei und staubfrei", "Nass und glatt poliert", "Eingeölt und warm", "Lackiert"], "a": 0, "e": "Etwas angeraut, passgenau, absolut trocken, fett- und staubfrei. Leim dünn und gleichmäßig auftragen."}]}]}, {"id": "k5", "title": "Vom Baum zum Brett", "emoji": "🪵", "color": "#15803d", "bg": "#dcfce7", "badge": "🌲", "badgeName": "Holz-Kenner", "recap": "<ul><li>Im Sägewerk werden Baumstämme zu <b>Schnittholz<\/b> verarbeitet.<\/li><li><b>Handelsformen:<\/b> 1 Schwarten, 2 Bretter, 3 Bohlen, 4 Leisten, 5 Kantholz.<\/li><li>Schnittholz enthält viel Wasser und muss <b>getrocknet<\/b> werden (gestapelt, im Freien oder in Trockenkammern). Danach entstehen <b>Halbzeuge<\/b> wie Leisten, Stäbe, gehobelte Bohlen und Bretter.<\/li><li><b>Holz arbeitet:<\/b> Beim Trocknen wird es kleiner (<b>Schwinden<\/b>), bei Feuchtigkeit größer (<b>Quellen<\/b>). Je weiter von der Stammmitte entfernt, desto stärker verformt es sich.<\/li><li><b>Furniere:<\/b> dünne Blätter aus wertvollen Hölzern, die auf weniger wertvolles Holz aufgeleimt werden.<\/li><\/ul>", "blocks": [{"type": "text", "title": "Aus dem Stamm wird Schnittholz", "html": "<p class='lead'>Nach dem Fällen kommen die Baumstämme ins Sägewerk. Dort werden sie zu <b>Schnittholz<\/b> weiterverarbeitet.<\/p><table class='t'><tr><th>Nr.<\/th><th>Handelsname<\/th><th>So erkennst du es<\/th><\/tr><tr><td>1<\/td><td><b>Schwarten<\/b><\/td><td>das äußerste Stück direkt unter der Rinde<\/td><\/tr><tr><td>2<\/td><td><b>Bretter<\/b><\/td><td>dünn und breit<\/td><\/tr><tr><td>3<\/td><td><b>Bohlen<\/b><\/td><td>wie Bretter, aber dicker<\/td><\/tr><tr><td>4<\/td><td><b>Leisten<\/b><\/td><td>schmal, kleiner quadratischer Querschnitt<\/td><\/tr><tr><td>5<\/td><td><b>Kantholz<\/b><\/td><td>der dicke Block aus der Stammmitte<\/td><\/tr><\/table><div class='vocab'><div><b>Halbzeuge<\/b>vorgefertigte Teile wie Leisten, Stäbe, gehobelte Bohlen und Bretter<\/div><div><b>Schwinden<\/b>Holz wird beim Trocknen kleiner<\/div><div><b>Quellen<\/b>Holz wird bei Feuchtigkeit größer<\/div><div><b>Furnier<\/b>dünnes Blatt aus wertvollem Holz, das aufgeleimt wird<\/div><\/div><div class='box merke'>Ein Schreiner sagt: <b>Das Holz arbeitet.<\/b> Je weiter ein Brett von der <b>Stammmitte<\/b> entfernt ist, desto <b>stärker<\/b> verformt (verwirft) es sich.<\/div>"}, {"type": "video", "title": "Handelsformen und warum Holz arbeitet", "scene": "k5", "clips": [{"t": "Nach dem Fällen kommen die Baumstämme ins Sägewerk. Dort werden sie zu Schnittholz weiterverarbeitet. Je nachdem, wo und wie gesägt wird, entstehen verschiedene Handelsformen.", "src": "audio/k5_00_d85c798c.mp3", "dur": 10.08}, {"t": "Ganz außen, direkt unter der Rinde, liegen die Schwarten. Das ist Nummer 1. Daneben werden die Bretter gesägt, Nummer 2. Sie sind dünn und breit. Die Bohlen, Nummer 3, sind dicker als Bretter.", "src": "audio/k5_01_42f5df6b.mp3", "dur": 12.91}, {"t": "Nummer 4 sind die Leisten. Sie sind schmal und haben einen kleinen, quadratischen Querschnitt. Und Nummer 5 ist das Kantholz, der dicke Block aus der Mitte des Stamms.", "src": "audio/k5_02_bf9def84.mp3", "dur": 9.47}, {"t": "Frisch gesägtes Schnittholz enthält noch sehr viel Wasser. Deshalb muss es getrocknet werden, im Freien oder in Trockenkammern. Dazu wird es gestapelt, mit Luft zwischen den Brettern. Nach dem Trocknen werden daraus Halbzeuge hergestellt, zum Beispiel Leisten, Stäbe und gehobelte Bretter.", "src": "audio/k5_03_d518c90b.mp3", "dur": 16.3}, {"t": "Beim Trocknen verändert das Holz seine Form. Es wird kleiner, das nennt man Schwinden. Nimmt es wieder Feuchtigkeit auf, wird es größer, das nennt man Quellen. Der Schreiner sagt: Das Holz arbeitet. Je weiter ein Brett von der Stammmitte entfernt ist, desto stärker verformt es sich.", "src": "audio/k5_04_3d550835.mp3", "dur": 17.32}, {"t": "Zum Schluss die Furniere. Das sind dünne Blätter aus Holz, die vom Stamm abgetrennt werden. Sie bestehen häufig aus wertvollen Hölzern. Man leimt sie auf weniger wertvolles Holz auf und wertet es damit auf.", "src": "audio/k5_05_99ec035e.mp3", "dur": 11.89}]}, {"type": "quiz", "title": "Quiz: Vom Baum zum Brett", "questions": [{"q": "Wie heißt das äußerste Stück vom Stamm, direkt unter der Rinde?", "o": ["Schwarte", "Bohle", "Kantholz", "Leiste"], "a": 0, "e": "Nummer 1 sind die Schwarten, ganz außen."}, {"q": "Was ist der Unterschied zwischen Brettern und Bohlen?", "o": ["Bohlen sind dicker als Bretter", "Bohlen sind dünner als Bretter", "Bohlen sind aus Holzspänen gepresst", "Es gibt keinen Unterschied"], "a": 0, "e": "Bretter (2) sind dünn, Bohlen (3) sind dicker."}, {"q": "Warum muss Schnittholz nach dem Sägen getrocknet werden?", "o": ["Weil es noch sehr viel Wasser enthält", "Weil es sonst zu hell ist", "Weil es sonst nicht brennt", "Weil es dann besser riecht"], "a": 0, "e": "Frisches Schnittholz enthält viel Wasser. Es wird gestapelt und im Freien oder in Trockenkammern getrocknet."}, {"q": "Welche Zuordnung stimmt?", "o": ["Schwinden: Holz wird kleiner · Quellen: Holz wird größer", "Schwinden: Holz wird größer · Quellen: Holz wird kleiner", "Schwinden: Holz wird härter · Quellen: Holz wird weicher", "Beides bedeutet dasselbe"], "a": 0, "e": "Beim Trocknen schwindet Holz (kleiner). Bei Feuchtigkeit quillt es (größer). Das Holz arbeitet."}, {"q": "Lückensatz: „Das Furnier besteht häufig aus ___ Hölzern und wird auf weniger wertvolle Hölzer aufgeleimt.“", "o": ["wertvollen", "minderwertigen", "nassen", "gepressten"], "a": 0, "e": "Furniere sind dünne Blätter aus wertvollem Holz. Sie werten einfaches Holz auf."}]}]}, {"id": "k6", "title": "Holzwerkstoffe", "emoji": "🧱", "color": "#a16207", "bg": "#fef9c3", "badge": "🏆", "badgeName": "Platten-Experte", "recap": "<ul><li><b>Holzwerkstoffe<\/b> = Platten aus Holzspänen, Holzfasern oder Holzresten. Vorteile: umweltschonend (minderwertiges Holz wird genutzt), und sie arbeiten nicht.<\/li><li><b>Spanwerkstoffe:<\/b> Spanplatte, OSB-Platte. Späne mit Bindemittel bei hoher Temperatur gepresst. Preiswert, aber quellen bei Feuchtigkeit.<\/li><li><b>Faserwerkstoffe:<\/b> HDF (hart), MDF (mitteldicht), LDF (leicht). Fasern mit Leim gepresst. MDF sehr gut lackierbar, LDF wärme- und schalldämmend.<\/li><li><b>Lagenwerkstoffe:<\/b> Furniersperrholz, Multiplex, Siebdruckplatte. Drei oder mehr Holzlagen aufeinander geleimt.<\/li><li><b>Aus Vollholz:<\/b> Leimholzplatte (verleimte Stäbe ohne Absperrfurnier), Tischlerplatte (Stäbe mit Absperrfurnier).<\/li><\/ul>", "blocks": [{"type": "text", "title": "Platten aus Spänen, Fasern und Lagen", "html": "<p class='lead'><b>Holzwerkstoffe<\/b> sind Platten, die aus Holzspänen, Holzfasern oder Holzresten hergestellt werden. Zwei Vorteile: Sie sind <b>umweltschonend<\/b>, weil minderwertiges Holz verwendet wird. Und Holzwerkstoffe <b>arbeiten nicht<\/b>.<\/p><table class='t'><tr><th>Spanwerkstoffe<\/th><th>Lagenwerkstoffe<\/th><th>aus Vollholz<\/th><th>Faserwerkstoffe<\/th><\/tr><tr><td>Spanplatten<\/td><td>Furniersperrholz<\/td><td>Schichthölzer<\/td><td>Hart-Faserplatte (HDF)<\/td><\/tr><tr><td>OSB-Platte<\/td><td>Siebdruckplatte<\/td><td>Leimholzplatten<\/td><td>mitteldichte Faserplatte (MDF)<\/td><\/tr><tr><td><\/td><td>Tischlerplatte<\/td><td><\/td><td>Leicht-Faserplatte (LDF)<\/td><\/tr><\/table><p>So steht die Tabelle auf deinem Arbeitsblatt.<\/p><table class='t'><tr><th>Platte<\/th><th>Vorteile<\/th><th>Nachteile<\/th><\/tr><tr><td><b>Spanplatte<\/b><\/td><td>preiswert, gut zu schrauben und zu nageln<\/td><td>quillt bei Feuchtigkeit, gesundheitsschädliche Klebstoffe<\/td><\/tr><tr><td><b>HDF<\/b><\/td><td>kein Verziehen, für große Flächen geeignet<\/td><td>nicht für hochwertige Werkstücke<\/td><\/tr><tr><td><b>MDF<\/b><\/td><td>leicht zu bearbeiten, saubere Schnittkanten, sehr gut lackierbar<\/td><td>hohes Gewicht, quillt leicht auf<\/td><\/tr><tr><td><b>LDF<\/b><\/td><td>leicht, wärme- und schalldämmend<\/td><td>sehr feuchtigkeitsempfindlich, geringe Belastbarkeit<\/td><\/tr><tr><td><b>Furniersperrholz<\/b><\/td><td>günstiger als Vollholz, gut schraub- und nagelbar<\/td><td><\/td><\/tr><tr><td><b>Tischlerplatte<\/b><\/td><td>formstabil, leicht, gut zu bearbeiten<\/td><td>relativ teuer, ungeeignet für den Außenbereich<\/td><\/tr><tr><td><b>Leimholzplatte<\/b><\/td><td>leicht zu bearbeiten, schraubbar, robust<\/td><td>verformt sich bei Feuchtigkeit<\/td><\/tr><\/table>"}, {"type": "video", "title": "Vier Gruppen von Holzwerkstoffen", "scene": "k6", "clips": [{"t": "Holzwerkstoffe sind Platten aus Holzspänen, Holzfasern oder Holzresten. Sie haben zwei große Vorteile. Sie sind umweltschonend, weil auch minderwertiges Holz verwendet wird. Und sie arbeiten nicht, das heißt, sie schwinden und quellen kaum.", "src": "audio/k6_00_28fa6c90.mp3", "dur": 13.51}, {"t": "Die erste Gruppe sind die Spanwerkstoffe, also Spanplatten und OSB-Platten. Holzspäne werden mit Bindemittel bei hoher Temperatur gepresst. Spanplatten sind preiswert und lassen sich gut schrauben und nageln. Aber sie quellen bei Feuchtigkeit. Verwendet werden sie im Möbelbau und für Wand- und Deckenverkleidungen.", "src": "audio/k6_01_dd3dcc6e.mp3", "dur": 18.67}, {"t": "Die zweite Gruppe sind die Faserwerkstoffe. Hier werden Holzfasern mit Leim gepresst. Es gibt drei Sorten: HDF ist die harte Faserplatte, MDF die mitteldichte und LDF die leichte Faserplatte.", "src": "audio/k6_02_790d1cc1.mp3", "dur": 14.77}, {"t": "HDF verzieht sich nicht und ist für große Flächen geeignet. MDF ist leicht zu bearbeiten und sehr gut lackierbar, aber schwer. LDF ist leicht und dämmt Wärme und Schall, ist aber sehr feuchtigkeitsempfindlich. Faserplatten findest du zum Beispiel als Schrankrückwand.", "src": "audio/k6_03_2d5a620a.mp3", "dur": 17.09}, {"t": "Die dritte Gruppe sind die Lagenwerkstoffe. Beim Furniersperrholz werden drei oder mehr Holzlagen aufeinander geleimt. Sehr dicke Platten mit vielen Schichten heißen Multiplex. Sperrholz ist günstiger als Vollholz und gut schraubbar und nagelbar. Man baut daraus Rückwände, Regale und Schubkastenböden.", "src": "audio/k6_04_4af94acd.mp3", "dur": 18.67}, {"t": "Die vierte Gruppe sind Holzwerkstoffe aus Vollholz. Die Leimholzplatte besteht aus verleimten Stäben aus Vollholz, ohne Absperrfurnier. Bei der Tischlerplatte sind die Stäbe zusätzlich mit einem Absperrfurnier verleimt. Sie ist formstabil und leicht, aber relativ teuer und nicht für draußen geeignet.", "src": "audio/k6_05_d7e7c9ce.mp3", "dur": 17.69}]}, {"type": "quiz", "title": "Quiz: Holzwerkstoffe", "questions": [{"q": "Welche zwei Vorteile haben Holzwerkstoffe?", "o": ["Umweltschonend und sie arbeiten nicht", "Sehr teuer und sehr selten", "Wasserfest und unzerbrechlich", "Sie wachsen schneller als Bäume"], "a": 0, "e": "Minderwertiges Holz wird genutzt (umweltschonend), und Holzwerkstoffe arbeiten nicht."}, {"q": "Wofür stehen HDF, MDF und LDF?", "o": ["Harte, mitteldichte und leichte Faserplatte", "Helle, matte und lackierte Faserplatte", "Hohe, mittlere und lange Furnierplatte", "Drei verschiedene Spanplatten"], "a": 0, "e": "H = hart, M = mitteldicht, L = leicht. Alle drei sind Faserwerkstoffe."}, {"q": "Welche Platte gehört zu den <u>Spanwerkstoffen<\/u>?", "o": ["OSB-Platte", "MDF-Platte", "Furniersperrholz", "Leimholzplatte"], "a": 0, "e": "Spanwerkstoffe: Spanplatte und OSB-Platte. MDF ist ein Faserwerkstoff, Furniersperrholz ein Lagenwerkstoff."}, {"q": "Welcher Nachteil gilt für Spanplatten?", "o": ["Sie quellen bei Feuchtigkeit", "Sie sind sehr teuer", "Sie lassen sich nicht schrauben", "Sie sind aus wertvollem Holz"], "a": 0, "e": "Spanplatten sind preiswert und gut zu schrauben und zu nageln, quellen aber bei Feuchtigkeit."}, {"q": "Welche Faserplatte ist wärme- und schalldämmend?", "o": ["LDF, die leichte Faserplatte", "HDF, die harte Faserplatte", "MDF, die mitteldichte Faserplatte", "Keine von den dreien"], "a": 0, "e": "LDF ist leicht und dämmt Wärme und Schall. Dafür ist sie feuchtigkeitsempfindlich und wenig belastbar."}]}]}], "final": {"title": "Der Abschlusstest", "intro": "<p class='lead'>10 Fragen quer durch alle sechs Kapitel. Du hast pro Frage <b>einen Versuch<\/b>. Am Ende bekommst du deine Urkunde.<\/p><div class='box tipp'>Lies jede Frage genau und schließe zuerst die Antworten aus, die sicher falsch sind.<\/div>", "questions": [{"q": "Mit welchem Winkel reißt du einen 90° Winkel an?", "o": ["Anschlagwinkel", "Gehrungswinkel", "Schmiegewinkel", "Zentrierwinkel"], "a": 0, "e": "Anschlagwinkel 90°, Gehrungswinkel 45°, Schmiegewinkel beliebig."}, {"q": "Womit markierst du die Stelle für die Bohrspitze?", "o": ["Mit dem Vorstecher", "Mit dem Reißzirkel", "Mit dem Gliedermaßstab", "Mit der Dreikantfeile"], "a": 0, "e": "Kreuz anzeichnen, Vorstecher ansetzen, auf den Griff schlagen."}, {"q": "Die Zähne einer Säge zeigen zum Griff. Wie arbeitet sie?", "o": ["Auf Zug", "Auf Stoß", "Gar nicht", "Nur seitlich"], "a": 0, "e": "Zum Griff = Zug. Weg vom Griff = Stoß."}, {"q": "Womit verhinderst du, dass die Säge am Anfang abrutscht?", "o": ["Mit einer kleinen Kerbe, gefeilt mit der Dreikantfeile", "Mit viel Druck von oben", "Mit Leim auf dem Sägeblatt", "Mit einem Filzstiftstrich"], "a": 0, "e": "Kerbe mit der Dreikantfeile, oder die Säge ein- bis zweimal zum Körper ziehen."}, {"q": "In welcher Reihenfolge bearbeitest du eine gesägte Kante?", "o": ["Erst raspeln (grob), dann feilen (fein)", "Erst feilen (fein), dann raspeln (grob)", "Nur raspeln, feilen ist verboten", "Erst leimen, dann raspeln"], "a": 0, "e": "Die Raspel formt grob, die Feile glättet fein."}, {"q": "Welcher Teil der Feile steckt im Heft?", "o": ["Die Angel", "Der Hieb", "Die Zwinge", "Die Fase"], "a": 0, "e": "Die Angel steckt im Heft. Das Heft ist der Griff."}, {"q": "Warum wird die Nagelspitze gestaucht?", "o": ["Damit sich das Holz nicht so leicht spaltet", "Damit der Nagel länger wird", "Damit der Nagel rostet", "Damit man ihn wieder herausziehen kann"], "a": 0, "e": "Ein leichter Hammerschlag auf die Spitze macht sie stumpf, das Holz spaltet nicht so leicht."}, {"q": "Welche Verbindung ist <u>unlösbar<\/u>?", "o": ["Leimen", "Schrauben", "Einspannen", "Stapeln"], "a": 0, "e": "Für unlösbare Verbindungen wird Leim verwendet. Schrauben kann man wieder lösen."}, {"q": "Welche Reihenfolge der Handelsformen von Nummer 1 bis 5 stimmt?", "o": ["Schwarten, Bretter, Bohlen, Leisten, Kantholz", "Kantholz, Leisten, Bohlen, Bretter, Schwarten", "Bretter, Bohlen, Schwarten, Kantholz, Leisten", "Leisten, Schwarten, Kantholz, Bohlen, Bretter"], "a": 0, "e": "1 Schwarten, 2 Bretter, 3 Bohlen, 4 Leisten, 5 Kantholz."}, {"q": "Was sind Holzwerkstoffe?", "o": ["Platten aus Holzspänen, Holzfasern oder Holzresten", "Bretter direkt aus dem Stamm", "Werkzeuge zur Holzbearbeitung", "Besonders wertvolle Edelhölzer"], "a": 0, "e": "Holzwerkstoffe sind Platten aus Spänen, Fasern oder Resten. Sie sind umweltschonend und arbeiten nicht."}]}};
+(function(){
+"use strict";
+const KEY = "technik-holz-v1";
+const $ = s => document.querySelector(s);
+const main = $("#main");
+let state = {pos:0, xp:0, q:{}, v:{}, name:""};
+try{ const s = JSON.parse(localStorage.getItem(KEY)||"null"); if(s && typeof s==="object") state = Object.assign(state,s); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+/* ---------- flatten ---------- */
+const PAGES = [{type:"start"}];
+DATA.chapters.forEach((ch,ci)=>{
+  ch.blocks.forEach((b,bi)=>{ PAGES.push(Object.assign({ch:ci, bid:ch.id+"_"+bi}, b)); });
+  PAGES.push({type:"chapterEnd", ch:ci, bid:ch.id+"_end"});
+});
+PAGES.push({type:"quiz", ch:-1, bid:"final", final:true, title:DATA.final.title, intro:DATA.final.intro, questions:DATA.final.questions});
+PAGES.push({type:"cert", ch:-1, bid:"cert"});
+if(state.pos >= PAGES.length) state.pos = 0;
+
+function chColor(ci){ return ci>=0 ? DATA.chapters[ci] : {color:"#f59e0b", bg:"#fef3c7"}; }
+function setTheme(ci){
+  const c = chColor(ci);
+  document.documentElement.style.setProperty("--ch", c.color);
+  document.documentElement.style.setProperty("--chbg", c.bg);
+}
+function fmtMin(sec){ return Math.max(1,Math.round(sec/60)); }
+function pageSeconds(p){
+  if(p.type==="video") return p.clips.reduce((a,c)=>a+(c.dur||6),0);
+  if(p.type==="quiz") return p.questions.length*35;
+  if(p.type==="text"||p.type==="fact") return 75;
+  return 10;
+}
+function chapterSeconds(ci){ return PAGES.filter(p=>p.ch===ci).reduce((a,p)=>a+pageSeconds(p),0); }
+function totalSeconds(){ return PAGES.reduce((a,p)=>a+pageSeconds(p),0); }
+
+/* ---------- XP / toast ---------- */
+let toastT;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2400); }
+function addXP(n,msg){ state.xp += n; save(); renderTop(); if(msg) toast(msg); }
+function confetti(){
+  const box=document.createElement("div"); box.className="confetti";
+  const cols=["#f59e0b","#2563eb","#16a34a","#ec4899","#8b5cf6","#06b6d4"];
+  for(let i=0;i<70;i++){ const e=document.createElement("i"); e.style.left=Math.random()*100+"%"; e.style.background=cols[i%cols.length]; e.style.animationDelay=(Math.random()*.8)+"s"; e.style.animationDuration=(2+Math.random()*1.6)+"s"; box.appendChild(e); }
+  document.body.appendChild(box); setTimeout(()=>box.remove(),4200);
+}
+function chapterDone(ci){
+  return PAGES.filter(p=>p.ch===ci && p.type==="quiz").every(p=>p.questions.every((q,i)=>state.q[p.bid+"_"+i]));
+}
+function renderTop(){
+  $("#xp").textContent = "⭐ " + state.xp;
+  $("#bar").style.width = (100*state.pos/(PAGES.length-1)) + "%";
+  const nav = $("#nav"); nav.innerHTML="";
+  const cur = PAGES[state.pos];
+  DATA.chapters.forEach((ch,ci)=>{
+    const b=document.createElement("button");
+    b.innerHTML = ch.emoji+" "+(ci+1);
+    b.title = ch.title;
+    b.style.setProperty("--c",ch.color); b.style.setProperty("--cb",ch.bg);
+    if(cur.ch===ci) b.classList.add("cur");
+    if(chapterDone(ci)) b.classList.add("done");
+    b.onclick=()=>go(PAGES.findIndex(p=>p.ch===ci));
+    nav.appendChild(b);
+  });
+  const f=document.createElement("button"); f.innerHTML="🏆 Test"; f.title="Abschlusstest";
+  f.style.setProperty("--c","#d97706"); f.style.setProperty("--cb","#fef3c7");
+  if(cur.bid==="final"||cur.bid==="cert") f.classList.add("cur");
+  if(state.q["final_0"]) f.classList.add("done");
+  f.onclick=()=>go(PAGES.findIndex(p=>p.bid==="final"));
+  nav.appendChild(f);
+}
+
+/* ---------- navigation ---------- */
+let cleanup = null;
+function go(i){
+  if(cleanup){ cleanup(); cleanup=null; }
+  state.pos = Math.max(0,Math.min(PAGES.length-1,i)); save();
+  render(); window.scrollTo({top:0,behavior:"smooth"});
+}
+$("#home").onclick=()=>go(0);
+function navRow(opts={}){
+  const r=document.createElement("div"); r.className="navrow";
+  const back=document.createElement("button"); back.className="btn ghost"; back.textContent="← Zurück"; back.onclick=()=>go(state.pos-1);
+  if(state.pos===0) back.style.visibility="hidden";
+  const pos=document.createElement("span"); pos.className="pos"; pos.textContent = opts.label||"";
+  const sp=document.createElement("span"); sp.className="spacer";
+  const next=document.createElement("button"); next.className="btn"; next.textContent=opts.nextText||"Weiter →";
+  next.onclick=opts.onNext||(()=>go(state.pos+1));
+  r.append(back,pos,sp,next);
+  return {row:r, next};
+}
+function posLabel(p){
+  if(p.ch<0) return "";
+  const list=PAGES.filter(x=>x.ch===p.ch && x.type!=="chapterEnd");
+  const i=list.indexOf(p);
+  return i>=0 ? `Kapitel ${p.ch+1} · Schritt ${i+1} von ${list.length}` : "";
+}
+function el(tag,cls,html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+
+function render(){
+  const p = PAGES[state.pos];
+  setTheme(p.ch);
+  renderTop();
+  main.innerHTML="";
+  ({start:renderStart,text:renderText,fact:renderText,video:renderVideo,quiz:renderQuiz,chapterEnd:renderChapterEnd,cert:renderCert})[p.type](p);
+}
+
+/* ---------- start ---------- */
+function renderStart(){
+  const c=el("div","card");
+  const total=fmtMin(totalSeconds());
+  c.innerHTML = `
+  <div class="hero">
+    <div>
+      <span class="kicker">${DATA.meta.kicker}</span>
+      <h1>${DATA.meta.title}</h1>
+      <p class="lead">${DATA.meta.lead}</p>
+      <p class="muted"><b>Dauer:</b> ungefähr ${total} Minuten. Du kannst jederzeit Pause machen, dein Fortschritt wird gespeichert.</p>
+    </div>
+    <div class="art">🪚📐<br>🔨🪵</div>
+  </div>
+  <div class="box tipp">${DATA.meta.howto}</div>`;
+  const grid=el("div","chgrid");
+  DATA.chapters.forEach((ch,ci)=>{
+    const b=el("button","chcard"+(chapterDone(ci)?" done":""));
+    b.style.setProperty("--c",ch.color);
+    b.innerHTML=`<span class="e">${ch.emoji}</span><span><b>${ci+1}. ${ch.title}</b><small>ca. ${fmtMin(chapterSeconds(ci))} Min${chapterDone(ci)?" · erledigt ✓":""}</small></span>`;
+    b.onclick=()=>go(PAGES.findIndex(p=>p.ch===ci));
+    grid.appendChild(b);
+  });
+  const fb=el("button","chcard"); fb.style.setProperty("--c","#d97706");
+  fb.innerHTML=`<span class="e">🏆</span><span><b>Abschlusstest + Urkunde</b><small>${DATA.final.questions.length} Fragen</small></span>`;
+  fb.onclick=()=>go(PAGES.findIndex(p=>p.bid==="final"));
+  grid.appendChild(fb);
+  c.appendChild(el("h3",null,"Deine Kapitel")); c.appendChild(grid);
+  const startPos = state.pos>0 ? state.pos : 1;
+  const {row,next}=navRow({nextText: state.pos>0||state.xp>0 ? "Weitermachen →" : "Los geht's! →", onNext:()=>go(startPos>0?startPos:1)});
+  if(state.xp>0){
+    const reset=el("button","btn ghost","Neu starten"); reset.onclick=()=>{ if(confirm("Fortschritt und Sterne wirklich löschen?")){ state={pos:0,xp:0,q:{},v:{},name:state.name}; save(); go(1);} };
+    row.insertBefore(reset,next);
+  }
+  c.appendChild(row);
+  main.appendChild(c);
+  // remember last real position for "Weitermachen"
+  const last = state.lastPos||1; next.onclick=()=>go(state.xp>0?last:1);
+}
+
+/* ---------- text ---------- */
+function renderText(p){
+  const ch=DATA.chapters[p.ch];
+  const c=el("div","card textblock");
+  const kick = p.type==="fact" ? "Wissen extra" : (p.kicker||"Kurz erklärt");
+  c.innerHTML=`<span class="kicker">${ch.emoji} Kapitel ${p.ch+1} · ${kick}</span><h2>${p.title}</h2>${p.html}`;
+  const {row}=navRow({label:posLabel(p)});
+  c.appendChild(row); main.appendChild(c);
+}
+
+/* ---------- video ---------- */
+function renderVideo(p){
+  const ch=DATA.chapters[p.ch];
+  const wrap=el("div");
+  const head=el("div","card"); head.style.marginBottom="14px"; head.style.padding="16px 22px";
+  head.innerHTML=`<span class="kicker">${ch.emoji} Kapitel ${p.ch+1} · Erklär-Animation</span><h2 style="margin:0">${p.title}</h2>`;
+  wrap.appendChild(head);
+  const player=el("div","player");
+  const stage=el("div","stage");
+  const tpl=document.getElementById("scene-"+p.scene);
+  stage.innerHTML = tpl ? tpl.innerHTML : `<svg viewBox="0 0 960 540"><text x="480" y="270" fill="#fff" text-anchor="middle" font-size="30">Szene fehlt: ${p.scene}</text></svg>`;
+  const svg=stage.querySelector("svg");
+  if(svg) svg.setAttribute("aria-hidden","true");
+  const ov=el("div","overlay",`<button class="playbig" aria-label="Abspielen">▶</button><div class="ttl">${p.title}</div><div class="sub">${p.clips.length} Abschnitte · ca. ${fmtMin(p.clips.reduce((a,c)=>a+(c.dur||6),0))} Min</div>`);
+  stage.appendChild(ov);
+  const cap=el("div","caption");
+  const ctr=el("div","controls");
+  const bPrev=el("button",null,"⏮"); bPrev.title="Abschnitt zurück";
+  const bPlay=el("button",null,"▶"); bPlay.title="Abspielen / Pause (Leertaste)";
+  const bNext=el("button",null,"⏭"); bNext.title="Abschnitt vor";
+  const segs=el("div","segs");
+  const time=el("span","time");
+  const bRate=el("button",null,"1×"); bRate.title="Tempo";
+  const bCC=el("button","on","CC"); bCC.title="Untertitel an/aus";
+  ctr.append(bPrev,bPlay,bNext,segs,time,bRate,bCC);
+  player.append(stage,cap,ctr);
+  wrap.appendChild(player);
+  const {row,next}=navRow({label:posLabel(p)});
+  wrap.appendChild(row);
+  main.appendChild(wrap);
+
+  const totalDur=p.clips.reduce((a,c)=>a+(c.dur||6),0);
+  p.clips.forEach((c,i)=>{ const d=el("div"); d.style.flex=String(c.dur||6); d.appendChild(el("i")); d.onclick=()=>{ playClip(i); }; segs.appendChild(d); });
+  const audio=new Audio(); audio.preload="auto";
+  let idx=0, playing=false, timer=null, rate=1, fallbackStart=0;
+  const rates=[1,1.15,1.3];
+  function setStep(i, restart){
+    svg.querySelectorAll("[data-in]").forEach(e=>{
+      const a=+e.dataset.in, b=e.dataset.out!==undefined?+e.dataset.out:1e9;
+      const v=i>=a&&i<b;
+      if(restart && a===i && v){ e.classList.remove("vis"); }
+      e.classList.toggle("vis", v && !(restart && a===i));
+    });
+    if(restart){ void svg.getBoundingClientRect(); svg.querySelectorAll(`[data-in="${i}"]`).forEach(e=>{ const b=e.dataset.out!==undefined?+e.dataset.out:1e9; if(i<b) e.classList.add("vis"); }); }
+    svg.querySelectorAll("[data-hl]").forEach(e=>{ e.classList.toggle("hl", e.dataset.hl.split(",").map(Number).includes(i)); });
+  }
+  function fmt(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+  function updSegs(){
+    [...segs.children].forEach((d,i)=>{ d.classList.toggle("past", i<idx); if(i!==idx) d.firstChild.style.width=i<idx?"100%":"0"; });
+    const before=p.clips.slice(0,idx).reduce((a,c)=>a+(c.dur||6),0);
+    let cur=0; const c=p.clips[idx];
+    if(c && audio.src && !isNaN(audio.duration) && audio.duration>0){ cur=audio.currentTime; segs.children[idx].firstChild.style.width=(100*audio.currentTime/audio.duration)+"%"; }
+    else if(timer){ cur=(performance.now()-fallbackStart)/1000*rate; segs.children[idx].firstChild.style.width=Math.min(100,100*cur/(c.dur||6))+"%"; }
+    time.textContent=fmt(before+cur)+" / "+fmt(totalDur);
+  }
+  let raf=0; function loop(){ updSegs(); raf=requestAnimationFrame(loop); }
+  function stopTimers(){ clearTimeout(timer); timer=null; }
+  function playClip(i){
+    ov.style.display="none";
+    stopTimers();
+    idx=i; const c=p.clips[i];
+    const restart = svg.dataset.step==String(i);
+    svg.dataset.step=i;
+    setStep(i, restart);
+    cap.textContent=c.t;
+    playing=true; bPlay.textContent="⏸";
+    if(c.src){
+      audio.src=c.src; audio.playbackRate=rate;
+      audio.play().catch(()=>fallback(c));
+    } else fallback(c);
+    if(p.clips[i+1] && p.clips[i+1].src){ const pre=new Audio(); pre.preload="auto"; pre.src=p.clips[i+1].src; }
+    updSegs();
+  }
+  function fallback(c){
+    stopTimers();
+    const d=(c.dur||Math.max(4,c.t.split(/\s+/).length*0.42))*1000/rate;
+    fallbackStart=performance.now();
+    timer=setTimeout(ended,d);
+  }
+  function ended(){
+    stopTimers();
+    if(idx+1<p.clips.length){ playClip(idx+1); }
+    else finish();
+  }
+  function finish(){
+    playing=false; bPlay.textContent="↻";
+    idx=p.clips.length; updSegs(); idx=p.clips.length-1;
+    if(!state.v[p.bid]){ state.v[p.bid]=1; addXP(20,"🎬 Animation geschafft: +20 ⭐"); }
+    ov.innerHTML=`<div class="bigemoji">✅</div><div class="ttl">Super, geschafft!</div><div class="row" style="justify-content:center"><button class="btn ghost" id="rep">↻ Nochmal ansehen</button><button class="btn sun" id="cont">Weiter →</button></div>`;
+    ov.style.display="flex";
+    ov.querySelector("#rep").onclick=()=>playClip(0);
+    ov.querySelector("#cont").onclick=()=>go(state.pos+1);
+    next.classList.add("sun");
+  }
+  audio.addEventListener("ended", ended);
+  audio.addEventListener("error", ()=>{ if(playing) fallback(p.clips[idx]); });
+  function toggle(){
+    if(!playing){
+      if(ov.style.display!=="none" && idx>=p.clips.length-1 && svg.dataset.step==String(p.clips.length-1)){ playClip(0); return; }
+      if(svg.dataset.step===undefined){ playClip(0); return; }
+      playing=true; bPlay.textContent="⏸"; ov.style.display="none";
+      if(p.clips[idx].src && !timer){ audio.play().catch(()=>fallback(p.clips[idx])); } else fallback(p.clips[idx]);
+    } else {
+      playing=false; bPlay.textContent="▶"; audio.pause(); stopTimers();
+    }
+  }
+  ov.querySelector(".playbig").onclick=()=>playClip(0);
+  bPlay.onclick=toggle;
+  bPrev.onclick=()=>playClip(Math.max(0,idx-1));
+  bNext.onclick=()=>{ if(idx+1<p.clips.length) playClip(idx+1); else { audio.pause(); finish(); } };
+  bRate.onclick=()=>{ rate=rates[(rates.indexOf(rate)+1)%rates.length]; audio.playbackRate=rate; bRate.textContent=String(rate).replace(".",",")+"×"; };
+  bCC.onclick=()=>{ cap.classList.toggle("off"); bCC.classList.toggle("on"); };
+  const onKey=e=>{ if(e.code==="Space" && e.target.tagName!=="INPUT"){ e.preventDefault(); toggle(); } };
+  document.addEventListener("keydown",onKey);
+  setStep(0,false); cap.textContent="▶ Tippe auf Play. Ton an! 🔊";
+  raf=requestAnimationFrame(loop);
+  cleanup=()=>{ audio.pause(); audio.src=""; stopTimers(); cancelAnimationFrame(raf); document.removeEventListener("keydown",onKey); };
+}
+
+/* ---------- quiz ---------- */
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function renderQuiz(p){
+  const ch = p.ch>=0 ? DATA.chapters[p.ch] : {emoji:"🏆"};
+  const c=el("div","card");
+  main.appendChild(c);
+  let qi = p.questions.findIndex((q,i)=>!state.q[p.bid+"_"+i]);
+  if(qi<0) return showSummary();
+  function intro(){
+    if(!p.intro) return showQ();
+    c.innerHTML=`<span class="kicker">${ch.emoji} ${p.final?"Abschlusstest":"Kapitel "+(p.ch+1)+" · Quiz"}</span><h2>${p.title}</h2><div class="textblock">${p.intro}</div>`;
+    const {row}=navRow({label:posLabel(p), nextText:"Test starten →", onNext:showQ}); c.appendChild(row);
+  }
+  function dots(){
+    return `<div class="qdots">${p.questions.map((q,i)=>{ const r=state.q[p.bid+"_"+i]; return `<i class="${r?(r.ok?"ok":"bad"):""}${i===qi?" cur":""}"></i>`; }).join("")}</div>`;
+  }
+  function showQ(){
+    const q=p.questions[qi];
+    c.innerHTML=`<span class="kicker">${ch.emoji} ${p.final?"Abschlusstest":"Kapitel "+(p.ch+1)+" · Quiz"}</span>
+      <div class="qhead"><span class="qcount">Frage ${qi+1} von ${p.questions.length}</span><span class="spacer"></span>${dots()}</div>
+      <div class="qtext">${q.q}</div>`;
+    const area=el("div"); c.appendChild(area);
+    const fb=el("div"); c.appendChild(fb);
+    const {row,next}=navRow({label:p.title, nextText: qi+1<p.questions.length?"Nächste Frage →":"Auswertung →", onNext:()=>{ qi++; if(qi<p.questions.length) showQ(); else showSummary(); }});
+    next.disabled=true; c.appendChild(row);
+    const done=(ok,pts,html)=>{
+      state.q[p.bid+"_"+qi]={ok}; save();
+      if(ok) addXP(pts, pts+" ⭐ für dich!"); else renderTop();
+      fb.className="feedback "+(ok?"ok":"bad");
+      fb.innerHTML=(ok?"<b>✔ Richtig!</b> ":"<b>✘ Leider nicht.</b> ")+html;
+      c.querySelector(".qdots").outerHTML=dots();
+      next.disabled=false; next.classList.add("sun");
+      fb.scrollIntoView({behavior:"smooth",block:"nearest"});
+    };
+    if(q.type==="order"){
+      const picked=[]; const box=el("div","order-picked");
+      q.items.forEach(()=>box.appendChild(el("div")));
+      const hint=el("p","muted","Tippe die Begriffe in der richtigen Reihenfolge an.");
+      const opts=el("div","opts");
+      const reset=el("button","btn ghost","↺ Neu sortieren"); reset.style.marginTop="10px";
+      const items=shuffle(q.items.map((t,i)=>({t,i})));
+      const btns=items.map((it,k)=>{ const b=el("button","opt",`<span class="k">${"ABCDEFG"[k]}</span><span>${it.t}</span>`); b.onclick=()=>{ if(b.disabled) return; picked.push(it); b.disabled=true; b.style.opacity=.45; refresh(); }; opts.appendChild(b); return b; });
+      function refresh(){
+        [...box.children].forEach((d,i)=>{ d.textContent=picked[i]?picked[i].t:""; d.className=picked[i]?"f":""; });
+        if(picked.length===q.items.length){
+          const ok=picked.every((it,i)=>it.i===i);
+          [...box.children].forEach((d,i)=>d.className=picked[i].i===i?"ok":"bad");
+          btns.forEach(b=>b.disabled=true); reset.remove();
+          done(ok, 15, (ok?"":"Richtig ist: <b>"+q.items.join(" → ")+"</b>. ")+(q.e||""));
+        }
+      }
+      reset.onclick=()=>{ picked.length=0; btns.forEach(b=>{b.disabled=false;b.style.opacity=1;}); refresh(); };
+      area.append(hint,box,opts,reset);
+    } else {
+      const opts=el("div","opts");
+      const order=shuffle(q.o.map((t,i)=>({t,i})));
+      order.forEach((o,k)=>{
+        const b=el("button","opt",`<span class="k">${"ABCD"[k]}</span><span>${o.t}</span>`);
+        b.onclick=()=>{
+          const ok=o.i===q.a;
+          [...opts.children].forEach((x,kk)=>{ x.disabled=true; if(order[kk].i===q.a) x.classList.add("ok"); });
+          if(!ok) b.classList.add("bad");
+          done(ok,10,q.e||"");
+        };
+        opts.appendChild(b);
+      });
+      area.appendChild(opts);
+    }
+  }
+  function showSummary(){
+    const n=p.questions.length, ok=p.questions.filter((q,i)=>(state.q[p.bid+"_"+i]||{}).ok).length;
+    const ratio=ok/n, stars=ratio>=.9?3:ratio>=.6?2:ratio>0?1:0;
+    const msg = ratio>=.9?"Wow, fast alles richtig! Du bist bereit.":ratio>=.6?"Gut gemacht! Schau dir die rot markierten Fragen nochmal an.":"Kein Problem, genau dafür üben wir. Schau dir die Animation nochmal an und versuch es erneut.";
+    c.innerHTML=`<span class="kicker">${ch.emoji} ${p.final?"Abschlusstest":"Kapitel "+(p.ch+1)+" · Quiz"}</span>
+      <div class="summary"><div class="stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div><h2>${ok} von ${n} richtig</h2><p class="lead">${msg}</p>${dots()}</div>`;
+    if(ratio>=.9) confetti();
+    const again=el("button","btn ghost","↻ Quiz wiederholen");
+    again.onclick=()=>{ p.questions.forEach((q,i)=>delete state.q[p.bid+"_"+i]); save(); qi=0; intro(); };
+    const {row,next}=navRow({label:posLabel(p), nextText: p.final?"Zur Urkunde →":"Weiter →"});
+    row.insertBefore(again,next);
+    c.appendChild(row);
+    if(p.ch>=0 && chapterDone(p.ch)) renderTop();
+  }
+  intro();
+}
+
+/* ---------- chapter end ---------- */
+function renderChapterEnd(p){
+  const ch=DATA.chapters[p.ch];
+  const quizzes=PAGES.filter(x=>x.ch===p.ch && x.type==="quiz");
+  let n=0,ok=0; quizzes.forEach(qz=>qz.questions.forEach((q,i)=>{ n++; if((state.q[qz.bid+"_"+i]||{}).ok) ok++; }));
+  const c=el("div","card summary");
+  c.innerHTML=`<div class="bigemoji">${ch.badge}</div><span class="kicker">Kapitel ${p.ch+1} geschafft</span><h2>Abzeichen: ${ch.badgeName}</h2>
+    <p class="lead">Du hast <b>${ok} von ${n}</b> Fragen in diesem Kapitel richtig beantwortet.</p>
+    <div class="box merke" style="text-align:left">${ch.recap}</div>`;
+  const nextCh = p.ch+1<DATA.chapters.length ? DATA.chapters[p.ch+1] : null;
+  const {row}=navRow({nextText: nextCh ? `Weiter zu Kapitel ${p.ch+2}: ${nextCh.emoji} →` : "Zum Abschlusstest 🏆 →"});
+  c.appendChild(row); main.appendChild(c);
+  if(!state.v[p.bid]){ state.v[p.bid]=1; save(); confetti(); toast(ch.badge+" Abzeichen „"+ch.badgeName+"“ erhalten!"); }
+}
+
+/* ---------- certificate ---------- */
+function renderCert(){
+  const fq=DATA.final.questions; const ok=fq.filter((q,i)=>(state.q["final_"+i]||{}).ok).length;
+  const ratio=ok/fq.length; const title=ratio>=.9?"Schreinermeister":ratio>=.7?"Geselle":ratio>=.5?"Lehrling":"Werkstatt-Neuling";
+  const badges=DATA.chapters.map((ch,ci)=>chapterDone(ci)?`<span title="${ch.badgeName}">${ch.badge}</span>`:`<span title="${ch.badgeName} (noch offen)" style="opacity:.25;filter:grayscale(1)">${ch.badge}</span>`).join(" ");
+  const c=el("div","card");
+  c.innerHTML=`<div class="cert">
+    <div class="bigemoji">🏆</div>
+    <h1>Urkunde</h1>
+    <p class="lead">Hiermit wird bestätigt, dass</p>
+    <div class="name" id="cn">${state.name?escapeHtml(state.name):"&nbsp;"}</div>
+    <p class="lead">das Training <b>„Holzbearbeitung und Werkstoff Holz“</b> erfolgreich durchgearbeitet hat.</p>
+    <h2 style="color:#b45309">Titel: ${title}</h2>
+    <p>Abschlusstest: <b>${ok} von ${fq.length}</b> richtig · Sterne gesammelt: <b>⭐ ${state.xp}</b></p>
+    <p style="font-size:30px">${badges}</p>
+    <p class="muted">${new Date().toLocaleDateString("de-DE")}</p>
+  </div>
+  <div class="row noprint" style="margin-top:18px;justify-content:center">
+    <input id="nm" placeholder="Dein Name" value="${state.name?escapeHtml(state.name):""}">
+    <button class="btn sun" id="pr">🖨️ Urkunde drucken</button>
+  </div>`;
+  const {row}=navRow({nextText:"Zur Übersicht", onNext:()=>go(0)});
+  c.appendChild(row); main.appendChild(c);
+  c.querySelector("#nm").oninput=e=>{ state.name=e.target.value; save(); c.querySelector("#cn").innerHTML=state.name?escapeHtml(state.name):"&nbsp;"; };
+  c.querySelector("#pr").onclick=()=>window.print();
+  if(ratio>=.7) confetti();
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m])); }
+
+// remember last position for "Weitermachen"
+const _go=go;
+go=function(i){ _go(i); if(state.pos>0){ state.lastPos=state.pos; save(); } };
+$("#home").onclick=()=>go(0);
+render();
+})();
+</script>
+</body>
+</html>
