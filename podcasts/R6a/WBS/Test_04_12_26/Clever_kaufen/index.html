@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clever kaufen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eaf4ff; --bg2:#f7fbff; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#d6e4f5;
+  --blue:#2563eb; --blue2:#1d4ed8; --sun:#f59e0b; --ok:#16a34a; --okbg:#dcfce7; --bad:#dc2626; --badbg:#fee2e2;
+  --ch:#2563eb; --chbg:#dbeafe;
+  --r:18px; --shadow:0 6px 24px rgba(30,64,175,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 60%);color:var(--ink);font-family:'Nunito',system-ui,'Segoe UI',sans-serif;font-size:17px;line-height:1.55;min-height:100vh}
+button{font:inherit;cursor:pointer}
+a{color:var(--blue)}
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:19px;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.brand .logo{font-size:26px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+.nav button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-weight:800;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.nav button.cur{border-color:var(--c);color:var(--c);background:var(--cb)}
+.nav button.done::after{content:"✓";color:var(--ok);font-weight:900}
+.xp{font-weight:900;background:#fff7e6;border:2px solid #fde3a7;color:#b45309;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.bar{height:6px;background:#e2ecf8}
+.bar>div{height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb);width:0;transition:width .5s}
+/* ---------- layout ---------- */
+main{max-width:1000px;margin:0 auto;padding:22px 16px 80px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:26px 28px;border:1px solid var(--line)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ch);background:var(--chbg);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+h1{font-size:34px;line-height:1.15;margin:.1em 0 .4em;font-weight:900}
+h2{font-size:26px;line-height:1.2;margin:.1em 0 .5em;font-weight:900}
+h3{font-size:19px;margin:1em 0 .3em;font-weight:900}
+p{margin:.5em 0}
+.lead{font-size:19px;color:#1e293b}
+.muted{color:var(--muted)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.btn{border:0;border-radius:14px;padding:12px 22px;font-weight:900;font-size:17px;background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue2);transition:transform .08s, box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blue2)}
+.btn.ghost{background:#fff;color:var(--blue);box-shadow:0 0 0 2px var(--line) inset}
+.btn.sun{background:var(--sun);box-shadow:0 4px 0 #b45309}
+.btn[disabled]{opacity:.45;cursor:default}
+.navrow{display:flex;gap:12px;margin-top:22px;align-items:center}
+.pos{font-weight:800;color:var(--muted);font-size:14px}
+/* text blocks */
+.textblock ul{padding-left:1.2em;margin:.4em 0}
+.textblock li{margin:.25em 0}
+.box{border-radius:14px;padding:14px 18px;margin:14px 0;border:2px solid}
+.box.merke{background:#fff7e6;border-color:#fcd34d}
+.box.merke::before{content:"📌 Merke";display:block;font-weight:900;color:#b45309;margin-bottom:4px}
+.box.tipp{background:#ecfeff;border-color:#67e8f9}
+.box.tipp::before{content:"🎯 Klassenarbeits-Tipp";display:block;font-weight:900;color:#0e7490;margin-bottom:4px}
+.box.wow{background:#f5f3ff;border-color:#c4b5fd}
+.box.wow::before{content:"🤯 Kaum zu glauben";display:block;font-weight:900;color:#6d28d9;margin-bottom:4px}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.vocab div{background:var(--chbg);border-radius:12px;padding:10px 12px}
+.vocab b{display:block;color:var(--ch)}
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:16px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.t th{background:var(--chbg)}
+.bigemoji{font-size:64px;line-height:1}
+/* ---------- video player ---------- */
+.player{max-width:min(100%,calc((100vh - 300px) * 16 / 9));min-width:min(100%,560px);margin:0 auto;background:#0b1730;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.stage{position:relative;aspect-ratio:16/9;background:#0b1730}
+.stage svg{display:block;width:100%;height:100%}
+.stage svg text{font-family:'Nunito',system-ui,sans-serif}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(8,20,45,.55);color:#fff;text-align:center;padding:16px}
+.overlay .playbig{width:92px;height:92px;border-radius:50%;border:0;background:#fff;color:var(--blue);font-size:38px;box-shadow:0 8px 30px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding-left:6px}
+.overlay .ttl{font-weight:900;font-size:24px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.overlay .sub{opacity:.85;font-weight:700}
+.caption{background:#0f2244;color:#f1f5ff;padding:12px 18px;min-height:76px;font-size:17.5px;line-height:1.45;font-weight:600}
+.caption.off{display:none}
+.controls{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0b1730;color:#cfe0ff;flex-wrap:wrap}
+.controls button{background:#16305e;border:0;color:#fff;border-radius:10px;min-width:42px;height:40px;font-size:17px;font-weight:900;padding:0 10px}
+.controls button.on{background:#2563eb}
+.segs{flex:1;display:flex;gap:3px;min-width:160px;height:12px;cursor:pointer}
+.segs div{background:#28457a;border-radius:4px;position:relative;overflow:hidden}
+.segs div i{position:absolute;inset:0;width:0;background:#60a5fa}
+.segs div.past i{width:100%}
+.time{font-variant-numeric:tabular-nums;font-weight:800;font-size:14px;min-width:84px;text-align:right}
+/* scene element animation system */
+.stage [data-in]{opacity:0;transition:opacity .6s ease}
+.stage [data-in].vis{opacity:1}
+.stage .pop{transform-box:fill-box;transform-origin:center;transform:scale(.3);transition:opacity .45s ease, transform .6s cubic-bezier(.3,1.6,.5,1)}
+.stage .pop.vis{transform:scale(1)}
+.stage .up{transform:translateY(26px);transition:opacity .6s ease, transform .6s ease}
+.stage .up.vis{transform:none}
+.stage .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease .1s, opacity .2s}
+.stage .draw.vis{stroke-dashoffset:0}
+.stage .vis .pop:not([data-in]),.stage .vis .up:not([data-in]){transform:none}
+.stage .vis .draw:not([data-in]){stroke-dashoffset:0}
+.stage .flow{stroke-dasharray:14 10;animation:flow 1s linear infinite}
+.stage .flowslow{stroke-dasharray:14 10;animation:flow 2.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.stage .spin{transform-box:fill-box;transform-origin:center;animation:spin 7s linear infinite}
+.stage .spinfast{transform-box:fill-box;transform-origin:center;animation:spin 1.6s linear infinite}
+.stage .spinrev{transform-box:fill-box;transform-origin:center;animation:spin 7s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage .bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.stage .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.8}}
+.stage .twinkle{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.35}}
+.stage .band{fill-opacity:.32;transition:fill-opacity .5s, stroke-width .3s}
+.stage .band.hl{fill-opacity:.95;stroke:#fff;stroke-width:3}
+.stage .hlt{transition:opacity .4s}
+.stage .dimx{opacity:.45;transition:opacity .4s}
+.stage .dimx.hl{opacity:1}
+/* ---------- quiz ---------- */
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.qcount{font-weight:900;color:var(--ch)}
+.qdots{display:flex;gap:5px}
+.qdots i{width:12px;height:12px;border-radius:50%;background:#e2e8f0;display:block}
+.qdots i.ok{background:var(--ok)} .qdots i.bad{background:var(--bad)} .qdots i.cur{outline:3px solid var(--ch);outline-offset:1px}
+.qtext{font-size:22px;font-weight:900;line-height:1.3;margin:8px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 16px;font-weight:700;font-size:17px;color:var(--ink);transition:transform .08s, border-color .2s, background .2s}
+.opt:hover:not([disabled]){border-color:var(--ch);transform:translateY(-1px)}
+.opt .k{flex:none;width:32px;height:32px;border-radius:9px;background:var(--chbg);color:var(--ch);font-weight:900;display:flex;align-items:center;justify-content:center}
+.opt.ok{border-color:var(--ok);background:var(--okbg)} .opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)} .opt.bad .k{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.order-picked{display:grid;gap:8px;margin:0 0 14px;counter-reset:o}
+.order-picked div{border:2px dashed var(--line);border-radius:12px;padding:9px 14px;min-height:44px;font-weight:800;color:var(--muted);display:flex;gap:10px;align-items:center}
+.order-picked div::before{counter-increment:o;content:counter(o);width:26px;height:26px;border-radius:8px;background:var(--chbg);color:var(--ch);display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}
+.order-picked div.f{border-style:solid;border-color:var(--ch);color:var(--ink);background:#fff}
+.order-picked div.ok{border-color:var(--ok);background:var(--okbg)}
+.order-picked div.bad{border-color:var(--bad);background:var(--badbg)}
+.feedback{margin-top:16px;border-radius:14px;padding:14px 18px;font-weight:600}
+.feedback.ok{background:var(--okbg);border:2px solid #86efac}
+.feedback.bad{background:var(--badbg);border:2px solid #fca5a5}
+.feedback b{font-weight:900}
+.summary{text-align:center}
+.stars{font-size:46px;letter-spacing:6px;color:#f59e0b}
+.summary .qdots{justify-content:center;margin-top:8px}
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;opacity:0;transform:translateX(-50%) translateY(160%);background:#0f172a;color:#fff;border-radius:16px;padding:12px 20px;font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.3,1.4,.5,1);z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+/* start screen */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}
+.hero .art{font-size:110px;text-align:center;line-height:1.1}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:18px}
+.chcard{border:2px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;text-align:left;display:flex;gap:12px;align-items:center;color:var(--ink)}
+.chcard:hover{border-color:var(--c)}
+.chcard .e{font-size:34px}
+.chcard b{display:block;font-weight:900}
+.chcard small{color:var(--muted);font-weight:700}
+.chcard.done{background:#f0fdf4;border-color:#86efac}
+/* certificate */
+.cert{border:6px double #f59e0b;border-radius:22px;padding:34px 24px;text-align:center;background:linear-gradient(180deg,#fffdf5,#fff)}
+.cert h1{font-size:40px;color:#b45309}
+.cert .name{font-size:32px;font-weight:900;border-bottom:3px solid #fcd34d;display:inline-block;min-width:240px;padding:0 10px;margin:8px 0}
+.cert input{font:inherit;font-size:20px;padding:8px 12px;border-radius:10px;border:2px solid var(--line)}
+@media (max-width:720px){
+  body{font-size:16px}
+  h1{font-size:27px} h2{font-size:22px}
+  .card{padding:20px 18px}
+  .hero{grid-template-columns:1fr} .hero .art{font-size:72px}
+  .qtext{font-size:19px}
+  .caption{font-size:16px;min-height:64px}
+  .brand .txt{display:none}
+  .time{display:none}
+  .top-in{flex-wrap:nowrap;gap:8px;padding:8px 12px}
+  .nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav button{flex:none}
+  .overlay .playbig{width:58px;height:58px;font-size:24px}
+  .overlay .ttl{font-size:17px}
+  .overlay .sub{display:none}
+  .overlay .bigemoji{font-size:40px}
+  .btn{padding:11px 16px;font-size:16px;white-space:nowrap}
+  .navrow .pos{display:none}
+  .controls button{min-width:38px;height:36px}
+}
+@media print{
+  body{background:#fff}
+  .top,.navrow,.noprint{display:none!important}
+  main{padding:0}
+  .card{box-shadow:none;border:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand" id="home"><span class="logo">🛒</span><span class="txt">Clever kaufen</span></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="xp" id="xp" title="Deine Sterne">⭐ 0</div>
+  </div>
+  <div class="bar"><div id="bar"></div></div>
+</header>
+<main id="main"></main>
+<div class="toast" id="toast"></div>
+<div id="scenes" hidden><template id="scene-k1"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m-k1-15803d" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="m-k1-dc2626" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect width="960" height="540" fill="#f0fdf4"/>
+<!-- step 0: mangel -> beduerfnis -->
+<g data-in="0" data-out="1">
+<text x="480" y="60" font-size="34" fill="#14532d" text-anchor="middle" font-weight="800">Mangel → Bedürfnis</text>
+<g class="pop" style="transition-delay:3s"><rect x="80" y="130" width="330" height="300" rx="24" fill="#fff" stroke="#dc2626" stroke-width="3"/><text x="245" y="250" font-size="100" text-anchor="middle" dominant-baseline="central">😫</text><text x="245" y="350" font-size="30" fill="#991b1b" text-anchor="middle" font-weight="800">Mangel</text><text x="245" y="390" font-size="21" fill="#991b1b" text-anchor="middle" font-weight="800">„Mir fehlt etwas.“</text></g>
+<path d="M430 280 L520 280" fill="none" stroke="#15803d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k1-15803d)" pathLength="1" class="draw" style="transition-delay:9s"/>
+<g class="pop" style="transition-delay:10s"><rect x="550" y="130" width="330" height="300" rx="24" fill="#fff" stroke="#15803d" stroke-width="3"/><text x="715" y="250" font-size="100" text-anchor="middle" dominant-baseline="central">🍎</text><text x="715" y="350" font-size="30" fill="#14532d" text-anchor="middle" font-weight="800">Bedürfnis</text><text x="715" y="390" font-size="21" fill="#14532d" text-anchor="middle" font-weight="800">Wunsch, den Mangel</text><text x="715" y="416" font-size="21" fill="#14532d" text-anchor="middle" font-weight="800">zu beseitigen</text></g>
+</g>
+<!-- steps 1-3: pyramid -->
+<g data-in="1" data-out="4">
+<text x="480" y="48" font-size="30" fill="#14532d" text-anchor="middle" font-weight="800">Die Bedürfnispyramide (Maslow)</text>
+<g class="pop" style="transition-delay:.5s"><path d="M100 480 L620 480 L568 400 L152 400 z" fill="#22c55e" stroke="#14532d" stroke-width="3"/><text x="360" y="448" font-size="22" fill="#fff" text-anchor="middle" font-weight="800">1 Körperliche Bedürfnisse</text></g>
+<g class="pop" style="transition-delay:4s"><g><rect x="650.0" y="410.0" width="290.0" height="60.0" rx="30.0" fill="#fff" stroke="#22c55e" stroke-width="2"/><text x="795.0" y="446.12" text-anchor="middle" font-size="17.0" font-weight="800" fill="#14532d">Atmung, Schlaf, Wärme, Kleidung</text></g></g>
+</g>
+<g data-in="1" data-out="2">
+<g class="pop" style="transition-delay:9s"><rect x="650.0" y="320.0" width="290.0" height="60.0" rx="30.0" fill="#15803d"/><text x="795.0" y="357.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#fff">= Grundbedürfnisse</text></g>
+<path d="M795 380 L795 404" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k1-15803d)" class="pop" style="transition-delay:9s"/>
+</g>
+<g data-in="2" data-out="4">
+<g class="pop" style="transition-delay:1s"><path d="M152 395 L568 395 L516 315 L204 315 z" fill="#38bdf8" stroke="#0c4a6e" stroke-width="3"/><text x="360" y="363" font-size="22" fill="#0c4a6e" text-anchor="middle" font-weight="800">2 Sicherheit</text></g>
+<g class="pop" style="transition-delay:2.5s"><g><rect x="650.0" y="330.0" width="290.0" height="56.0" rx="28.0" fill="#fff" stroke="#38bdf8" stroke-width="2"/><text x="795.0" y="364.12" text-anchor="middle" font-size="17.0" font-weight="800" fill="#0c4a6e">Schutz, Einkommen, Unterkunft</text></g></g>
+<g class="pop" style="transition-delay:8s"><path d="M204 310 L516 310 L464 230 L256 230 z" fill="#a78bfa" stroke="#4c1d95" stroke-width="3"/><text x="360" y="278" font-size="22" fill="#fff" text-anchor="middle" font-weight="800">3 Soziale Bedürfnisse</text></g>
+<g class="pop" style="transition-delay:9.5s"><g><rect x="650.0" y="245.0" width="290.0" height="56.0" rx="28.0" fill="#fff" stroke="#a78bfa" stroke-width="2"/><text x="795.0" y="279.12" text-anchor="middle" font-size="17.0" font-weight="800" fill="#4c1d95">Familie, Freunde, Liebe</text></g></g>
+</g>
+<g data-in="3" data-out="4">
+<g class="pop" style="transition-delay:1s"><path d="M256 225 L464 225 L412 145 L308 145 z" fill="#f472b6" stroke="#831843" stroke-width="3"/><text x="360" y="192" font-size="15" fill="#fff" text-anchor="middle" font-weight="800">4 Ich-Bedürfnisse</text></g>
+<g class="pop" style="transition-delay:2.5s"><g><rect x="650.0" y="160.0" width="290.0" height="56.0" rx="28.0" fill="#fff" stroke="#f472b6" stroke-width="2"/><text x="795.0" y="194.12" text-anchor="middle" font-size="17.0" font-weight="800" fill="#831843">respektiert, anerkannt werden</text></g></g>
+<g class="pop" style="transition-delay:5s"><path d="M308 140 L412 140 L360 70 z" fill="#facc15" stroke="#713f12" stroke-width="3"/><text x="360" y="125" font-size="16" fill="#713f12" text-anchor="middle" font-weight="800">5</text></g>
+<g class="pop" style="transition-delay:5.5s"><g><rect x="650.0" y="75.0" width="290.0" height="56.0" rx="28.0" fill="#fff" stroke="#facc15" stroke-width="2"/><text x="795.0" y="108.4" text-anchor="middle" font-size="15.0" font-weight="800" fill="#713f12">5 Selbstverwirklichung: malen, tanzen</text></g></g>
+<g class="pop" style="transition-delay:10s"><path d="M60 140 L60 470" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k1-dc2626)"/><text x="60" y="120" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="800">lebens-</text><text x="60" y="500" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="800">wichtiger</text></g>
+</g>
+<!-- step 4: materiell -->
+<g data-in="4" data-out="5">
+<text x="480" y="60" font-size="34" fill="#14532d" text-anchor="middle" font-weight="800">Materielle Bedürfnisse</text>
+<g class="pop" style="transition-delay:1s"><rect x="70" y="110" width="400" height="320" rx="24" fill="#fff" stroke="#15803d" stroke-width="3"/><text x="270" y="160" font-size="26" fill="#14532d" text-anchor="middle" font-weight="800">materiell ✔</text><text x="170" y="260" font-size="70" text-anchor="middle" dominant-baseline="central">📱</text><text x="270" y="260" font-size="70" text-anchor="middle" dominant-baseline="central">👟</text><text x="370" y="260" font-size="70" text-anchor="middle" dominant-baseline="central">🚲</text><text x="270" y="360" font-size="21" fill="#14532d" text-anchor="middle" font-weight="800">auf Eigentum bezogen,</text><text x="270" y="390" font-size="21" fill="#14532d" text-anchor="middle" font-weight="800">mit Geld kaufbar</text></g>
+<g class="pop" style="transition-delay:12s"><rect x="490" y="110" width="400" height="320" rx="24" fill="#fff" stroke="#94a3b8" stroke-width="3"/><text x="690" y="160" font-size="26" fill="#475569" text-anchor="middle" font-weight="800">nicht materiell</text><text x="610" y="260" font-size="70" text-anchor="middle" dominant-baseline="central">🤝</text><text x="770" y="260" font-size="70" text-anchor="middle" dominant-baseline="central">❤️</text><text x="690" y="360" font-size="21" fill="#475569" text-anchor="middle" font-weight="800">Freundschaft, Liebe:</text><text x="690" y="390" font-size="21" fill="#475569" text-anchor="middle" font-weight="800">kann man nicht kaufen</text></g>
+</g>
+<!-- step 5: verzicht -->
+<g data-in="5">
+<text x="480" y="60" font-size="34" fill="#14532d" text-anchor="middle" font-weight="800">Verzicht</text>
+<g class="pop" style="transition-delay:1s"><text x="250" y="200" font-size="70" text-anchor="middle" dominant-baseline="central">🎮</text><text x="330" y="170" font-size="60" text-anchor="middle" dominant-baseline="central">👕</text><text x="170" y="170" font-size="60" text-anchor="middle" dominant-baseline="central">🍫</text><text x="250" y="120" font-size="50" text-anchor="middle" dominant-baseline="central">🎧</text><text x="250" y="290" font-size="24" fill="#14532d" text-anchor="middle" font-weight="800">Bedürfnisse: unendlich</text></g>
+<g class="pop" style="transition-delay:3s"><text x="700" y="190" font-size="90" text-anchor="middle" dominant-baseline="central">👛</text><text x="700" y="290" font-size="24" fill="#b45309" text-anchor="middle" font-weight="800">Geld: begrenzt</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="110.0" y="350.0" width="740.0" height="70.0" rx="35.0" fill="#15803d"/><text x="480.0" y="393.64" text-anchor="middle" font-size="24.0" font-weight="800" fill="#fff">Verzicht = eine Sache aufgeben</text></g>
+<text x="480" y="465" font-size="21" fill="#14532d" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:11s">nicht mehr auf einer Sache bestehen</text>
+</g>
+</svg>
+</template>
+<template id="scene-k2"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m-k2-0369a1" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0369a1"/></marker></defs>
+<rect width="960" height="540" fill="#f0f9ff"/>
+<!-- step 0: oekonomie, knappheit -->
+<g data-in="0" data-out="1">
+<text x="480" y="60" font-size="34" fill="#0c4a6e" text-anchor="middle" font-weight="800">Ökonomie = Wirtschaft</text>
+<g class="pop" style="transition-delay:5s"><text x="270" y="230" font-size="110" text-anchor="middle" dominant-baseline="central">🛍️</text><text x="270" y="330" font-size="26" fill="#0c4a6e" text-anchor="middle" font-weight="800">Bedürfnisse: unendlich</text></g>
+<text x="480" y="240" font-size="60" fill="#dc2626" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:6s">≠</text>
+<g class="pop" style="transition-delay:7s"><text x="690" y="230" font-size="110" text-anchor="middle" dominant-baseline="central">💶</text><text x="690" y="330" font-size="26" fill="#0c4a6e" text-anchor="middle" font-weight="800">Geld: begrenzt</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="280.0" y="390.0" width="400.0" height="70.0" rx="35.0" fill="#0369a1"/><text x="480.0" y="435.8" text-anchor="middle" font-size="30.0" font-weight="800" fill="#fff">= Knappheit</text></g>
+</g>
+<!-- step 1: haushalten -->
+<g data-in="1" data-out="2">
+<text x="480" y="60" font-size="34" fill="#0c4a6e" text-anchor="middle" font-weight="800">Haushalten</text>
+<g class="pop" style="transition-delay:1s"><text x="250" y="230" font-size="130" text-anchor="middle" dominant-baseline="central">🐷</text></g>
+<g class="pop" style="transition-delay:3s"><rect x="450.0" y="140.0" width="440.0" height="64.0" rx="32.0" fill="#fff" stroke="#0369a1" stroke-width="2"/><text x="670.0" y="179.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#0c4a6e">mit begrenztem Geld auskommen</text></g>
+<g class="pop" style="transition-delay:6s"><rect x="450.0" y="225.0" width="440.0" height="64.0" rx="32.0" fill="#fff" stroke="#0369a1" stroke-width="2"/><text x="670.0" y="264.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#0c4a6e">sparsam, nicht verschwenderisch</text></g>
+<g class="pop" style="transition-delay:10s"><text x="520" y="370" font-size="60" text-anchor="middle" dominant-baseline="central">🧾</text><text x="690" y="365" font-size="21" fill="#0c4a6e" text-anchor="middle" font-weight="800">Kassenzettel sammeln,</text><text x="690" y="395" font-size="21" fill="#0c4a6e" text-anchor="middle" font-weight="800">Restgeld notieren</text></g>
+</g>
+<!-- step 2: beduerfnis bedarf konsum -->
+<g data-in="2" data-out="3">
+<text x="480" y="60" font-size="32" fill="#0c4a6e" text-anchor="middle" font-weight="800">Vom Bedürfnis zum Konsum</text>
+<g class="pop" style="transition-delay:1.5s"><rect x="40" y="120" width="250" height="300" rx="22" fill="#fff" stroke="#0369a1" stroke-width="3"/><text x="165" y="220" font-size="80" text-anchor="middle" dominant-baseline="central">📓</text><text x="165" y="310" font-size="28" fill="#0369a1" text-anchor="middle" font-weight="800">Bedürfnis</text><text x="165" y="350" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">„Ich brauche ein</text><text x="165" y="374" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">Matheheft.“</text></g>
+<path d="M298 270 L345 270" fill="none" stroke="#0369a1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k2-0369a1)" pathLength="1" class="draw" style="transition-delay:4s"/>
+<g class="pop" style="transition-delay:5s"><rect x="355" y="120" width="250" height="300" rx="22" fill="#fff" stroke="#0369a1" stroke-width="3"/><text x="480" y="220" font-size="80" text-anchor="middle" dominant-baseline="central">👛</text><text x="480" y="310" font-size="28" fill="#0369a1" text-anchor="middle" font-weight="800">Bedarf</text><text x="480" y="350" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">Wunsch und</text><text x="480" y="374" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">genug Geld</text></g>
+<path d="M613 270 L660 270" fill="none" stroke="#0369a1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k2-0369a1)" pathLength="1" class="draw" style="transition-delay:8s"/>
+<g class="pop" style="transition-delay:9s"><rect x="670" y="120" width="250" height="300" rx="22" fill="#fff" stroke="#0369a1" stroke-width="3"/><text x="795" y="220" font-size="80" text-anchor="middle" dominant-baseline="central">✍️</text><text x="795" y="310" font-size="28" fill="#0369a1" text-anchor="middle" font-weight="800">Konsum</text><text x="795" y="350" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">kaufen und</text><text x="795" y="374" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">benutzen</text></g>
+</g>
+<!-- step 3: maximalprinzip -->
+<g data-in="3" data-out="5">
+<rect x="40" y="90" width="430" height="400" rx="24" fill="#fff" stroke="#16a34a" stroke-width="3"/>
+<text x="255" y="140" font-size="30" fill="#166534" text-anchor="middle" font-weight="800">Maximalprinzip</text>
+<g class="pop" style="transition-delay:3s"><g><rect x="105.0" y="170.0" width="300.0" height="54.0" rx="27.0" fill="#dcfce7"/><text x="255.0" y="205.64" text-anchor="middle" font-size="24.0" font-weight="800" fill="#166534">Geld fest: 20 €</text></g></g>
+<g class="pop" style="transition-delay:7s"><text x="140" y="300" font-size="54" text-anchor="middle" dominant-baseline="central">📓</text><text x="200" y="300" font-size="54" text-anchor="middle" dominant-baseline="central">📓</text><text x="260" y="300" font-size="54" text-anchor="middle" dominant-baseline="central">✏️</text><text x="320" y="300" font-size="54" text-anchor="middle" dominant-baseline="central">📁</text><text x="380" y="300" font-size="54" text-anchor="middle" dominant-baseline="central">🖍️</text></g>
+<text x="255" y="400" font-size="23" fill="#166534" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:9s">möglichst VIEL Ware</text>
+</g>
+<g data-in="3" data-out="4"><text x="480" y="52" font-size="30" fill="#0c4a6e" text-anchor="middle" font-weight="800">Zwei wirtschaftliche Prinzipien</text></g>
+<!-- step 4: minimalprinzip -->
+<g data-in="4" data-out="5">
+<text x="480" y="52" font-size="30" fill="#0c4a6e" text-anchor="middle" font-weight="800">Zwei wirtschaftliche Prinzipien</text>
+<rect x="490" y="90" width="430" height="400" rx="24" fill="#fff" stroke="#0369a1" stroke-width="3"/>
+<text x="705" y="140" font-size="30" fill="#0c4a6e" text-anchor="middle" font-weight="800">Minimalprinzip</text>
+<g class="pop" style="transition-delay:3s"><g><rect x="555.0" y="170.0" width="300.0" height="54.0" rx="27.0" fill="#e0f2fe"/><text x="705.0" y="204.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#0c4a6e">Ware fest: dieses Heft</text></g></g>
+<g class="pop" style="transition-delay:6s"><g><rect x="530.0" y="260.0" width="110.0" height="44.0" rx="22.0" fill="#fee2e2"/><text x="585.0" y="289.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#991b1b">1,29 €</text></g><g><rect x="650.0" y="260.0" width="110.0" height="44.0" rx="22.0" fill="#fee2e2"/><text x="705.0" y="289.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#991b1b">0,99 €</text></g><g><rect x="770.0" y="260.0" width="110.0" height="44.0" rx="22.0" fill="#16a34a"/><text x="825.0" y="289.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#fff">0,59 €</text></g></g>
+<text x="705" y="400" font-size="23" fill="#0c4a6e" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:9s">möglichst WENIG Geld</text>
+</g>
+<!-- step 5: eselsbruecke -->
+<g data-in="5">
+<text x="480" y="60" font-size="34" fill="#0c4a6e" text-anchor="middle" font-weight="800">Eselsbrücke</text>
+<g class="pop" style="transition-delay:1s"><rect x="80" y="120" width="800" height="130" rx="24" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/><text x="480" y="175" font-size="30" fill="#166534" text-anchor="middle" font-weight="800">MAXIMAL: Geld fest</text><text x="480" y="220" font-size="24" fill="#166534" text-anchor="middle" font-weight="800">→ möglichst viel Ware</text></g>
+<g class="pop" style="transition-delay:7s"><rect x="80" y="290" width="800" height="130" rx="24" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/><text x="480" y="345" font-size="30" fill="#0c4a6e" text-anchor="middle" font-weight="800">MINIMAL: Ware fest</text><text x="480" y="390" font-size="24" fill="#0c4a6e" text-anchor="middle" font-weight="800">→ möglichst wenig Geld</text></g>
+</g>
+</svg>
+</template>
+<template id="scene-k3"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m-k3-166534" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#166534"/></marker><marker id="m-k3-713f12" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#713f12"/></marker><marker id="m-k3-991b1b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#991b1b"/></marker><marker id="m-k3-b45309" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<rect width="960" height="540" fill="#fffbeb"/>
+<!-- step 0: markt -->
+<g data-in="0" data-out="1">
+<text x="480" y="60" font-size="34" fill="#78350f" text-anchor="middle" font-weight="800">Markt: Angebot trifft Nachfrage</text>
+<g class="pop" style="transition-delay:2s"><rect x="50" y="130" width="240" height="280" rx="24" fill="#fff" stroke="#dc2626" stroke-width="3"/><text x="170" y="240" font-size="90" text-anchor="middle" dominant-baseline="central">🧑‍🎓</text><text x="170" y="330" font-size="28" fill="#dc2626" text-anchor="middle" font-weight="800">Nachfrage</text><text x="170" y="368" font-size="20" fill="#0f172a" text-anchor="middle" font-weight="800">Käufer</text></g>
+<g class="pop" style="transition-delay:5s"><rect x="670" y="130" width="240" height="280" rx="24" fill="#fff" stroke="#dc2626" stroke-width="3"/><text x="790" y="240" font-size="90" text-anchor="middle" dominant-baseline="central">🏪</text><text x="790" y="330" font-size="28" fill="#dc2626" text-anchor="middle" font-weight="800">Angebot</text><text x="790" y="368" font-size="20" fill="#0f172a" text-anchor="middle" font-weight="800">Verkäufer</text></g>
+<g class="pop" style="transition-delay:8s"><path d="M320 200 Q480 120 640 200" fill="none" stroke="#b45309" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k3-b45309)"/><text x="480" y="140" font-size="22" fill="#b45309" text-anchor="middle" font-weight="800">💶 zahlt Geld</text></g>
+<g class="pop" style="transition-delay:10s"><path d="M640 340 Q480 420 320 340" fill="none" stroke="#b45309" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k3-b45309)"/><text x="480" y="430" font-size="22" fill="#b45309" text-anchor="middle" font-weight="800">📓 liefert Ware</text></g>
+<text x="480" y="280" font-size="22" fill="#78350f" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:11s">Tauschfunktion</text>
+</g>
+<!-- step 1-2: anbieter und kunden -->
+<g data-in="1" data-out="3">
+<text x="480" y="48" font-size="30" fill="#78350f" text-anchor="middle" font-weight="800">Drei Anbieter für ein Schulheft</text>
+<g class="pop" style="transition-delay:2s"><rect x="40" y="80" width="280" height="200" rx="20" fill="#fff" stroke="#b45309" stroke-width="3"/><text x="180" y="140" font-size="56" text-anchor="middle" dominant-baseline="central">🏠</text><text x="180" y="200" font-size="26" fill="#78350f" text-anchor="middle" font-weight="800">Kiosk</text><text x="180" y="235" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">schnell und einfach</text><text x="180" y="262" font-size="18" fill="#b45309" text-anchor="middle" font-weight="800">1 Heft 0,99 €</text></g>
+<g class="pop" style="transition-delay:6.5s"><rect x="340" y="80" width="280" height="200" rx="20" fill="#fff" stroke="#b45309" stroke-width="3"/><text x="480" y="140" font-size="56" text-anchor="middle" dominant-baseline="central">🏬</text><text x="480" y="200" font-size="26" fill="#78350f" text-anchor="middle" font-weight="800">Warenhaus</text><text x="480" y="235" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">viel Auswahl</text><text x="480" y="262" font-size="18" fill="#b45309" text-anchor="middle" font-weight="800">Doppelheft 1,09 €</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="640" y="80" width="280" height="200" rx="20" fill="#fff" stroke="#b45309" stroke-width="3"/><text x="780" y="140" font-size="56" text-anchor="middle" dominant-baseline="central">🏭</text><text x="780" y="200" font-size="26" fill="#78350f" text-anchor="middle" font-weight="800">Discounter</text><text x="780" y="235" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">kurzes Angebot</text><text x="780" y="262" font-size="18" fill="#b45309" text-anchor="middle" font-weight="800">3 Hefte 1,59 €</text></g>
+</g>
+<g data-in="2" data-out="3">
+<g class="pop" style="transition-delay:1s"><g><rect x="640.0" y="320.0" width="280.0" height="56.0" rx="28.0" fill="#fee2e2"/><text x="780.0" y="355.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#991b1b">„Besonders günstig!“</text></g><path d="M780 316 L780 290" fill="none" stroke="#991b1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k3-991b1b)"/></g>
+<g class="pop" style="transition-delay:5s"><g><rect x="340.0" y="320.0" width="280.0" height="56.0" rx="28.0" fill="#dcfce7"/><text x="480.0" y="355.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#166534">„Umweltfreundlich!“</text></g><path d="M480 316 L480 290" fill="none" stroke="#166534" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k3-166534)"/></g>
+<g class="pop" style="transition-delay:8s"><g><rect x="40.0" y="320.0" width="280.0" height="56.0" rx="28.0" fill="#fef9c3"/><text x="180.0" y="355.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#713f12">„Kaum Zeit!“</text></g><path d="M180 316 L180 290" fill="none" stroke="#713f12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k3-713f12)"/></g>
+<text x="180" y="450" font-size="60" text-anchor="middle" dominant-baseline="central" class="pop" style="transition-delay:8.5s">⏰</text>
+</g>
+<!-- step 3: kiosk -->
+<g data-in="3" data-out="4">
+<text x="480" y="60" font-size="32" fill="#78350f" text-anchor="middle" font-weight="800">Warum lieber zum Kiosk?</text>
+<text x="200" y="260" font-size="140" text-anchor="middle" dominant-baseline="central">🏠</text>
+<g class="pop" style="transition-delay:3s"><rect x="400.0" y="120.0" width="480.0" height="60.0" rx="30.0" fill="#fff" stroke="#b45309" stroke-width="2"/><text x="640.0" y="158.28" text-anchor="middle" font-size="23.0" font-weight="800" fill="#78350f">⚡ schnell und einfach</text></g>
+<g class="pop" style="transition-delay:6s"><rect x="400.0" y="200.0" width="480.0" height="60.0" rx="30.0" fill="#fff" stroke="#b45309" stroke-width="2"/><text x="640.0" y="238.28" text-anchor="middle" font-size="23.0" font-weight="800" fill="#78350f">📍 nah, nicht lange suchen</text></g>
+<g class="pop" style="transition-delay:8s"><rect x="400.0" y="280.0" width="480.0" height="60.0" rx="30.0" fill="#fff" stroke="#b45309" stroke-width="2"/><text x="640.0" y="318.28" text-anchor="middle" font-size="23.0" font-weight="800" fill="#78350f">🚫 kein Warten an der Kasse</text></g>
+<g class="pop" style="transition-delay:11s"><rect x="200.0" y="400.0" width="560.0" height="66.0" rx="33.0" fill="#b45309"/><text x="480.0" y="441.28" text-anchor="middle" font-size="23.0" font-weight="800" fill="#fff">In Eile zahlt man gern etwas mehr</text></g>
+</g>
+<!-- step 4: konkurrenz -->
+<g data-in="4" data-out="5">
+<text x="480" y="60" font-size="32" fill="#78350f" text-anchor="middle" font-weight="800">Konkurrenz belebt das Geschäft</text>
+<g class="pop" style="transition-delay:1s"><text x="200" y="220" font-size="90" text-anchor="middle" dominant-baseline="central">🍕</text><text x="200" y="300" font-size="22" fill="#0f172a" text-anchor="middle" font-weight="800">„Napoli“</text></g>
+<text x="480" y="230" font-size="40" fill="#dc2626" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:2s">VS</text>
+<g class="pop" style="transition-delay:3s"><text x="760" y="220" font-size="90" text-anchor="middle" dominant-baseline="central">👩‍🍳</text><text x="760" y="300" font-size="22" fill="#0f172a" text-anchor="middle" font-weight="800">Maria</text></g>
+<g class="pop" style="transition-delay:7s"><rect x="140.0" y="350.0" width="680.0" height="56.0" rx="28.0" fill="#fff" stroke="#b45309" stroke-width="2"/><text x="480.0" y="385.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#78350f">Maria vergleicht Speisekarten und Preise</text></g>
+<g class="pop" style="transition-delay:12s"><rect x="140.0" y="425.0" width="680.0" height="56.0" rx="28.0" fill="#b45309"/><text x="480.0" y="460.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#fff">Wer verdienen will, punktet mit Qualität</text></g>
+</g>
+<!-- step 5: ausbildung studium -->
+<g data-in="5">
+<text x="480" y="60" font-size="32" fill="#78350f" text-anchor="middle" font-weight="800">Ohne Ausbildung, Ausbildung, Studium</text>
+<g class="pop" style="transition-delay:2s"><rect x="40" y="110" width="280" height="330" rx="22" fill="#fff" stroke="#94a3b8" stroke-width="3"/><text x="180" y="200" font-size="70" text-anchor="middle" dominant-baseline="central">🍽️</text><text x="180" y="280" font-size="24" fill="#475569" text-anchor="middle" font-weight="800">ohne Ausbildung</text><text x="180" y="320" font-size="20" fill="#0f172a" text-anchor="middle" font-weight="800">z. B. Kellner</text></g>
+<g class="pop" style="transition-delay:5s"><rect x="340" y="110" width="280" height="330" rx="22" fill="#fff" stroke="#b45309" stroke-width="3"/><text x="480" y="200" font-size="70" text-anchor="middle" dominant-baseline="central">💇</text><text x="480" y="280" font-size="24" fill="#78350f" text-anchor="middle" font-weight="800">Ausbildung</text><text x="480" y="320" font-size="20" fill="#0f172a" text-anchor="middle" font-weight="800">z. B. Friseur</text><text x="480" y="360" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">Salon und</text><text x="480" y="386" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">Berufsschule</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="640" y="110" width="280" height="330" rx="22" fill="#fff" stroke="#7c3aed" stroke-width="3"/><text x="780" y="200" font-size="70" text-anchor="middle" dominant-baseline="central">⚖️</text><text x="780" y="280" font-size="24" fill="#5b21b6" text-anchor="middle" font-weight="800">Studium</text><text x="780" y="320" font-size="20" fill="#0f172a" text-anchor="middle" font-weight="800">z. B. Anwalt</text><text x="780" y="360" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">Abitur und</text><text x="780" y="386" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">Universität</text></g>
+</g>
+</svg>
+</template>
+<template id="scene-k4"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m-k4-be185d" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#be185d"/></marker></defs>
+<rect width="960" height="540" fill="#fdf2f8"/>
+<!-- step 0: AIDA -->
+<g data-in="0" data-out="1">
+<text x="480" y="56" font-size="32" fill="#831843" text-anchor="middle" font-weight="800">Die AIDA-Formel</text>
+<g class="pop" style="transition-delay:9s"><rect x="40" y="110" width="200" height="270" rx="22" fill="#fff" stroke="#be185d" stroke-width="3"/><text x="140" y="190" font-size="70" fill="#be185d" text-anchor="middle" font-weight="800">A</text><text x="140" y="250" font-size="20" fill="#0f172a" text-anchor="middle" font-weight="800">Attention</text><text x="140" y="300" font-size="18" fill="#831843" text-anchor="middle" font-weight="800">Aufmerk-</text><text x="140" y="324" font-size="18" fill="#831843" text-anchor="middle" font-weight="800">samkeit</text></g>
+<g class="pop" style="transition-delay:10.5s"><rect x="263" y="110" width="200" height="270" rx="22" fill="#fff" stroke="#be185d" stroke-width="3"/><text x="363" y="190" font-size="70" fill="#be185d" text-anchor="middle" font-weight="800">I</text><text x="363" y="250" font-size="20" fill="#0f172a" text-anchor="middle" font-weight="800">Interest</text><text x="363" y="300" font-size="18" fill="#831843" text-anchor="middle" font-weight="800">Interesse</text></g>
+<g class="pop" style="transition-delay:12s"><rect x="486" y="110" width="200" height="270" rx="22" fill="#fff" stroke="#be185d" stroke-width="3"/><text x="586" y="190" font-size="70" fill="#be185d" text-anchor="middle" font-weight="800">D</text><text x="586" y="250" font-size="20" fill="#0f172a" text-anchor="middle" font-weight="800">Desire</text><text x="586" y="300" font-size="18" fill="#831843" text-anchor="middle" font-weight="800">Verlangen</text></g>
+<g class="pop" style="transition-delay:13.5s"><rect x="709" y="110" width="200" height="270" rx="22" fill="#fff" stroke="#be185d" stroke-width="3"/><text x="809" y="190" font-size="70" fill="#be185d" text-anchor="middle" font-weight="800">A</text><text x="809" y="250" font-size="20" fill="#0f172a" text-anchor="middle" font-weight="800">Act</text><text x="809" y="300" font-size="18" fill="#831843" text-anchor="middle" font-weight="800">kaufen</text></g>
+<g class="pop" style="transition-delay:1s"><rect x="130.0" y="420.0" width="700.0" height="60.0" rx="30.0" fill="#be185d"/><text x="480.0" y="457.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#fff">Menschen erreichen · Bedürfnis wecken · zum Kauf anregen</text></g>
+</g>
+<!-- step 1: verknappung -->
+<g data-in="1" data-out="2">
+<text x="480" y="56" font-size="32" fill="#831843" text-anchor="middle" font-weight="800">Trick 1: Künstliche Verknappung</text>
+<g class="pop" style="transition-delay:1s"><rect x="250" y="110" width="460" height="200" rx="20" fill="#fef08a" stroke="#ca8a04" stroke-width="4"/><text x="480" y="190" font-size="44" fill="#b91c1c" text-anchor="middle" font-weight="800">NUR HEUTE!</text><text x="480" y="250" font-size="24" fill="#713f12" text-anchor="middle" font-weight="800">solange der Vorrat reicht</text></g>
+<text x="780" y="200" font-size="70" text-anchor="middle" dominant-baseline="central" class="pop" style="transition-delay:3s">⏳</text>
+<g class="pop" style="transition-delay:6s"><rect x="150.0" y="350.0" width="660.0" height="60.0" rx="30.0" fill="#fff" stroke="#be185d" stroke-width="2"/><text x="480.0" y="388.28" text-anchor="middle" font-size="23.0" font-weight="800" fill="#831843">Ware wirkt knapp und wertvoll</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="150.0" y="430.0" width="660.0" height="60.0" rx="30.0" fill="#be185d"/><text x="480.0" y="468.28" text-anchor="middle" font-size="23.0" font-weight="800" fill="#fff">Viele greifen schnell zu</text></g>
+</g>
+<!-- step 2: mondpreis -->
+<g data-in="2" data-out="3">
+<text x="480" y="56" font-size="32" fill="#831843" text-anchor="middle" font-weight="800">Trick 2: Mondpreis (Lockvogel)</text>
+<g class="pop" style="transition-delay:1s"><rect x="290" y="110" width="380" height="230" rx="20" fill="#fff" stroke="#475569" stroke-width="4"/><text x="480" y="190" font-size="44" fill="#64748b" text-anchor="middle" font-weight="800">49,99 €</text><line pathLength="1" class="draw" style="transition-delay:4s" x1="360" y1="178" x2="600" y2="178" stroke="#dc2626" stroke-width="8"/><text x="480" y="290" font-size="60" fill="#dc2626" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:6s">19,99 €</text></g>
+<text x="790" y="220" font-size="70" text-anchor="middle" dominant-baseline="central" class="pop" style="transition-delay:8s">🌙</text>
+<g class="pop" style="transition-delay:11s"><rect x="150.0" y="390.0" width="660.0" height="64.0" rx="32.0" fill="#be185d"/><text x="480.0" y="430.28" text-anchor="middle" font-size="23.0" font-weight="800" fill="#fff">So teuer war es NIE</text></g>
+</g>
+<!-- step 3: lock-in -->
+<g data-in="3" data-out="4">
+<text x="480" y="56" font-size="32" fill="#831843" text-anchor="middle" font-weight="800">Trick 3: Lock-in-Effekt</text>
+<g class="pop" style="transition-delay:1s"><rect x="40" y="100" width="420" height="300" rx="22" fill="#fff" stroke="#be185d" stroke-width="3"/><text x="250" y="145" font-size="22" fill="#831843" text-anchor="middle" font-weight="800">Rockefeller in China</text><text x="160" y="240" font-size="80" text-anchor="middle" dominant-baseline="central">🪔</text><text x="160" y="320" font-size="20" fill="#16a34a" text-anchor="middle" font-weight="800">Lampe: billig</text><path d="M220 240 L290 240" fill="none" stroke="#be185d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k4-be185d)"/><text x="350" y="240" font-size="80" text-anchor="middle" dominant-baseline="central">🛢️</text><text x="350" y="320" font-size="20" fill="#dc2626" text-anchor="middle" font-weight="800">Petroleum: teuer</text></g>
+<g class="pop" style="transition-delay:13s"><rect x="500" y="100" width="420" height="300" rx="22" fill="#fff" stroke="#be185d" stroke-width="3"/><text x="710" y="145" font-size="22" fill="#831843" text-anchor="middle" font-weight="800">heute</text><text x="620" y="240" font-size="80" text-anchor="middle" dominant-baseline="central">📱</text><text x="620" y="320" font-size="20" fill="#16a34a" text-anchor="middle" font-weight="800">Handy: 1 €</text><path d="M680 240 L750 240" fill="none" stroke="#be185d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k4-be185d)"/><text x="810" y="240" font-size="80" text-anchor="middle" dominant-baseline="central">📶</text><text x="810" y="320" font-size="20" fill="#dc2626" text-anchor="middle" font-weight="800">Vertrag: jeden Monat</text></g>
+<g class="pop" style="transition-delay:16s"><rect x="150.0" y="430.0" width="660.0" height="60.0" rx="30.0" fill="#be185d"/><text x="480.0" y="467.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#fff">billig rein, teure Folgekosten</text></g>
+</g>
+<!-- step 4: monopol -->
+<g data-in="4" data-out="5">
+<text x="480" y="56" font-size="32" fill="#831843" text-anchor="middle" font-weight="800">Monopol</text>
+<g class="pop" style="transition-delay:1s"><text x="480" y="220" font-size="120" text-anchor="middle" dominant-baseline="central">👑</text><text x="480" y="310" font-size="28" fill="#831843" text-anchor="middle" font-weight="800">nur EIN Anbieter</text></g>
+<g class="pop" style="transition-delay:5s"><g><rect x="120.0" y="350.0" width="330.0" height="60.0" rx="30.0" fill="#fee2e2"/><text x="285.0" y="387.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#991b1b">Preise rauf ⬆</text></g><g><rect x="510.0" y="350.0" width="330.0" height="60.0" rx="30.0" fill="#dcfce7"/><text x="675.0" y="387.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#166534">Preise runter ⬇</text></g></g>
+<text x="480" y="460" font-size="23" fill="#831843" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:9s">wie er will, keine Konkurrenz</text>
+</g>
+<!-- step 5: preisgefuehl -->
+<g data-in="5">
+<text x="480" y="56" font-size="32" fill="#831843" text-anchor="middle" font-weight="800">Trick 4: Preisgefühl</text>
+<g class="pop" style="transition-delay:1s"><rect x="60" y="110" width="400" height="280" rx="22" fill="#fff" stroke="#be185d" stroke-width="3"/><text x="200" y="220" font-size="80" text-anchor="middle" dominant-baseline="central">🚉</text><text x="330" y="220" font-size="70" text-anchor="middle" dominant-baseline="central">🍫</text><text x="260" y="310" font-size="24" fill="#831843" text-anchor="middle" font-weight="800">am Bahnhof:</text><text x="260" y="345" font-size="20" fill="#0f172a" text-anchor="middle" font-weight="800">Langeweile beim Warten</text></g>
+<g class="pop" style="transition-delay:8s"><rect x="500" y="110" width="400" height="280" rx="22" fill="#fff" stroke="#be185d" stroke-width="3"/><text x="700" y="220" font-size="80" text-anchor="middle" dominant-baseline="central">🏃</text><text x="700" y="310" font-size="24" fill="#831843" text-anchor="middle" font-weight="800">in Eile:</text><text x="700" y="345" font-size="20" fill="#0f172a" text-anchor="middle" font-weight="800">nicht lange nachdenken</text></g>
+<g class="pop" style="transition-delay:11s"><rect x="130.0" y="420.0" width="700.0" height="60.0" rx="30.0" fill="#be185d"/><text x="480.0" y="457.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#fff">wir achten weniger auf den Preis</text></g>
+</g>
+</svg>
+</template>
+<template id="scene-k5"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><defs></defs>
+<rect width="960" height="540" fill="#f5f3ff"/>
+<!-- step 0: schritt 1 -->
+<g data-in="0" data-out="1">
+<text x="480" y="56" font-size="32" fill="#4c1d95" text-anchor="middle" font-weight="800">Schritt 1: Produktwunsch klären</text>
+<g class="pop" style="transition-delay:1s"><rect x="80" y="100" width="320" height="380" rx="16" fill="#fff" stroke="#7c3aed" stroke-width="3"/><text x="240" y="150" font-size="26" fill="#4c1d95" text-anchor="middle" font-weight="800">📋 Checkliste</text><g stroke="#c4b5fd" stroke-width="2"><line x1="110" y1="200" x2="370" y2="200"/><line x1="110" y1="250" x2="370" y2="250"/><line x1="110" y1="300" x2="370" y2="300"/><line x1="110" y1="350" x2="370" y2="350"/><line x1="110" y1="400" x2="370" y2="400"/></g></g>
+<g class="pop" style="transition-delay:3s"><rect x="450.0" y="140.0" width="440.0" height="60.0" rx="30.0" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="670.0" y="177.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#4c1d95">Wofür brauche ich es?</text></g>
+<g class="pop" style="transition-delay:6s"><rect x="450.0" y="220.0" width="440.0" height="60.0" rx="30.0" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="670.0" y="257.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#4c1d95">Welche Kriterien muss es erfüllen?</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="450.0" y="320.0" width="440.0" height="66.0" rx="33.0" fill="#7c3aed"/><text x="670.0" y="359.84" text-anchor="middle" font-size="19.0" font-weight="800" fill="#fff">Kriterium = Merkmal zum Beurteilen</text></g>
+</g>
+<!-- steps 1-2: info -->
+<g data-in="1" data-out="3">
+<text x="480" y="56" font-size="32" fill="#4c1d95" text-anchor="middle" font-weight="800">Schritt 2: Informationen beschaffen</text>
+<g class="pop" style="transition-delay:1s"><rect x="40" y="100" width="420" height="160" rx="20" fill="#fff" stroke="#7c3aed" stroke-width="3"/><text x="110" y="180" font-size="60" text-anchor="middle" dominant-baseline="central">📰</text><text x="300" y="170" font-size="22" fill="#4c1d95" text-anchor="middle" font-weight="800">Werbebeilagen,</text><text x="300" y="200" font-size="22" fill="#4c1d95" text-anchor="middle" font-weight="800">Wochenangebote</text></g>
+<g class="pop" style="transition-delay:6s"><rect x="500" y="100" width="420" height="160" rx="20" fill="#fff" stroke="#7c3aed" stroke-width="3"/><text x="570" y="180" font-size="60" text-anchor="middle" dominant-baseline="central">🏬</text><text x="760" y="170" font-size="22" fill="#4c1d95" text-anchor="middle" font-weight="800">Fachgeschäft:</text><text x="760" y="200" font-size="20" fill="#4c1d95" text-anchor="middle" font-weight="800">Personal berät</text></g>
+</g>
+<g data-in="2" data-out="3">
+<g class="pop" style="transition-delay:1s"><rect x="40" y="290" width="420" height="160" rx="20" fill="#fff" stroke="#7c3aed" stroke-width="3"/><text x="110" y="370" font-size="60" text-anchor="middle" dominant-baseline="central">💻</text><text x="300" y="355" font-size="22" fill="#4c1d95" text-anchor="middle" font-weight="800">Internet: genau prüfen,</text><text x="300" y="388" font-size="20" fill="#16a34a" text-anchor="middle" font-weight="800">Stiftung Warentest ✔</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="500" y="290" width="420" height="160" rx="20" fill="#fff" stroke="#7c3aed" stroke-width="3"/><text x="570" y="370" font-size="60" text-anchor="middle" dominant-baseline="central">🧑‍💼</text><text x="760" y="360" font-size="22" fill="#4c1d95" text-anchor="middle" font-weight="800">Verbraucherzentrale:</text><text x="760" y="390" font-size="20" fill="#4c1d95" text-anchor="middle" font-weight="800">Beratung</text></g>
+</g>
+<!-- step 3: kriterien -->
+<g data-in="3" data-out="4">
+<text x="480" y="56" font-size="32" fill="#4c1d95" text-anchor="middle" font-weight="800">Kriterien beim Schulheft</text>
+<text x="480" y="290" font-size="120" text-anchor="middle" dominant-baseline="central">📓</text>
+<g class="pop" style="transition-delay:3s"><rect x="80.0" y="110.0" width="230.0" height="56.0" rx="28.0" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="195.0" y="145.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#4c1d95">💶 Preis</text></g>
+<g class="pop" style="transition-delay:4s"><rect x="650.0" y="110.0" width="230.0" height="56.0" rx="28.0" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="765.0" y="145.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#4c1d95">📄 Papier</text></g>
+<g class="pop" style="transition-delay:5s"><rect x="80.0" y="230.0" width="230.0" height="56.0" rx="28.0" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="195.0" y="265.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#4c1d95">🔢 Seitenzahl</text></g>
+<g class="pop" style="transition-delay:6s"><rect x="650.0" y="230.0" width="230.0" height="56.0" rx="28.0" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="765.0" y="265.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#4c1d95">📏 Linien</text></g>
+<g class="pop" style="transition-delay:7s"><rect x="80.0" y="350.0" width="230.0" height="56.0" rx="28.0" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="195.0" y="385.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#4c1d95">🎨 Design</text></g>
+<g class="pop" style="transition-delay:8.5s"><rect x="650.0" y="350.0" width="230.0" height="56.0" rx="28.0" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="765.0" y="385.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#4c1d95">📎 Bindung</text></g>
+<g class="pop" style="transition-delay:9.5s"><rect x="330.0" y="440.0" width="300.0" height="56.0" rx="28.0" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="480.0" y="475.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#166534">🌱 Umweltsiegel</text></g>
+</g>
+<!-- step 4: gewichten -->
+<g data-in="4" data-out="5">
+<text x="480" y="56" font-size="32" fill="#4c1d95" text-anchor="middle" font-weight="800">Schritt 3: Kriterien gewichten</text>
+<g class="pop" style="transition-delay:2s"><rect x="120.0" y="120.0" width="720.0" height="60.0" rx="30.0" fill="#fde047"/><text x="480.0" y="158.28" text-anchor="middle" font-size="23.0" font-weight="800" fill="#713f12">⭐ Preis: sehr wichtig</text></g>
+<g class="pop" style="transition-delay:3s"><rect x="120.0" y="200.0" width="720.0" height="60.0" rx="30.0" fill="#fde047"/><text x="480.0" y="238.28" text-anchor="middle" font-size="23.0" font-weight="800" fill="#713f12">⭐ Umweltsiegel: sehr wichtig</text></g>
+<g class="pop" style="transition-delay:6s"><rect x="120.0" y="300.0" width="720.0" height="60.0" rx="30.0" fill="#f1f5f9"/><text x="480.0" y="338.28" text-anchor="middle" font-size="23.0" font-weight="800" fill="#94a3b8">Heftfarbe: nicht so wichtig</text></g>
+<g class="pop" style="transition-delay:7s"><rect x="120.0" y="380.0" width="720.0" height="60.0" rx="30.0" fill="#f1f5f9"/><text x="480.0" y="418.28" text-anchor="middle" font-size="23.0" font-weight="800" fill="#94a3b8">Design: nicht so wichtig</text></g>
+</g>
+<!-- step 5: entscheidung -->
+<g data-in="5">
+<text x="480" y="56" font-size="32" fill="#4c1d95" text-anchor="middle" font-weight="800">Schritt 4: Entscheidung treffen</text>
+<g class="pop" style="transition-delay:4s">
+<text x="200" y="130" font-size="22" fill="#4c1d95" text-anchor="middle" font-weight="800">Heft 1</text><text x="480" y="130" font-size="22" fill="#4c1d95" text-anchor="middle" font-weight="800">Heft 2</text><text x="760" y="130" font-size="22" fill="#4c1d95" text-anchor="middle" font-weight="800">Heft 3</text>
+<rect x="120" y="150" width="160" height="40" fill="#22c55e"/><rect x="120" y="195" width="160" height="40" fill="#ef4444"/><rect x="120" y="240" width="160" height="40" fill="#ef4444"/><rect x="120" y="285" width="160" height="40" fill="#22c55e"/>
+<rect x="400" y="150" width="160" height="40" fill="#22c55e"/><rect x="400" y="195" width="160" height="40" fill="#22c55e"/><rect x="400" y="240" width="160" height="40" fill="#22c55e"/><rect x="400" y="285" width="160" height="40" fill="#ef4444"/>
+<rect x="680" y="150" width="160" height="40" fill="#ef4444"/><rect x="680" y="195" width="160" height="40" fill="#22c55e"/><rect x="680" y="240" width="160" height="40" fill="#ef4444"/><rect x="680" y="285" width="160" height="40" fill="#ef4444"/>
+</g>
+<g class="pop" style="transition-delay:9s"><rect x="390" y="140" width="180" height="195" rx="8" fill="none" stroke="#7c3aed" stroke-width="6"/><text x="480" y="390" font-size="56" text-anchor="middle" dominant-baseline="central">🏆</text></g>
+<g class="pop" style="transition-delay:10s"><rect x="180.0" y="440.0" width="600.0" height="60.0" rx="30.0" fill="#7c3aed"/><text x="480.0" y="477.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#fff">meiste grüne Felder = Favorit</text></g>
+</g>
+</svg>
+</template>
+<template id="scene-k6"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m-k6-b91c1c" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker></defs>
+<rect width="960" height="540" fill="#fef2f2"/>
+<!-- step 0: angebot + annahme -->
+<g data-in="0" data-out="1">
+<text x="480" y="56" font-size="32" fill="#7f1d1d" text-anchor="middle" font-weight="800">Angebot + Annahme = Vertrag</text>
+<g class="pop" style="transition-delay:3s"><rect x="50" y="110" width="260" height="240" rx="22" fill="#fff" stroke="#b91c1c" stroke-width="3"/><text x="180" y="200" font-size="70" text-anchor="middle" dominant-baseline="central">🧑‍💼</text><text x="180" y="280" font-size="24" fill="#7f1d1d" text-anchor="middle" font-weight="800">Verkäufer</text><text x="180" y="315" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">„Ich verkaufe dir das Heft.“</text></g>
+<path d="M320 190 L630 190" fill="none" stroke="#b91c1c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k6-b91c1c)" pathLength="1" class="draw" style="transition-delay:5s"/><text x="475" y="175" font-size="22" fill="#b91c1c" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:5s">Angebot</text>
+<g class="pop" style="transition-delay:7s"><rect x="650" y="110" width="260" height="240" rx="22" fill="#fff" stroke="#b91c1c" stroke-width="3"/><text x="780" y="200" font-size="70" text-anchor="middle" dominant-baseline="central">🧑‍🎓</text><text x="780" y="280" font-size="24" fill="#7f1d1d" text-anchor="middle" font-weight="800">Käufer</text><text x="780" y="315" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">„Ja, ich nehme es.“</text></g>
+<path d="M630 270 L320 270" fill="none" stroke="#b91c1c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-k6-b91c1c)" pathLength="1" class="draw" style="transition-delay:8s"/><text x="475" y="300" font-size="22" fill="#b91c1c" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:8s">Annahme</text>
+<g class="pop" style="transition-delay:10s"><text x="480" y="420" font-size="70" text-anchor="middle" dominant-baseline="central">🤝</text><text x="480" y="500" font-size="22" fill="#7f1d1d" text-anchor="middle" font-weight="800">mindestens zwei Seiten</text></g>
+</g>
+<!-- step 1: arten -->
+<g data-in="1" data-out="2">
+<text x="480" y="56" font-size="32" fill="#7f1d1d" text-anchor="middle" font-weight="800">Drei Arten von Kaufverträgen</text>
+<g class="pop" style="transition-delay:1s"><rect x="40" y="110" width="270" height="260" rx="22" fill="#fff" stroke="#b91c1c" stroke-width="3"/><text x="175" y="200" font-size="70" text-anchor="middle" dominant-baseline="central">📝</text><text x="175" y="290" font-size="26" fill="#7f1d1d" text-anchor="middle" font-weight="800">schriftlich</text><text x="175" y="330" font-size="18" fill="#16a34a" text-anchor="middle" font-weight="800">gut bei teuren Dingen</text></g>
+<g class="pop" style="transition-delay:1.8s"><rect x="345" y="110" width="270" height="260" rx="22" fill="#fff" stroke="#b91c1c" stroke-width="3"/><text x="480" y="200" font-size="70" text-anchor="middle" dominant-baseline="central">🗣️</text><text x="480" y="290" font-size="26" fill="#7f1d1d" text-anchor="middle" font-weight="800">mündlich</text><text x="480" y="330" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">genauso gültig</text></g>
+<g class="pop" style="transition-delay:2.6s"><rect x="650" y="110" width="270" height="260" rx="22" fill="#fff" stroke="#b91c1c" stroke-width="3"/><text x="785" y="200" font-size="70" text-anchor="middle" dominant-baseline="central">🤫</text><text x="785" y="290" font-size="26" fill="#7f1d1d" text-anchor="middle" font-weight="800">stillschweigend</text><text x="785" y="330" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">Supermarkt:</text><text x="785" y="354" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">Geld gegen Ware</text></g>
+<g class="pop" style="transition-delay:13s"><rect x="180.0" y="410.0" width="600.0" height="62.0" rx="31.0" fill="#b91c1c"/><text x="480.0" y="448.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#fff">schriftlich = beweisbar bei Streit</text></g>
+</g>
+<!-- step 2: pflichten -->
+<g data-in="2" data-out="3">
+<text x="480" y="56" font-size="32" fill="#7f1d1d" text-anchor="middle" font-weight="800">Pflichten aus dem Kaufvertrag</text>
+<g class="pop" style="transition-delay:2s"><rect x="40" y="100" width="420" height="320" rx="22" fill="#fff" stroke="#b91c1c" stroke-width="3"/><text x="250" y="150" font-size="28" fill="#7f1d1d" text-anchor="middle" font-weight="800">🧑‍💼 Verkäufer</text><g><rect x="70.0" y="190.0" width="360.0" height="60.0" rx="30.0" fill="#fee2e2"/><text x="250.0" y="227.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#7f1d1d">📦 Ware übergeben</text></g><g><rect x="70.0" y="280.0" width="360.0" height="60.0" rx="30.0" fill="#fee2e2"/><text x="250.0" y="317.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#7f1d1d">💶 Kaufpreis annehmen</text></g></g>
+<g class="pop" style="transition-delay:7s"><rect x="500" y="100" width="420" height="320" rx="22" fill="#fff" stroke="#b91c1c" stroke-width="3"/><text x="710" y="150" font-size="28" fill="#7f1d1d" text-anchor="middle" font-weight="800">🧑‍🎓 Käufer</text><g><rect x="530.0" y="190.0" width="360.0" height="60.0" rx="30.0" fill="#fee2e2"/><text x="710.0" y="227.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#7f1d1d">📦 Ware annehmen</text></g><g><rect x="530.0" y="280.0" width="360.0" height="60.0" rx="30.0" fill="#fee2e2"/><text x="710.0" y="317.56" text-anchor="middle" font-size="21.0" font-weight="800" fill="#7f1d1d">💶 Kaufpreis zahlen</text></g></g>
+</g>
+<!-- step 3: geschaeftsfaehigkeit -->
+<g data-in="3" data-out="4">
+<text x="480" y="50" font-size="30" fill="#7f1d1d" text-anchor="middle" font-weight="800">Geschäftsfähigkeit</text>
+<line x1="60" y1="150" x2="900" y2="150" stroke="#7f1d1d" stroke-width="5"/>
+<g fill="#7f1d1d"><circle cx="60" cy="150" r="9"/><circle cx="300" cy="150" r="9"/><circle cx="680" cy="150" r="9"/></g>
+<text x="60" y="125" font-size="20" fill="#7f1d1d" text-anchor="middle" font-weight="800">0</text><text x="300" y="125" font-size="20" fill="#7f1d1d" text-anchor="middle" font-weight="800">7</text><text x="680" y="125" font-size="20" fill="#7f1d1d" text-anchor="middle" font-weight="800">18</text>
+<g class="pop" style="transition-delay:1s"><rect x="40" y="180" width="250" height="160" rx="18" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/><text x="165" y="230" font-size="22" fill="#7f1d1d" text-anchor="middle" font-weight="800">geschäfts-</text><text x="165" y="258" font-size="22" fill="#7f1d1d" text-anchor="middle" font-weight="800">unfähig</text><text x="165" y="305" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">Verträge ungültig</text></g>
+<g class="pop" style="transition-delay:4s"><rect x="310" y="180" width="360" height="160" rx="18" fill="#fef9c3" stroke="#ca8a04" stroke-width="3"/><text x="490" y="230" font-size="22" fill="#713f12" text-anchor="middle" font-weight="800">beschränkt geschäftsfähig</text><text x="490" y="275" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">Eltern müssen zustimmen</text></g>
+<g class="pop" style="transition-delay:7s"><g><rect x="310.0" y="360.0" width="360.0" height="80.0" rx="40.0" fill="#16a34a"/><text x="490.0" y="406.48" text-anchor="middle" font-size="18.0" font-weight="800" fill="#fff">Ausnahme: Taschengeldparagraf 💰</text></g></g>
+<g class="pop" style="transition-delay:14s"><rect x="690" y="180" width="230" height="160" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/><text x="805" y="230" font-size="22" fill="#166534" text-anchor="middle" font-weight="800">voll geschäfts-</text><text x="805" y="258" font-size="22" fill="#166534" text-anchor="middle" font-weight="800">fähig</text><text x="805" y="305" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">jeder Vertrag gültig</text></g>
+<text x="490" y="480" font-size="19" fill="#166534" text-anchor="middle" font-weight="800" class="pop" style="transition-delay:9s">mit eigenem Taschengeld sofort bezahlt = gültig</text>
+</g>
+<!-- step 4: AGB -->
+<g data-in="4" data-out="5">
+<text x="480" y="56" font-size="32" fill="#7f1d1d" text-anchor="middle" font-weight="800">AGB</text>
+<g class="pop" style="transition-delay:1s"><text x="160" y="190" font-size="90" fill="#b91c1c" text-anchor="middle" font-weight="800">A</text><text x="160" y="240" font-size="22" fill="#0f172a" text-anchor="middle" font-weight="800">Allgemeine</text></g>
+<g class="pop" style="transition-delay:1.6s"><text x="480" y="190" font-size="90" fill="#b91c1c" text-anchor="middle" font-weight="800">G</text><text x="480" y="240" font-size="22" fill="#0f172a" text-anchor="middle" font-weight="800">Geschäfts-</text></g>
+<g class="pop" style="transition-delay:2.2s"><text x="800" y="190" font-size="90" fill="#b91c1c" text-anchor="middle" font-weight="800">B</text><text x="800" y="240" font-size="22" fill="#0f172a" text-anchor="middle" font-weight="800">bedingungen</text></g>
+<g class="pop" style="transition-delay:8s"><rect x="180" y="290" width="600" height="100" rx="10" fill="#fff" stroke="#94a3b8" stroke-width="2"/><text x="480" y="325" font-size="13" fill="#64748b" text-anchor="middle" font-weight="800">§1 Geltungsbereich … §2 Gewährleistung … §3 Rückgabe innerhalb von 30 Tagen …</text><text x="480" y="360" font-size="24" fill="#7f1d1d" text-anchor="middle" font-weight="800">„das Kleingedruckte“ 🔍</text></g>
+<g class="pop" style="transition-delay:11s"><rect x="130.0" y="420.0" width="700.0" height="60.0" rx="30.0" fill="#b91c1c"/><text x="480.0" y="457.2" text-anchor="middle" font-size="20.0" font-weight="800" fill="#fff">wer dort einkauft, nimmt sie automatisch an</text></g>
+</g>
+<!-- step 5: online / widerruf -->
+<g data-in="5">
+<text x="480" y="56" font-size="32" fill="#7f1d1d" text-anchor="middle" font-weight="800">Onlineshopping: kein rechtsfreier Raum</text>
+<g class="pop" style="transition-delay:1s"><text x="200" y="200" font-size="100" text-anchor="middle" dominant-baseline="central">🖱️</text><text x="200" y="290" font-size="22" fill="#7f1d1d" text-anchor="middle" font-weight="800">ein Klick =</text><text x="200" y="320" font-size="22" fill="#7f1d1d" text-anchor="middle" font-weight="800">Kaufvertrag</text></g>
+<g class="pop" style="transition-delay:9s"><rect x="390" y="110" width="270" height="240" rx="22" fill="#fff" stroke="#16a34a" stroke-width="3"/><text x="525" y="200" font-size="70" fill="#16a34a" text-anchor="middle" font-weight="800">14</text><text x="525" y="245" font-size="24" fill="#166534" text-anchor="middle" font-weight="800">Tage Widerruf</text><text x="525" y="285" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="800">Ware unbeschädigt</text></g>
+<g class="pop" style="transition-delay:16s"><rect x="690" y="110" width="230" height="240" rx="22" fill="#fff" stroke="#dc2626" stroke-width="3"/><text x="805" y="190" font-size="60" text-anchor="middle" dominant-baseline="central">🎮</text><text x="805" y="260" font-size="22" fill="#991b1b" text-anchor="middle" font-weight="800">Downloads:</text><text x="805" y="290" font-size="20" fill="#991b1b" text-anchor="middle" font-weight="800">kein Widerruf</text></g>
+<g class="pop" style="transition-delay:4s"><rect x="130.0" y="400.0" width="700.0" height="60.0" rx="30.0" fill="#b91c1c"/><text x="480.0" y="437.92" text-anchor="middle" font-size="22.0" font-weight="800" fill="#fff">auch für Minderjährige gelten Gesetze</text></g>
+</g>
+</svg>
+</template></div>
+<script>
+const DATA = {"meta": {"kicker": "WBS · Klasse 7 · Klassenarbeits-Training", "title": "Clever kaufen: Bedürfnisse, Markt und Verträge", "lead": "Bedürfnispyramide, haushalten, Angebot und Nachfrage, Werbetricks, Kaufentscheidung und Kaufvertrag. In sechs kurzen Kapiteln gehst du alle 17 Fragen von deinem Vorbereitungszettel durch. Plane etwa 40 Minuten ein.", "howto": "<b>So funktioniert's:<\/b> Jedes Kapitel hat einen kurzen Text, eine Erklär-Animation mit Sprecherin (Ton an! 🔊) und ein Quiz. Für jede richtige Antwort und jede fertige Animation bekommst du ⭐. Am Ende wartet ein Abschlusstest mit Urkunde.<br><br><b>Tipp:<\/b> Die Quizfragen sind fast wörtlich die Fragen von deinem Zettel. Sag die Antwort zuerst laut, bevor du klickst. So merkst du sie dir am besten."}, "chapters": [{"id": "k1", "title": "Bedürfnisse und Verzicht", "emoji": "🔺", "color": "#15803d", "bg": "#dcfce7", "badge": "🔺", "badgeName": "Pyramiden-Profi", "recap": "<ul><li><b>Mangel:<\/b> das Gefühl, dass etwas fehlt. Daraus entsteht ein <b>Bedürfnis<\/b>, also der Wunsch, den Mangel zu beseitigen.<\/li><li><b>Grundbedürfnisse:<\/b> die körperlichen Bedürfnisse ganz unten in der Pyramide, zum Beispiel Atmung, Schlaf, Wärme, Kleidung, Wohnraum. Sie sind lebenswichtig.<\/li><li><b>Bedürfnispyramide<\/b> (Maslow), von unten nach oben: körperliche Bedürfnisse, Sicherheit, soziale Bedürfnisse, Ich-Bedürfnisse, Selbstverwirklichung.<\/li><li><b>Materielle Bedürfnisse:<\/b> auf Eigentum bezogen, also Dinge, die man mit Geld kaufen kann.<\/li><li><b>Verzicht:<\/b> eine Sache aufgeben, nicht mehr auf einer Sache bestehen. Nötig, weil die Bedürfnisse unendlich sind, das Geld aber nicht.<\/li><\/ul>", "blocks": [{"type": "text", "title": "Was wir brauchen und was wir wollen", "html": "<p class='lead'>Wenn dir etwas fehlt, spürst du einen <b>Mangel<\/b>. Daraus entsteht ein <b>Bedürfnis<\/b>: der Wunsch, diesen Mangel zu beseitigen. Bei Hunger willst du essen, bei Langeweile willst du Freunde treffen.<\/p><table class='t'><tr><th>Stufe der Bedürfnispyramide<\/th><th>Beispiele<\/th><\/tr><tr><td><b>5 Selbstverwirklichung<\/b><\/td><td>malen, musizieren, tanzen<\/td><\/tr><tr><td><b>4 Individuelle (Ich-)Bedürfnisse<\/b><\/td><td>respektiert und anerkannt werden<\/td><\/tr><tr><td><b>3 Soziale Bedürfnisse<\/b><\/td><td>Familie, Freunde, Liebe, Zugehörigkeit<\/td><\/tr><tr><td><b>2 Sicherheit<\/b><\/td><td>Schutz vor Gefahren, festes Einkommen, Unterkunft<\/td><\/tr><tr><td><b>1 Körperliche Bedürfnisse<\/b><br>(= Grundbedürfnisse)<\/td><td>Atmung, Schlaf, Wärme, Gesundheit, Wohnraum, Kleidung, Bewegung<\/td><\/tr><\/table><div class='box merke'><b>Je weiter unten<\/b> die Stufe, desto <b>lebenswichtiger<\/b> ist das Bedürfnis. Die Pyramide wurde durch den US-amerikanischen Psychologen <b>Abraham Maslow<\/b> bekannt.<\/div><div class='vocab'><b>materiell:<\/b> auf das Eigentum bezogen (oft wirtschaftlich oder finanziell). <b>Verzicht:<\/b> eine Sache aufgeben, nicht mehr auf einer Sache bestehen.<\/div>"}, {"type": "video", "title": "Die Bedürfnispyramide", "scene": "k1", "clips": [{"t": "Jeder Mensch hat Bedürfnisse. Ein Bedürfnis entsteht, wenn dir etwas fehlt. Dieses Gefühl, dass etwas fehlt, nennt man Mangel. Du hast Hunger, also willst du etwas essen. Das Bedürfnis ist der Wunsch, den Mangel zu beseitigen.", "src": "audio/k1_00_8bd140cc.mp3", "dur": 14.54}, {"t": "Die Bedürfnispyramide ordnet unsere Wünsche. Ganz unten stehen die körperlichen Bedürfnisse. Das sind die Grundbedürfnisse: Atmung, Schlaf, Wärme, Gesundheit, Wohnraum, Kleidung und Bewegung. Ohne sie können wir nicht leben.", "src": "audio/k1_01_870deb69.mp3", "dur": 15.65}, {"t": "Auf Stufe zwei folgt die Sicherheit: Schutz vor Gefahren, ein festes Einkommen und eine Unterkunft. Auf Stufe drei stehen die sozialen Bedürfnisse: Familie, Freunde, Liebe und das Gefühl, dazuzugehören.", "src": "audio/k1_02_a27daf2d.mp3", "dur": 13.42}, {"t": "Stufe vier sind die Ich-Bedürfnisse: Du möchtest respektiert und anerkannt werden. Ganz oben steht die Selbstverwirklichung, zum Beispiel malen, musizieren oder tanzen. Merke: Je weiter unten, desto lebenswichtiger.", "src": "audio/k1_03_5231b667.mp3", "dur": 14.16}, {"t": "Materielle Bedürfnisse beziehen sich auf Eigentum. Es geht um Dinge, die man mit Geld kaufen kann, zum Beispiel ein Handy, Schuhe oder ein Fahrrad. Freundschaft und Liebe dagegen kann man nicht kaufen. Sie sind nicht materiell.", "src": "audio/k1_04_dbdbb4f9.mp3", "dur": 13.61}, {"t": "Unsere Bedürfnisse sind unendlich, das Geld aber nicht. Deshalb können wir uns nicht jeden Wunsch erfüllen. Oft müssen wir verzichten. Verzicht bedeutet: eine Sache aufgeben, also nicht mehr auf einer Sache bestehen.", "src": "audio/k1_05_3a2cdd89.mp3", "dur": 12.63}]}, {"type": "quiz", "title": "Quiz: Bedürfnisse", "questions": [{"q": "Was versteht man unter <u>Mangel<\/u>?", "o": ["Das Gefühl, dass etwas fehlt", "Ein besonders günstiges Angebot", "Zu viel Geld auf dem Konto", "Ein Vertrag ohne Unterschrift"], "a": 0, "e": "Mangel = es fehlt etwas. Daraus entsteht das Bedürfnis, den Mangel zu beseitigen."}, {"q": "Was sind <u>Grundbedürfnisse<\/u>?", "o": ["Die körperlichen, lebenswichtigen Bedürfnisse wie Schlaf, Wärme und Kleidung", "Wünsche wie malen, musizieren und tanzen", "Der Wunsch, respektiert zu werden", "Alle Dinge, die gerade im Angebot sind"], "a": 0, "e": "Die Grundbedürfnisse stehen ganz unten in der Pyramide: Atmung, Schlaf, Wärme, Gesundheit, Wohnraum, Kleidung, Bewegung."}, {"type": "order", "q": "Bring die Stufen der Bedürfnispyramide in die richtige Reihenfolge, von <u>unten nach oben<\/u>.", "items": ["Körperliche Bedürfnisse", "Bedürfnisse nach Sicherheit", "Soziale Bedürfnisse", "Individuelle (Ich-)Bedürfnisse", "Selbstverwirklichung"], "e": "Körper → Sicherheit → Soziales → Ich → Selbstverwirklichung. Je weiter unten, desto lebenswichtiger."}, {"q": "Welches ist ein <u>materielles<\/u> Bedürfnis?", "o": ["Ein neues Fahrrad besitzen", "Von Freunden gemocht werden", "Sich in der Familie geborgen fühlen", "Von der Klasse respektiert werden"], "a": 0, "e": "Materiell = auf Eigentum bezogen. Es geht um Dinge, die man mit Geld kaufen kann."}, {"q": "Was bedeutet <u>Verzicht<\/u>?", "o": ["Eine Sache aufgeben, nicht mehr auf ihr bestehen", "Etwas auf Raten kaufen", "Ein Produkt zurückschicken", "Sich einen Wunsch sofort erfüllen"], "a": 0, "e": "Weil das Geld begrenzt ist, müssen wir oft auf etwas verzichten."}]}]}, {"id": "k2", "title": "Wirtschaften und haushalten", "emoji": "💶", "color": "#0369a1", "bg": "#e0f2fe", "badge": "🐷", "badgeName": "Spar-Profi", "recap": "<ul><li><b>Ökonomie<\/b> ist ein anderes Wort für <b>Wirtschaft<\/b>.<\/li><li><b>Haushalten:<\/b> mit einem begrenzten Geldbetrag auskommen, also sparsam sein und nicht verschwenderisch.<\/li><li><b>Knappheit:<\/b> Die Bedürfnisse sind unendlich, das Geld ist begrenzt.<\/li><li><b>Bedürfnis → Bedarf → Konsum:<\/b> Wunsch, dann Wunsch mit genug Geld, dann kaufen und benutzen.<\/li><li><b>Maximalprinzip:<\/b> mit dem vorhandenen Geld möglichst viel bekommen.<\/li><li><b>Minimalprinzip:<\/b> eine bestimmte Ware möglichst preiswert bekommen, sodass Geld übrig bleibt.<\/li><\/ul>", "blocks": [{"type": "text", "title": "Wirtschaftlich denken und handeln", "html": "<p class='lead'>Alena geht mit ihrer Mutter Schulsachen einkaufen. Am liebsten würde Alena alles in den Wagen packen. Aber das Geld ist <b>knapp<\/b>. Darum geht es in der <b>Ökonomie<\/b>, einem anderen Wort für <b>Wirtschaft<\/b>.<\/p><table class='t'><tr><th>Begriff<\/th><th>Bedeutung<\/th><\/tr><tr><td><b>haushalten<\/b><\/td><td>mit einem begrenzten Geldbetrag auskommen, sparsam sein<\/td><\/tr><tr><td><b>Bedürfnis<\/b><\/td><td>„Ich brauche ein Matheheft.“<\/td><\/tr><tr><td><b>Bedarf<\/b><\/td><td>„Ich habe den Wunsch <b>und genug Geld<\/b> für das Heft.“<\/td><\/tr><tr><td><b>Konsum<\/b><\/td><td>„Ich kaufe das Heft und benutze es.“<\/td><\/tr><\/table><div class='box merke'><b>Maximalprinzip:<\/b> Mit meinem begrenzten Geld kaufe ich <b>möglichst viel<\/b>.<br><b>Minimalprinzip:<\/b> Ich vergleiche so lange, bis ich eine bestimmte Ware <b>möglichst preiswert<\/b> bekomme und noch Geld übrig habe.<\/div><div class='box tipp'>Vor dem Einkauf: Bedürfnisse notieren, dann das Geld prüfen. Reicht es nicht, zuerst den wichtigsten Bedarf decken. Den Überblick behältst du mit einem <b>Haushaltsplan<\/b>.<\/div>"}, {"type": "video", "title": "Vom Bedürfnis zum Konsum", "scene": "k2", "clips": [{"t": "Ökonomie ist ein anderes Wort für Wirtschaft. Und Wirtschaft beginnt mit einem Problem: Unsere Bedürfnisse sind unendlich, das Geld aber nicht. Das nennt man Knappheit.", "src": "audio/k2_00_8fac2746.mp3", "dur": 10.12}, {"t": "Alenas Familie muss deshalb haushalten. Haushalten heißt: mit einem begrenzten Geldbetrag auskommen. Man ist sparsam und geht nicht verschwenderisch mit Geld um. Alenas Eltern sammeln dafür die Kassenzettel und schauen, wie viel Geld am Monatsende noch da ist.", "src": "audio/k2_01_cafba989.mp3", "dur": 15.0}, {"t": "Vom Wunsch bis zum Kauf gibt es drei Schritte. Erstens das Bedürfnis: Ich brauche ein Matheheft. Zweitens der Bedarf: Ich habe den Wunsch und genug Geld dafür. Drittens der Konsum: Ich kaufe das Heft und benutze es.", "src": "audio/k2_02_37e4c7b4.mp3", "dur": 14.02}, {"t": "Wer wirtschaftlich handeln will, kann zwei Prinzipien nutzen. Das erste ist das Maximalprinzip. Du hast einen festen Geldbetrag, zum Beispiel zwanzig Euro, und willst dafür möglichst viele Schulsachen bekommen. Maximal viel für dein Geld.", "src": "audio/k2_03_4b97338c.mp3", "dur": 13.24}, {"t": "Das zweite ist das Minimalprinzip. Du weißt genau, was du willst, zum Beispiel ein bestimmtes Heft. Dann vergleichst du so lange, bis du es möglichst preiswert bekommst. So zahlst du minimal wenig und hast noch Geld übrig.", "src": "audio/k2_04_878fbcca.mp3", "dur": 12.12}, {"t": "Eine Eselsbrücke: Beim Maximalprinzip ist das Geld fest, und du willst möglichst viel Ware. Beim Minimalprinzip ist die Ware fest, und du willst möglichst wenig Geld ausgeben.", "src": "audio/k2_05_fb7dc359.mp3", "dur": 11.24}]}, {"type": "quiz", "title": "Quiz: Wirtschaften", "questions": [{"q": "Nenne ein anderes Wort für <u>Ökonomie<\/u>.", "o": ["Wirtschaft", "Werbung", "Vertrag", "Ökologie"], "a": 0, "e": "Ökonomie = Wirtschaft. Vorsicht: Ökologie hat mit Umwelt zu tun."}, {"q": "Was meint man mit <u>haushalten<\/u>?", "o": ["Mit einem begrenzten Geldbetrag auskommen", "Den Haushalt putzen", "Möglichst viel Geld ausgeben", "Ein Haus kaufen"], "a": 0, "e": "Haushalten heißt sparsam sein und nicht verschwenderisch mit Geld umgehen."}, {"type": "order", "q": "Bring die drei Schritte in die richtige Reihenfolge.", "items": ["Bedürfnis: „Ich brauche ein Matheheft.“", "Bedarf: „Ich habe den Wunsch und genug Geld.“", "Konsum: „Ich kaufe das Heft und benutze es.“"], "e": "Bedürfnis → Bedarf → Konsum. Durch Konsum decken wir unseren Bedarf."}, {"q": "Was ist das <u>Maximalprinzip<\/u>?", "o": ["Mit dem vorhandenen Geld möglichst viel kaufen", "Eine bestimmte Ware möglichst billig kaufen", "Immer das teuerste Produkt kaufen", "So viel Geld wie möglich sparen und nichts kaufen"], "a": 0, "e": "Maximalprinzip: Geld fest, möglichst viel Ware. Minimalprinzip: Ware fest, möglichst wenig Geld."}, {"q": "Tim will genau <u>diese<\/u> Kopfhörer und vergleicht fünf Shops, bis er den billigsten findet. Welches Prinzip?", "o": ["Minimalprinzip", "Maximalprinzip", "Lock-in-Effekt", "Taschengeldparagraf"], "a": 0, "e": "Die Ware steht fest, der Preis soll minimal sein: Minimalprinzip."}]}]}, {"id": "k3", "title": "Am Markt: Angebot und Nachfrage", "emoji": "🏪", "color": "#b45309", "bg": "#fef3c7", "badge": "⚖️", "badgeName": "Markt-Kenner", "recap": "<ul><li><b>Markt:<\/b> der Ort, an dem Angebot und Nachfrage zusammentreffen. Dort werden Waren und Dienstleistungen gegen Geld getauscht. Der Markt kann auch im Internet sein.<\/li><li><b>Nachfrage:<\/b> kommt von den Käufern. <b>Angebot:<\/b> kommt von den Verkäufern.<\/li><li><b>Güter:<\/b> Waren (Haarbürste) und Dienstleistungen (Haarschnitt).<\/li><li><b>Kiosk statt Discounter:<\/b> schnell, einfach, nah, wenn man kaum Zeit hat.<\/li><li><b>Konkurrenz:<\/b> andere Anbieter mit ähnlichen Produkten. Konkurrenz belebt das Geschäft.<\/li><li><b>Ausbildung:<\/b> Betrieb und Berufsschule (z. B. Friseur). <b>Studium:<\/b> Universität, Abitur nötig (z. B. Anwalt).<\/li><\/ul>", "blocks": [{"type": "text", "title": "Wo Käufer und Verkäufer sich treffen", "html": "<p class='lead'>Ein Schulheft kostet beim Discounter 0,59 €, am Kiosk 0,99 €. Wer legt das fest? Der <b>Markt<\/b>. Hier treffen <b>Angebot<\/b> und <b>Nachfrage<\/b> aufeinander.<\/p><table class='t'><tr><th><\/th><th>Nachfrage<\/th><th>Angebot<\/th><\/tr><tr><td><b>Wer?<\/b><\/td><td>Käuferinnen und Käufer<\/td><td>Verkäuferinnen und Verkäufer<\/td><\/tr><tr><td><b>Gibt<\/b><\/td><td>zahlt Geld<\/td><td>liefert Ware<\/td><\/tr><tr><td><b>Will<\/b><\/td><td>niedrige Preise, gute Qualität, Auswahl<\/td><td>möglichst viel Geld verdienen, Kunden zufriedenstellen<\/td><\/tr><\/table><div class='box merke'>Märkte sind Treffpunkte, um <b>Waren und Dienstleistungen gegen Geld<\/b> zu tauschen. Ein Markt muss kein echter Ort sein, er kann auch im <b>Internet<\/b> liegen.<\/div><div class='vocab'><b>die Güter:<\/b> Waren (z. B. eine Haarbürste) und Dienstleistungen (z. B. ein Haarschnitt beim Friseur).<\/div>"}, {"type": "video", "title": "Kiosk, Warenhaus, Discounter", "scene": "k3", "clips": [{"t": "Auf einem Markt treffen zwei Seiten aufeinander. Die Käufer bilden die Nachfrage. Die Verkäufer bilden das Angebot. Der Käufer zahlt Geld, der Verkäufer liefert die Ware. Das ist die Tauschfunktion des Marktes.", "src": "audio/k3_00_b4348a5b.mp3", "dur": 13.33}, {"t": "Beim Schulheft gibt es drei Anbieter. Der Kiosk sagt: Bei mir schnell und einfach, ein Heft für 99 Cent. Das Warenhaus sagt: Bei uns gibt es viel Auswahl. Und der Discounter lockt mit einem kurzen Angebot: drei Hefte für 1 Euro 59.", "src": "audio/k3_01_3c97bb72.mp3", "dur": 16.07}, {"t": "Und die Kunden? Eine Schülerin will es besonders günstig. Sie geht zum Discounter. Ein Schüler will umweltfreundliche Hefte und sucht im Warenhaus. Und einer hat kaum Zeit.", "src": "audio/k3_02_b7437517.mp3", "dur": 10.03}, {"t": "Warum kaufen manche lieber am Kiosk, obwohl der Discounter günstiger ist? Weil es schnell und einfach geht. Der Kiosk ist nah, man muss nicht lange suchen und nicht an der Kasse warten. Wer in Eile ist, zahlt dafür gerne etwas mehr.", "src": "audio/k3_03_becc2ffc.mp3", "dur": 14.4}, {"t": "Wenn mehrere Anbieter das Gleiche verkaufen, nennt man das Konkurrenz. Die Pizzabäckerin Maria hat sich vor der Eröffnung genau angeschaut, was die anderen Pizzerien anbieten und was sie kosten. Wer Geld verdienen will, muss durch besondere Qualität punkten.", "src": "audio/k3_04_05b854d4.mp3", "dur": 16.16}, {"t": "Auf dem Markt gibt es auch Berufe. Manche gehen ohne Ausbildung, zum Beispiel Kellner. Für den Friseur macht man eine Ausbildung, im Salon und in der Berufsschule. Für den Anwalt braucht man das Abitur und ein Studium an der Universität.", "src": "audio/k3_05_6faf1fca.mp3", "dur": 13.19}]}, {"type": "quiz", "title": "Quiz: Markt", "questions": [{"q": "Was ist ein <u>Markt<\/u>?", "o": ["Der Ort, an dem Angebot und Nachfrage zusammentreffen", "Nur ein Wochenmarkt mit Obstständen", "Ein Vertrag zwischen zwei Firmen", "Ein anderes Wort für Werbung"], "a": 0, "e": "Am Markt werden Waren und Dienstleistungen gegen Geld getauscht. Er kann auch im Internet sein."}, {"q": "Wer bildet die <u>Nachfrage<\/u>?", "o": ["Die Käuferinnen und Käufer", "Die Verkäuferinnen und Verkäufer", "Die Werbeagentur", "Die Stiftung Warentest"], "a": 0, "e": "Käufer = Nachfrage, Verkäufer = Angebot."}, {"q": "Warum kaufen manche Menschen lieber am <u>Kiosk<\/u> als im günstigen Discounter?", "o": ["Weil es dort schnell und einfach geht, wenn man kaum Zeit hat", "Weil der Kiosk immer billiger ist", "Weil es am Kiosk die größte Auswahl gibt", "Weil man am Kiosk keinen Kaufvertrag schließt"], "a": 0, "e": "Kiosk = schnell, einfach, nah. Wer in Eile ist, achtet weniger auf den Preis."}, {"q": "Was bedeutet <u>Konkurrenz<\/u>?", "o": ["Andere Anbieter, die Ähnliches verkaufen", "Ein Anbieter ganz allein auf dem Markt", "Ein Rabatt an der Kasse", "Die Rückgabe einer Ware"], "a": 0, "e": "Konkurrenz belebt das Geschäft: Anbieter müssen mit Preis oder Qualität überzeugen."}, {"q": "Welcher Beruf braucht ein <u>Studium<\/u>?", "o": ["Anwalt", "Friseur", "Kellner", "Verkäufer im Einzelhandel"], "a": 0, "e": "Anwalt: Abitur und Studium an der Universität. Friseur: Ausbildung. Kellner: geht auch ohne Ausbildung."}]}]}, {"id": "k4", "title": "Werbung und Verkaufstricks", "emoji": "📢", "color": "#be185d", "bg": "#fce7f3", "badge": "🕵️", "badgeName": "Trick-Durchschauer", "recap": "<ul><li><b>Werbung<\/b> ist überall: TV, Radio, Internet, Social Media, YouTube, Spiele, Zeitschriften, Plakate.<\/li><li><b>Zwei Seiten:<\/b> Werbung kann informieren oder Gefühle auslösen.<\/li><li><b>AIDA:<\/b> Attention (Aufmerksamkeit), Interest (Interesse), Desire (Verlangen), Act (Kaufen).<\/li><li><b>Zielgruppe:<\/b> Menschen mit ähnlichen Merkmalen, die gezielt angesprochen werden.<\/li><li><b>Künstliche Verknappung:<\/b> Ware nur kurz oder knapp anbieten, damit sie wertvoll wirkt.<\/li><li><b>Mondpreis (Lockvogel):<\/b> ein durchgestrichener Preis, den es nie wirklich gab.<\/li><li><b>Lock-in-Effekt:<\/b> Gerät billig, Folgekosten teuer (Rockefellers Öllampen, Handy für 1 €).<\/li><li><b>Monopol:<\/b> ein einziger Anbieter, der die Preise bestimmen kann.<\/li><\/ul>", "blocks": [{"type": "text", "title": "Werbung will etwas verkaufen", "html": "<p class='lead'>Werbung begegnet dir fast überall. Sie ist witzig oder laut, bunt oder winzig. Aber vor allem will sie eins: <b>etwas verkaufen<\/b>. Werbung kann dich <b>informieren<\/b> (Preis, Technik) oder <b>Gefühle<\/b> auslösen (Spaß, Anerkennung).<\/p><table class='t'><tr><th colspan='2'>Die AIDA-Formel<\/th><\/tr><tr><td><b>A<\/b>ttention<\/td><td>Aufmerksamkeit erregen<\/td><\/tr><tr><td><b>I<\/b>nterest<\/td><td>Interesse wecken<\/td><\/tr><tr><td><b>D<\/b>esire<\/td><td>Verlangen: das Produkt haben wollen<\/td><\/tr><tr><td><b>A<\/b>ct<\/td><td>handeln: kaufen<\/td><\/tr><\/table><div class='box merke'>Werbung soll ihre <b>Zielgruppe<\/b> erreichen. Das ist eine Gruppe von Menschen mit ähnlichen Merkmalen, zum Beispiel Fußballfans oder Hundeliebhaber. Frag dich vor dem Kauf immer: <b>„Brauche ich das wirklich?“<\/b><\/div>"}, {"type": "video", "title": "Vier Verkaufstricks", "scene": "k4", "clips": [{"t": "Werbung will etwas verkaufen. Werbemacher wollen Menschen erreichen, ein Bedürfnis wecken und zum Kauf anregen. Dafür nutzen sie oft die AIDA-Formel: Attention, Interest, Desire, Act. Also Aufmerksamkeit, Interesse, Verlangen und schließlich kaufen.", "src": "audio/k4_00_a72e3ef8.mp3", "dur": 17.04}, {"t": "Trick eins: künstliche Verknappung. Ein Angebot gibt es nur heute oder nur solange der Vorrat reicht. Die Ware wirkt knapp und dadurch besonders wertvoll. Viele greifen dann schnell zu, bevor sie weg ist.", "src": "audio/k4_01_84ec47c8.mp3", "dur": 12.31}, {"t": "Trick zwei: der Mondpreis, auch Lockvogel-Angebot genannt. Auf dem Schild steht ein hoher Preis, rot durchgestrichen, daneben ein günstiger. Du freust dich über das Schnäppchen. Aber das Produkt war nie so teuer. Der hohe Preis war nur ausgedacht.", "src": "audio/k4_02_d94579ee.mp3", "dur": 15.93}, {"t": "Trick drei: der Lock-in-Effekt. Rockefeller verteilte in China billige oder sogar kostenlose Öllampen. Für die Lampen brauchten alle Petroleum, und das verkaufte nur er. Heute ist es ähnlich: Das Handy gibt es für einen Euro, aber der Handyvertrag kostet jeden Monat.", "src": "audio/k4_03_5c8f2c23.mp3", "dur": 18.44}, {"t": "Rockefeller hatte in China fast ein Monopol. Ein Monopol heißt: Es gibt nur einen einzigen Anbieter. Er kann die Preise erhöhen oder senken, wie er will, denn die Kunden können nirgendwo anders kaufen.", "src": "audio/k4_04_c969c600.mp3", "dur": 11.61}, {"t": "Trick vier: das Preisgefühl. Am Bahnhof ist dir beim Warten langweilig, also kaufst du einen teuren Schokoriegel. Wer in Eile ist, denkt nicht lange nach. In solchen Situationen achten wir weniger auf den Preis, und genau das nutzen die Anbieter.", "src": "audio/k4_05_eb17e0f5.mp3", "dur": 15.88}]}, {"type": "quiz", "title": "Quiz: Werbung und Tricks", "questions": [{"type": "order", "q": "Bring die AIDA-Formel in die richtige Reihenfolge.", "items": ["Attention: Aufmerksamkeit erregen", "Interest: Interesse wecken", "Desire: Verlangen wecken", "Act: kaufen"], "e": "A-I-D-A: Aufmerksamkeit, Interesse, Verlangen, Kaufen."}, {"q": "Auf dem Schild steht <s>49,99 €<\/s> jetzt 19,99 €. Teurer war das Produkt aber nie. Wie heißt der Trick?", "o": ["Mondpreis (Lockvogel-Angebot)", "Lock-in-Effekt", "Minimalprinzip", "Widerruf"], "a": 0, "e": "Der durchgestrichene Preis war nur ausgedacht, damit du dich über ein Schnäppchen freust."}, {"q": "„Nur heute! Solange der Vorrat reicht!“ Welcher Trick steckt dahinter?", "o": ["Künstliche Verknappung", "Monopol", "Mondpreis", "Taschengeldparagraf"], "a": 0, "e": "Die Ware soll knapp und wertvoll wirken, damit du schnell zugreifst."}, {"q": "Das Handy kostet 1 €, der Vertrag aber 30 € im Monat. Wie nennt man das?", "o": ["Lock-in-Effekt", "Künstliche Verknappung", "Maximalprinzip", "Konkurrenz"], "a": 0, "e": "Gerät billig, Folgekosten teuer, und man bleibt dem Anbieter treu. Wie bei Rockefellers Öllampen."}, {"q": "Was ist ein <u>Monopol<\/u>?", "o": ["Ein einziger Anbieter, der die Preise bestimmen kann", "Viele Anbieter mit gleichen Preisen", "Ein Brettspiel ohne Bedeutung für die Wirtschaft", "Ein besonders kurzes Angebot"], "a": 0, "e": "Mono = allein. Ohne Konkurrenz kann der Anbieter Preise erhöhen oder senken, wie er will."}]}]}, {"id": "k5", "title": "Eine Kaufentscheidung treffen", "emoji": "✅", "color": "#7c3aed", "bg": "#ede9fe", "badge": "📋", "badgeName": "Checklisten-Chef", "recap": "<ul><li><b>4 Schritte:<\/b> 1 Produktwunsch klären, 2 Informationen beschaffen, 3 Auswahlkriterien gewichten, 4 Entscheidung treffen.<\/li><li><b>Informationen<\/b> findest du in Werbebeilagen und Wochenangeboten, in Fachgeschäften, im Internet (genau prüfen, Stiftung Warentest) und bei der Verbraucherzentrale.<\/li><li><b>Kriterien<\/b> beim Heft: Preis, Papier, Seitenzahl, Linien, Farbe, Design, Bindung, Umweltsiegel.<\/li><li><b>Kriterium:<\/b> ein Merkmal, nach dem man Produkte beurteilt.<\/li><li>Am Ende: Merkmale, die passen, grün färben, die anderen rot. Das Produkt mit den meisten grünen Feldern gewinnt.<\/li><\/ul>", "blocks": [{"type": "text", "title": "Mit Plan statt aus dem Bauch", "html": "<p class='lead'>Vor dem Regal mit hundert Heften fällt die Wahl schwer. Was ist dir wichtig: der <b>Preis<\/b>, das <b>Aussehen<\/b> oder der <b>Umweltschutz<\/b>? Mit vier Schritten triffst du eine gute Entscheidung.<\/p><table class='t'><tr><th>Schritt<\/th><th>Was tust du?<\/th><\/tr><tr><td><b>1 Produktwunsch klären<\/b><\/td><td>Wofür brauche ich es? Welche Kriterien muss es erfüllen? Checkliste anlegen.<\/td><\/tr><tr><td><b>2 Informationen beschaffen<\/b><\/td><td>Werbebeilagen, Fachgeschäft, Internet, Verbraucherzentrale<\/td><\/tr><tr><td><b>3 Kriterien gewichten<\/b><\/td><td>Was ist besonders wichtig, was eher unwichtig? Wichtiges farbig markieren.<\/td><\/tr><tr><td><b>4 Entscheidung treffen<\/b><\/td><td>Angebote vergleichen, Unpassendes streichen, das beste wählen.<\/td><\/tr><\/table><div class='vocab'><b>das Kriterium, die Kriterien:<\/b> ein kennzeichnendes Merkmal, nach dem man Produkte und Dienstleistungen beurteilt.<\/div>"}, {"type": "video", "title": "Vier Schritte zum richtigen Heft", "scene": "k5", "clips": [{"t": "Schritt eins: Produktwunsch klären. Überlege, wofür du das Produkt brauchst und welche Kriterien es erfüllen muss. Ein Kriterium ist ein Merkmal, nach dem man ein Produkt beurteilt. Schreib alles in eine Checkliste. Eltern oder Freunde helfen dir gerne.", "src": "audio/k5_00_6e100d09.mp3", "dur": 15.84}, {"t": "Schritt zwei: Informationen beschaffen. Wo kannst du dich über Angebote informieren? In Werbebeilagen und Wochenangeboten gibt es oft Aktionen großer Händler. Im Fachgeschäft beantwortet dir ausgebildetes Personal deine Fragen.", "src": "audio/k5_01_c26b8c75.mp3", "dur": 15.42}, {"t": "Im Internet findest du viel, aber prüfe genau, wer dahintersteckt. Lass dich von Werbung nicht täuschen. Verlässlich sind die Tests der Stiftung Warentest. Und bei der Verbraucherzentrale bekommst du eine Beratung.", "src": "audio/k5_02_1f281a47.mp3", "dur": 11.89}, {"t": "Welche Kriterien sind beim Kauf wichtig? Beim Schulheft zum Beispiel der Preis, das Papier, die Seitenzahl, die Linien, die Farbe und das Design, die Bindung und ein Umweltsiegel.", "src": "audio/k5_03_b74873f3.mp3", "dur": 10.87}, {"t": "Schritt drei: Kriterien gewichten. Nicht alles ist gleich wichtig. Markiere die Kriterien farbig, die dir am wichtigsten sind. Unwichtige Kriterien kannst du vernachlässigen.", "src": "audio/k5_04_015dce1a.mp3", "dur": 11.19}, {"t": "Schritt vier: Entscheidung treffen. Vergleiche deine Checkliste mit den Angeboten. Färbe alles grün, was zu deinem Wunsch passt, und alles andere rot. Das Produkt mit den meisten grünen Feldern ist dein Favorit.", "src": "audio/k5_05_97a0e20d.mp3", "dur": 13.89}]}, {"type": "quiz", "title": "Quiz: Kaufentscheidung", "questions": [{"type": "order", "q": "Bring die vier Schritte in die richtige Reihenfolge.", "items": ["Produktwunsch klären", "Informationen beschaffen", "Auswahlkriterien gewichten", "Entscheidung treffen"], "e": "Klären → informieren → gewichten → entscheiden."}, {"q": "Wo kann man sich <u>nicht<\/u> verlässlich über Angebote informieren?", "o": ["Bei einer Werbeanzeige, die verspricht, dass das Produkt schlau, schön und stark macht", "Bei der Stiftung Warentest", "Bei der Verbraucherzentrale", "Im Fachgeschäft beim ausgebildeten Personal"], "a": 0, "e": "Werbung will verkaufen, nicht neutral informieren. Verlässlich sind Stiftung Warentest, Verbraucherzentrale und Fachpersonal."}, {"q": "Was ist ein <u>Kriterium<\/u>?", "o": ["Ein Merkmal, nach dem man ein Produkt beurteilt", "Ein Kassenzettel", "Ein Verkaufstrick", "Ein Kaufvertrag"], "a": 0, "e": "Beispiele für Kriterien beim Heft: Preis, Papier, Seitenzahl, Design, Umweltsiegel."}, {"q": "Welche Antwort nennt nur <u>Kriterien<\/u> für den Kauf eines Schulhefts?", "o": ["Preis, Papier, Seitenzahl, Umweltsiegel", "Werbung, Plakat, Radio, Internet", "Angebot, Annahme, Vertrag, AGB", "Bedürfnis, Bedarf, Konsum, Verzicht"], "a": 0, "e": "Kriterien beschreiben das Produkt selbst: Preis, Qualität, Aussehen, Umwelt."}, {"q": "Wie findest du im 4. Schritt deinen Favoriten?", "o": ["Passende Merkmale grün, andere rot färben; die meisten grünen Felder gewinnen", "Einfach das teuerste nehmen", "Das Produkt mit der lautesten Werbung kaufen", "Die Freunde entscheiden lassen, ohne Checkliste"], "a": 0, "e": "Checkliste mit den Angeboten vergleichen, Unpassendes streichen, grün schlägt rot."}]}]}, {"id": "k6", "title": "Kaufvertrag und Onlineshopping", "emoji": "🤝", "color": "#b91c1c", "bg": "#fee2e2", "badge": "⚖️", "badgeName": "Vertrags-Profi", "recap": "<ul><li><b>Angebot + Annahme = Vertrag.<\/b> Ein Kaufvertrag hat mindestens zwei Seiten.<\/li><li>Verträge sind <b>mündlich, schriftlich oder stillschweigend<\/b> gültig. Bei teuren Dingen besser schriftlich.<\/li><li><b>Pflichten:<\/b> Verkäufer übergibt die Ware und nimmt das Geld an. Käufer nimmt die Ware an und zahlt den Preis.<\/li><li><b>Geschäftsfähigkeit:<\/b> bis 7 geschäftsunfähig, 7 bis 17 beschränkt (Eltern müssen zustimmen), ab 18 voll.<\/li><li><b>Taschengeldparagraf:<\/b> Kinder ab 7 dürfen ohne Zustimmung kaufen, was sie mit ihrem eigenen Taschengeld sofort bezahlen. Nicht für Raten, Abos, Handyverträge.<\/li><li><b>AGB<\/b> = Allgemeine Geschäftsbedingungen, „das Kleingedruckte“.<\/li><li><b>Onlineshopping<\/b> ist kein rechtsfreier Raum: Ein Klick kann einen Kaufvertrag schließen.<\/li><li><b>Widerruf:<\/b> online 14 Tage Zeit, vom Kauf zurückzutreten. Nicht bei Downloads.<\/li><\/ul>", "blocks": [{"type": "text", "title": "Jeder Einkauf ist ein Vertrag", "html": "<p class='lead'>Am Kiosk unterschreibst du nichts. Trotzdem schließt du einen <b>Kaufvertrag<\/b>. Denn es gilt: <b>Angebot + Annahme = Vertrag<\/b>.<\/p><table class='t'><tr><th>Alter<\/th><th>Geschäftsfähigkeit<\/th><\/tr><tr><td><b>bis 7 Jahre<\/b><\/td><td><b>geschäftsunfähig:<\/b> Verträge sind ungültig<\/td><\/tr><tr><td><b>7 bis 17 Jahre<\/b><\/td><td><b>beschränkt geschäftsfähig:<\/b> gültig erst, wenn die Eltern zustimmen. Ausnahme: Taschengeldparagraf<\/td><\/tr><tr><td><b>ab 18 Jahren<\/b><\/td><td><b>voll geschäftsfähig:<\/b> jeder Vertrag ist gültig<\/td><\/tr><\/table><table class='t'><tr><th>Pflichten des Verkäufers<\/th><th>Pflichten des Käufers<\/th><\/tr><tr><td>Ware übergeben (wie vereinbart)<\/td><td>Ware annehmen<\/td><\/tr><tr><td>Kaufpreis annehmen<\/td><td>Kaufpreis zahlen<\/td><\/tr><\/table><div class='box merke'><b>Taschengeldparagraf:<\/b> Was du mit deinem eigenen Taschengeld <b>sofort<\/b> bezahlst, darfst du ab 7 auch ohne Zustimmung der Eltern kaufen. Ratenkäufe, Abos und Handyverträge fallen <b>nicht<\/b> darunter.<\/div><div class='box wow'><b>AGB<\/b> heißt <b>Allgemeine Geschäftsbedingungen<\/b>. Das ist „das Kleingedruckte“. Der Käufer nimmt sie an, wenn er dort einkauft und sie vorher lesen konnte.<\/div>"}, {"type": "video", "title": "Vertrag, AGB und Widerruf", "scene": "k6", "clips": [{"t": "Wie kommt ein Vertrag zustande? Eine Seite macht ein Angebot, zum Beispiel: Ich verkaufe dir dieses Heft. Die andere Seite nimmt es an. Angebot plus Annahme ergibt den Vertrag. Ein Kaufvertrag hat also immer mindestens zwei Seiten.", "src": "audio/k6_00_2245422c.mp3", "dur": 15.42}, {"t": "Verträge können schriftlich, mündlich oder stillschweigend geschlossen werden. Im Supermarkt sagt niemand etwas: Geld gegen Ware, das ist stillschweigend. Mündliche Verträge sind genauso gültig wie schriftliche. Bei teuren Anschaffungen ist schriftlich aber besser, weil man es beweisen kann.", "src": "audio/k6_01_38097d62.mp3", "dur": 17.37}, {"t": "Ein Kaufvertrag bringt Pflichten für beide Seiten. Der Verkäufer muss die Ware übergeben und den Kaufpreis annehmen. Der Käufer muss die Ware annehmen und den Kaufpreis zahlen.", "src": "audio/k6_02_53297be8.mp3", "dur": 9.57}, {"t": "Kinder bis sieben sind geschäftsunfähig. Von sieben bis siebzehn ist man beschränkt geschäftsfähig, die Eltern müssen zustimmen. Die Ausnahme ist der Taschengeldparagraf: Was du mit deinem Taschengeld sofort bezahlst, darfst du allein kaufen. Ab achtzehn ist man voll geschäftsfähig.", "src": "audio/k6_03_12d2f93e.mp3", "dur": 17.14}, {"t": "AGB steht für Allgemeine Geschäftsbedingungen. Darin regelt der Verkäufer zum Beispiel Rückgabe und Gewährleistung. Man nennt sie auch das Kleingedruckte. Wer dort einkauft und die AGB vorher lesen konnte, nimmt sie automatisch an.", "src": "audio/k6_04_8ca7c026.mp3", "dur": 13.19}, {"t": "Auch das Internet ist kein rechtsfreier Raum. Schon ein Klick kann einen Kaufvertrag schließen, auch bei Minderjährigen. Dafür gibt es online den Widerruf: Du hast vierzehn Tage Zeit, vom Kauf zurückzutreten, wenn die Ware unbeschädigt ist. Bei Downloads wie Spielen oder Musik gilt das nicht.", "src": "audio/k6_05_07a47c3f.mp3", "dur": 16.9}]}, {"type": "quiz", "title": "Quiz: Verträge", "questions": [{"q": "Wie kommt ein Vertrag zustande?", "o": ["Angebot + Annahme", "Nur durch eine Unterschrift", "Werbung + Kauf", "Bedürfnis + Bedarf"], "a": 0, "e": "Angebot + Annahme = Vertrag. Unterschreiben muss man dafür nicht."}, {"q": "Welche Antwort nennt die <u>Pflichten<\/u> aus einem Kaufvertrag richtig?", "o": ["Verkäufer übergibt die Ware, Käufer zahlt den Preis", "Verkäufer zahlt, Käufer liefert", "Nur der Käufer hat Pflichten", "Nur der Verkäufer hat Pflichten"], "a": 0, "e": "Verkäufer: Ware übergeben, Geld annehmen. Käufer: Ware annehmen, Preis zahlen."}, {"q": "Wofür stehen die Buchstaben <u>AGB<\/u>?", "o": ["Allgemeine Geschäftsbedingungen", "Alle geben Bescheid", "Angebot gegen Bezahlung", "Amtliche Gewährleistungs-Bestätigung"], "a": 0, "e": "AGB = Allgemeine Geschäftsbedingungen, das „Kleingedruckte“."}, {"q": "Levin ist 12 und kauft vom eigenen Taschengeld ein Comicheft für 5 €, bar bezahlt. Ist der Kauf gültig?", "o": ["Ja, wegen des Taschengeldparagrafen", "Nein, mit 12 ist man geschäftsunfähig", "Nur wenn die Eltern unterschreiben", "Nein, Kinder dürfen nie etwas kaufen"], "a": 0, "e": "Mit 12 ist man beschränkt geschäftsfähig. Was man vom eigenen Taschengeld sofort bezahlt, ist trotzdem gültig."}, {"q": "Was bedeutet <u>Widerruf<\/u> beim Onlineshopping?", "o": ["Innerhalb von 14 Tagen vom Kaufvertrag zurücktreten", "Den Verkäufer anrufen und Rabatt verlangen", "Die AGB ändern", "Eine Ware zweimal bestellen"], "a": 0, "e": "14 Tage, Ware unbeschädigt. Bei Downloads (Spiele, Musik, Apps) gilt das nicht."}, {"q": "Warum ist Onlineshopping <u>kein rechtsfreier Raum<\/u>?", "o": ["Auch im Internet gelten Gesetze, ein Klick kann einen Kaufvertrag schließen", "Weil man im Internet anonym ist", "Weil Onlinekäufe nie gültig sind", "Weil es im Internet keine AGB gibt"], "a": 0, "e": "Auch online gelten gesetzliche Regeln. Schon mit ein paar unachtsamen Klicks entsteht ein Vertrag."}]}]}], "final": {"title": "Der Abschlusstest", "intro": "<p class='lead'>10 Fragen quer durch alle sechs Kapitel, genau wie auf deinem Zettel „Aufgaben zur Vorbereitung“. Du hast pro Frage <b>einen Versuch<\/b>. Am Ende bekommst du deine Urkunde.<\/p><div class='box tipp'>Lies jede Frage genau und schließe zuerst die Antworten aus, die sicher falsch sind.<\/div>", "questions": [{"q": "Was bedeutet Verzicht?", "o": ["Eine Sache aufgeben, nicht mehr auf ihr bestehen", "Etwas günstiger kaufen", "Ein Produkt zurückgeben", "Ein Angebot annehmen"], "a": 0, "e": "Weil das Geld begrenzt ist, müssen wir oft verzichten."}, {"q": "Welche Stufe steht ganz unten in der Bedürfnispyramide?", "o": ["Körperliche Bedürfnisse (Grundbedürfnisse)", "Selbstverwirklichung", "Soziale Bedürfnisse", "Ich-Bedürfnisse"], "a": 0, "e": "Ganz unten: Atmung, Schlaf, Wärme, Kleidung. Je weiter unten, desto lebenswichtiger."}, {"q": "Was sind materielle Bedürfnisse?", "o": ["Wünsche nach Dingen, die man besitzen und mit Geld kaufen kann", "Wünsche nach Freundschaft", "Der Wunsch, respektiert zu werden", "Atmen und Schlafen"], "a": 0, "e": "Materiell = auf Eigentum bezogen."}, {"q": "Was ist das Maximalprinzip?", "o": ["Mit dem vorhandenen Geld möglichst viel kaufen", "Eine bestimmte Ware möglichst billig kaufen", "Möglichst teuer kaufen", "Nur online kaufen"], "a": 0, "e": "Geld fest, möglichst viel Ware."}, {"q": "Warum kaufen manche lieber am Kiosk als im günstigen Discounter?", "o": ["Weil es schnell und einfach geht, wenn man kaum Zeit hat", "Weil der Kiosk immer billiger ist", "Weil es dort mehr Auswahl gibt", "Weil dort keine Verträge gelten"], "a": 0, "e": "Schnell, einfach, nah. Dafür zahlt man etwas mehr."}, {"q": "Welche zwei sind Verkaufstricks?", "o": ["Mondpreise und künstliche Verknappung", "Widerruf und AGB", "Bedarf und Konsum", "Angebot und Annahme"], "a": 0, "e": "Weitere Tricks: Lock-in-Effekt, Preisgefühl am Bahnhof."}, {"q": "Wo kann man sich verlässlich über Angebote informieren?", "o": ["Bei der Stiftung Warentest und der Verbraucherzentrale", "Nur in der Werbung im Fernsehen", "Nur auf der Verpackung", "Nirgends"], "a": 0, "e": "Auch Werbebeilagen, Fachgeschäfte und das Internet (genau prüfen)."}, {"q": "Wie kommt ein Vertrag zustande?", "o": ["Angebot + Annahme", "Nur mit Unterschrift", "Nur ab 18 Jahren", "Nur im Internet"], "a": 0, "e": "Mündlich, schriftlich oder stillschweigend."}, {"q": "Wofür steht AGB?", "o": ["Allgemeine Geschäftsbedingungen", "Angebot gegen Bezahlung", "Alle Geschäfte bezahlen", "Abschluss gültiger Bestellungen"], "a": 0, "e": "Das Kleingedruckte."}, {"q": "Wie lange hast du online Zeit für einen Widerruf?", "o": ["14 Tage", "2 Tage", "6 Monate", "Gar keine Zeit"], "a": 0, "e": "14 Tage, Ware unbeschädigt. Nicht bei Downloads."}]}};
+(function(){
+"use strict";
+const KEY = "wbs-konsum-v1";
+const $ = s => document.querySelector(s);
+const main = $("#main");
+let state = {pos:0, xp:0, q:{}, v:{}, name:""};
+try{ const s = JSON.parse(localStorage.getItem(KEY)||"null"); if(s && typeof s==="object") state = Object.assign(state,s); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+/* ---------- flatten ---------- */
+const PAGES = [{type:"start"}];
+DATA.chapters.forEach((ch,ci)=>{
+  ch.blocks.forEach((b,bi)=>{ PAGES.push(Object.assign({ch:ci, bid:ch.id+"_"+bi}, b)); });
+  PAGES.push({type:"chapterEnd", ch:ci, bid:ch.id+"_end"});
+});
+PAGES.push({type:"quiz", ch:-1, bid:"final", final:true, title:DATA.final.title, intro:DATA.final.intro, questions:DATA.final.questions});
+PAGES.push({type:"cert", ch:-1, bid:"cert"});
+if(state.pos >= PAGES.length) state.pos = 0;
+
+function chColor(ci){ return ci>=0 ? DATA.chapters[ci] : {color:"#f59e0b", bg:"#fef3c7"}; }
+function setTheme(ci){
+  const c = chColor(ci);
+  document.documentElement.style.setProperty("--ch", c.color);
+  document.documentElement.style.setProperty("--chbg", c.bg);
+}
+function fmtMin(sec){ return Math.max(1,Math.round(sec/60)); }
+function pageSeconds(p){
+  if(p.type==="video") return p.clips.reduce((a,c)=>a+(c.dur||6),0);
+  if(p.type==="quiz") return p.questions.length*35;
+  if(p.type==="text"||p.type==="fact") return 75;
+  return 10;
+}
+function chapterSeconds(ci){ return PAGES.filter(p=>p.ch===ci).reduce((a,p)=>a+pageSeconds(p),0); }
+function totalSeconds(){ return PAGES.reduce((a,p)=>a+pageSeconds(p),0); }
+
+/* ---------- XP / toast ---------- */
+let toastT;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2400); }
+function addXP(n,msg){ state.xp += n; save(); renderTop(); if(msg) toast(msg); }
+function confetti(){
+  const box=document.createElement("div"); box.className="confetti";
+  const cols=["#f59e0b","#2563eb","#16a34a","#ec4899","#8b5cf6","#06b6d4"];
+  for(let i=0;i<70;i++){ const e=document.createElement("i"); e.style.left=Math.random()*100+"%"; e.style.background=cols[i%cols.length]; e.style.animationDelay=(Math.random()*.8)+"s"; e.style.animationDuration=(2+Math.random()*1.6)+"s"; box.appendChild(e); }
+  document.body.appendChild(box); setTimeout(()=>box.remove(),4200);
+}
+function chapterDone(ci){
+  return PAGES.filter(p=>p.ch===ci && p.type==="quiz").every(p=>p.questions.every((q,i)=>state.q[p.bid+"_"+i]));
+}
+function renderTop(){
+  $("#xp").textContent = "⭐ " + state.xp;
+  $("#bar").style.width = (100*state.pos/(PAGES.length-1)) + "%";
+  const nav = $("#nav"); nav.innerHTML="";
+  const cur = PAGES[state.pos];
+  DATA.chapters.forEach((ch,ci)=>{
+    const b=document.createElement("button");
+    b.innerHTML = ch.emoji+" "+(ci+1);
+    b.title = ch.title;
+    b.style.setProperty("--c",ch.color); b.style.setProperty("--cb",ch.bg);
+    if(cur.ch===ci) b.classList.add("cur");
+    if(chapterDone(ci)) b.classList.add("done");
+    b.onclick=()=>go(PAGES.findIndex(p=>p.ch===ci));
+    nav.appendChild(b);
+  });
+  const f=document.createElement("button"); f.innerHTML="🏆 Test"; f.title="Abschlusstest";
+  f.style.setProperty("--c","#d97706"); f.style.setProperty("--cb","#fef3c7");
+  if(cur.bid==="final"||cur.bid==="cert") f.classList.add("cur");
+  if(state.q["final_0"]) f.classList.add("done");
+  f.onclick=()=>go(PAGES.findIndex(p=>p.bid==="final"));
+  nav.appendChild(f);
+}
+
+/* ---------- navigation ---------- */
+let cleanup = null;
+function go(i){
+  if(cleanup){ cleanup(); cleanup=null; }
+  state.pos = Math.max(0,Math.min(PAGES.length-1,i)); save();
+  render(); window.scrollTo({top:0,behavior:"smooth"});
+}
+$("#home").onclick=()=>go(0);
+function navRow(opts={}){
+  const r=document.createElement("div"); r.className="navrow";
+  const back=document.createElement("button"); back.className="btn ghost"; back.textContent="← Zurück"; back.onclick=()=>go(state.pos-1);
+  if(state.pos===0) back.style.visibility="hidden";
+  const pos=document.createElement("span"); pos.className="pos"; pos.textContent = opts.label||"";
+  const sp=document.createElement("span"); sp.className="spacer";
+  const next=document.createElement("button"); next.className="btn"; next.textContent=opts.nextText||"Weiter →";
+  next.onclick=opts.onNext||(()=>go(state.pos+1));
+  r.append(back,pos,sp,next);
+  return {row:r, next};
+}
+function posLabel(p){
+  if(p.ch<0) return "";
+  const list=PAGES.filter(x=>x.ch===p.ch && x.type!=="chapterEnd");
+  const i=list.indexOf(p);
+  return i>=0 ? `Kapitel ${p.ch+1} · Schritt ${i+1} von ${list.length}` : "";
+}
+function el(tag,cls,html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+
+function render(){
+  const p = PAGES[state.pos];
+  setTheme(p.ch);
+  renderTop();
+  main.innerHTML="";
+  ({start:renderStart,text:renderText,fact:renderText,video:renderVideo,quiz:renderQuiz,chapterEnd:renderChapterEnd,cert:renderCert})[p.type](p);
+}
+
+/* ---------- start ---------- */
+function renderStart(){
+  const c=el("div","card");
+  const total=fmtMin(totalSeconds());
+  c.innerHTML = `
+  <div class="hero">
+    <div>
+      <span class="kicker">${DATA.meta.kicker}</span>
+      <h1>${DATA.meta.title}</h1>
+      <p class="lead">${DATA.meta.lead}</p>
+      <p class="muted"><b>Dauer:</b> ungefähr ${total} Minuten. Du kannst jederzeit Pause machen, dein Fortschritt wird gespeichert.</p>
+    </div>
+    <div class="art">🛒💶<br>📢🤝</div>
+  </div>
+  <div class="box tipp">${DATA.meta.howto}</div>`;
+  const grid=el("div","chgrid");
+  DATA.chapters.forEach((ch,ci)=>{
+    const b=el("button","chcard"+(chapterDone(ci)?" done":""));
+    b.style.setProperty("--c",ch.color);
+    b.innerHTML=`<span class="e">${ch.emoji}</span><span><b>${ci+1}. ${ch.title}</b><small>ca. ${fmtMin(chapterSeconds(ci))} Min${chapterDone(ci)?" · erledigt ✓":""}</small></span>`;
+    b.onclick=()=>go(PAGES.findIndex(p=>p.ch===ci));
+    grid.appendChild(b);
+  });
+  const fb=el("button","chcard"); fb.style.setProperty("--c","#d97706");
+  fb.innerHTML=`<span class="e">🏆</span><span><b>Abschlusstest + Urkunde</b><small>${DATA.final.questions.length} Fragen</small></span>`;
+  fb.onclick=()=>go(PAGES.findIndex(p=>p.bid==="final"));
+  grid.appendChild(fb);
+  c.appendChild(el("h3",null,"Deine Kapitel")); c.appendChild(grid);
+  const startPos = state.pos>0 ? state.pos : 1;
+  const {row,next}=navRow({nextText: state.pos>0||state.xp>0 ? "Weitermachen →" : "Los geht's! →", onNext:()=>go(startPos>0?startPos:1)});
+  if(state.xp>0){
+    const reset=el("button","btn ghost","Neu starten"); reset.onclick=()=>{ if(confirm("Fortschritt und Sterne wirklich löschen?")){ state={pos:0,xp:0,q:{},v:{},name:state.name}; save(); go(1);} };
+    row.insertBefore(reset,next);
+  }
+  c.appendChild(row);
+  main.appendChild(c);
+  // remember last real position for "Weitermachen"
+  const last = state.lastPos||1; next.onclick=()=>go(state.xp>0?last:1);
+}
+
+/* ---------- text ---------- */
+function renderText(p){
+  const ch=DATA.chapters[p.ch];
+  const c=el("div","card textblock");
+  const kick = p.type==="fact" ? "Wissen extra" : (p.kicker||"Kurz erklärt");
+  c.innerHTML=`<span class="kicker">${ch.emoji} Kapitel ${p.ch+1} · ${kick}</span><h2>${p.title}</h2>${p.html}`;
+  const {row}=navRow({label:posLabel(p)});
+  c.appendChild(row); main.appendChild(c);
+}
+
+/* ---------- video ---------- */
+function renderVideo(p){
+  const ch=DATA.chapters[p.ch];
+  const wrap=el("div");
+  const head=el("div","card"); head.style.marginBottom="14px"; head.style.padding="16px 22px";
+  head.innerHTML=`<span class="kicker">${ch.emoji} Kapitel ${p.ch+1} · Erklär-Animation</span><h2 style="margin:0">${p.title}</h2>`;
+  wrap.appendChild(head);
+  const player=el("div","player");
+  const stage=el("div","stage");
+  const tpl=document.getElementById("scene-"+p.scene);
+  stage.innerHTML = tpl ? tpl.innerHTML : `<svg viewBox="0 0 960 540"><text x="480" y="270" fill="#fff" text-anchor="middle" font-size="30">Szene fehlt: ${p.scene}</text></svg>`;
+  const svg=stage.querySelector("svg");
+  if(svg) svg.setAttribute("aria-hidden","true");
+  const ov=el("div","overlay",`<button class="playbig" aria-label="Abspielen">▶</button><div class="ttl">${p.title}</div><div class="sub">${p.clips.length} Abschnitte · ca. ${fmtMin(p.clips.reduce((a,c)=>a+(c.dur||6),0))} Min</div>`);
+  stage.appendChild(ov);
+  const cap=el("div","caption");
+  const ctr=el("div","controls");
+  const bPrev=el("button",null,"⏮"); bPrev.title="Abschnitt zurück";
+  const bPlay=el("button",null,"▶"); bPlay.title="Abspielen / Pause (Leertaste)";
+  const bNext=el("button",null,"⏭"); bNext.title="Abschnitt vor";
+  const segs=el("div","segs");
+  const time=el("span","time");
+  const bRate=el("button",null,"1×"); bRate.title="Tempo";
+  const bCC=el("button","on","CC"); bCC.title="Untertitel an/aus";
+  ctr.append(bPrev,bPlay,bNext,segs,time,bRate,bCC);
+  player.append(stage,cap,ctr);
+  wrap.appendChild(player);
+  const {row,next}=navRow({label:posLabel(p)});
+  wrap.appendChild(row);
+  main.appendChild(wrap);
+
+  const totalDur=p.clips.reduce((a,c)=>a+(c.dur||6),0);
+  p.clips.forEach((c,i)=>{ const d=el("div"); d.style.flex=String(c.dur||6); d.appendChild(el("i")); d.onclick=()=>{ playClip(i); }; segs.appendChild(d); });
+  const audio=new Audio(); audio.preload="auto";
+  let idx=0, playing=false, timer=null, rate=1, fallbackStart=0;
+  const rates=[1,1.15,1.3];
+  function setStep(i, restart){
+    svg.querySelectorAll("[data-in]").forEach(e=>{
+      const a=+e.dataset.in, b=e.dataset.out!==undefined?+e.dataset.out:1e9;
+      const v=i>=a&&i<b;
+      if(restart && a===i && v){ e.classList.remove("vis"); }
+      e.classList.toggle("vis", v && !(restart && a===i));
+    });
+    if(restart){ void svg.getBoundingClientRect(); svg.querySelectorAll(`[data-in="${i}"]`).forEach(e=>{ const b=e.dataset.out!==undefined?+e.dataset.out:1e9; if(i<b) e.classList.add("vis"); }); }
+    svg.querySelectorAll("[data-hl]").forEach(e=>{ e.classList.toggle("hl", e.dataset.hl.split(",").map(Number).includes(i)); });
+  }
+  function fmt(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+  function updSegs(){
+    [...segs.children].forEach((d,i)=>{ d.classList.toggle("past", i<idx); if(i!==idx) d.firstChild.style.width=i<idx?"100%":"0"; });
+    const before=p.clips.slice(0,idx).reduce((a,c)=>a+(c.dur||6),0);
+    let cur=0; const c=p.clips[idx];
+    if(c && audio.src && !isNaN(audio.duration) && audio.duration>0){ cur=audio.currentTime; segs.children[idx].firstChild.style.width=(100*audio.currentTime/audio.duration)+"%"; }
+    else if(timer){ cur=(performance.now()-fallbackStart)/1000*rate; segs.children[idx].firstChild.style.width=Math.min(100,100*cur/(c.dur||6))+"%"; }
+    time.textContent=fmt(before+cur)+" / "+fmt(totalDur);
+  }
+  let raf=0; function loop(){ updSegs(); raf=requestAnimationFrame(loop); }
+  function stopTimers(){ clearTimeout(timer); timer=null; }
+  function playClip(i){
+    ov.style.display="none";
+    stopTimers();
+    idx=i; const c=p.clips[i];
+    const restart = svg.dataset.step==String(i);
+    svg.dataset.step=i;
+    setStep(i, restart);
+    cap.textContent=c.t;
+    playing=true; bPlay.textContent="⏸";
+    if(c.src){
+      audio.src=c.src; audio.playbackRate=rate;
+      audio.play().catch(()=>fallback(c));
+    } else fallback(c);
+    if(p.clips[i+1] && p.clips[i+1].src){ const pre=new Audio(); pre.preload="auto"; pre.src=p.clips[i+1].src; }
+    updSegs();
+  }
+  function fallback(c){
+    stopTimers();
+    const d=(c.dur||Math.max(4,c.t.split(/\s+/).length*0.42))*1000/rate;
+    fallbackStart=performance.now();
+    timer=setTimeout(ended,d);
+  }
+  function ended(){
+    stopTimers();
+    if(idx+1<p.clips.length){ playClip(idx+1); }
+    else finish();
+  }
+  function finish(){
+    playing=false; bPlay.textContent="↻";
+    idx=p.clips.length; updSegs(); idx=p.clips.length-1;
+    if(!state.v[p.bid]){ state.v[p.bid]=1; addXP(20,"🎬 Animation geschafft: +20 ⭐"); }
+    ov.innerHTML=`<div class="bigemoji">✅</div><div class="ttl">Super, geschafft!</div><div class="row" style="justify-content:center"><button class="btn ghost" id="rep">↻ Nochmal ansehen</button><button class="btn sun" id="cont">Weiter →</button></div>`;
+    ov.style.display="flex";
+    ov.querySelector("#rep").onclick=()=>playClip(0);
+    ov.querySelector("#cont").onclick=()=>go(state.pos+1);
+    next.classList.add("sun");
+  }
+  audio.addEventListener("ended", ended);
+  audio.addEventListener("error", ()=>{ if(playing) fallback(p.clips[idx]); });
+  function toggle(){
+    if(!playing){
+      if(ov.style.display!=="none" && idx>=p.clips.length-1 && svg.dataset.step==String(p.clips.length-1)){ playClip(0); return; }
+      if(svg.dataset.step===undefined){ playClip(0); return; }
+      playing=true; bPlay.textContent="⏸"; ov.style.display="none";
+      if(p.clips[idx].src && !timer){ audio.play().catch(()=>fallback(p.clips[idx])); } else fallback(p.clips[idx]);
+    } else {
+      playing=false; bPlay.textContent="▶"; audio.pause(); stopTimers();
+    }
+  }
+  ov.querySelector(".playbig").onclick=()=>playClip(0);
+  bPlay.onclick=toggle;
+  bPrev.onclick=()=>playClip(Math.max(0,idx-1));
+  bNext.onclick=()=>{ if(idx+1<p.clips.length) playClip(idx+1); else { audio.pause(); finish(); } };
+  bRate.onclick=()=>{ rate=rates[(rates.indexOf(rate)+1)%rates.length]; audio.playbackRate=rate; bRate.textContent=String(rate).replace(".",",")+"×"; };
+  bCC.onclick=()=>{ cap.classList.toggle("off"); bCC.classList.toggle("on"); };
+  const onKey=e=>{ if(e.code==="Space" && e.target.tagName!=="INPUT"){ e.preventDefault(); toggle(); } };
+  document.addEventListener("keydown",onKey);
+  setStep(0,false); cap.textContent="▶ Tippe auf Play. Ton an! 🔊";
+  raf=requestAnimationFrame(loop);
+  cleanup=()=>{ audio.pause(); audio.src=""; stopTimers(); cancelAnimationFrame(raf); document.removeEventListener("keydown",onKey); };
+}
+
+/* ---------- quiz ---------- */
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function renderQuiz(p){
+  const ch = p.ch>=0 ? DATA.chapters[p.ch] : {emoji:"🏆"};
+  const c=el("div","card");
+  main.appendChild(c);
+  let qi = p.questions.findIndex((q,i)=>!state.q[p.bid+"_"+i]);
+  if(qi<0) return showSummary();
+  function intro(){
+    if(!p.intro) return showQ();
+    c.innerHTML=`<span class="kicker">${ch.emoji} ${p.final?"Abschlusstest":"Kapitel "+(p.ch+1)+" · Quiz"}</span><h2>${p.title}</h2><div class="textblock">${p.intro}</div>`;
+    const {row}=navRow({label:posLabel(p), nextText:"Test starten →", onNext:showQ}); c.appendChild(row);
+  }
+  function dots(){
+    return `<div class="qdots">${p.questions.map((q,i)=>{ const r=state.q[p.bid+"_"+i]; return `<i class="${r?(r.ok?"ok":"bad"):""}${i===qi?" cur":""}"></i>`; }).join("")}</div>`;
+  }
+  function showQ(){
+    const q=p.questions[qi];
+    c.innerHTML=`<span class="kicker">${ch.emoji} ${p.final?"Abschlusstest":"Kapitel "+(p.ch+1)+" · Quiz"}</span>
+      <div class="qhead"><span class="qcount">Frage ${qi+1} von ${p.questions.length}</span><span class="spacer"></span>${dots()}</div>
+      <div class="qtext">${q.q}</div>`;
+    const area=el("div"); c.appendChild(area);
+    const fb=el("div"); c.appendChild(fb);
+    const {row,next}=navRow({label:p.title, nextText: qi+1<p.questions.length?"Nächste Frage →":"Auswertung →", onNext:()=>{ qi++; if(qi<p.questions.length) showQ(); else showSummary(); }});
+    next.disabled=true; c.appendChild(row);
+    const done=(ok,pts,html)=>{
+      state.q[p.bid+"_"+qi]={ok}; save();
+      if(ok) addXP(pts, pts+" ⭐ für dich!"); else renderTop();
+      fb.className="feedback "+(ok?"ok":"bad");
+      fb.innerHTML=(ok?"<b>✔ Richtig!</b> ":"<b>✘ Leider nicht.</b> ")+html;
+      c.querySelector(".qdots").outerHTML=dots();
+      next.disabled=false; next.classList.add("sun");
+      fb.scrollIntoView({behavior:"smooth",block:"nearest"});
+    };
+    if(q.type==="order"){
+      const picked=[]; const box=el("div","order-picked");
+      q.items.forEach(()=>box.appendChild(el("div")));
+      const hint=el("p","muted","Tippe die Begriffe in der richtigen Reihenfolge an.");
+      const opts=el("div","opts");
+      const reset=el("button","btn ghost","↺ Neu sortieren"); reset.style.marginTop="10px";
+      const items=shuffle(q.items.map((t,i)=>({t,i})));
+      const btns=items.map((it,k)=>{ const b=el("button","opt",`<span class="k">${"ABCDEFG"[k]}</span><span>${it.t}</span>`); b.onclick=()=>{ if(b.disabled) return; picked.push(it); b.disabled=true; b.style.opacity=.45; refresh(); }; opts.appendChild(b); return b; });
+      function refresh(){
+        [...box.children].forEach((d,i)=>{ d.textContent=picked[i]?picked[i].t:""; d.className=picked[i]?"f":""; });
+        if(picked.length===q.items.length){
+          const ok=picked.every((it,i)=>it.i===i);
+          [...box.children].forEach((d,i)=>d.className=picked[i].i===i?"ok":"bad");
+          btns.forEach(b=>b.disabled=true); reset.remove();
+          done(ok, 15, (ok?"":"Richtig ist: <b>"+q.items.join(" → ")+"</b>. ")+(q.e||""));
+        }
+      }
+      reset.onclick=()=>{ picked.length=0; btns.forEach(b=>{b.disabled=false;b.style.opacity=1;}); refresh(); };
+      area.append(hint,box,opts,reset);
+    } else {
+      const opts=el("div","opts");
+      const order=shuffle(q.o.map((t,i)=>({t,i})));
+      order.forEach((o,k)=>{
+        const b=el("button","opt",`<span class="k">${"ABCD"[k]}</span><span>${o.t}</span>`);
+        b.onclick=()=>{
+          const ok=o.i===q.a;
+          [...opts.children].forEach((x,kk)=>{ x.disabled=true; if(order[kk].i===q.a) x.classList.add("ok"); });
+          if(!ok) b.classList.add("bad");
+          done(ok,10,q.e||"");
+        };
+        opts.appendChild(b);
+      });
+      area.appendChild(opts);
+    }
+  }
+  function showSummary(){
+    const n=p.questions.length, ok=p.questions.filter((q,i)=>(state.q[p.bid+"_"+i]||{}).ok).length;
+    const ratio=ok/n, stars=ratio>=.9?3:ratio>=.6?2:ratio>0?1:0;
+    const msg = ratio>=.9?"Wow, fast alles richtig! Du bist bereit.":ratio>=.6?"Gut gemacht! Schau dir die rot markierten Fragen nochmal an.":"Kein Problem, genau dafür üben wir. Schau dir die Animation nochmal an und versuch es erneut.";
+    c.innerHTML=`<span class="kicker">${ch.emoji} ${p.final?"Abschlusstest":"Kapitel "+(p.ch+1)+" · Quiz"}</span>
+      <div class="summary"><div class="stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div><h2>${ok} von ${n} richtig</h2><p class="lead">${msg}</p>${dots()}</div>`;
+    if(ratio>=.9) confetti();
+    const again=el("button","btn ghost","↻ Quiz wiederholen");
+    again.onclick=()=>{ p.questions.forEach((q,i)=>delete state.q[p.bid+"_"+i]); save(); qi=0; intro(); };
+    const {row,next}=navRow({label:posLabel(p), nextText: p.final?"Zur Urkunde →":"Weiter →"});
+    row.insertBefore(again,next);
+    c.appendChild(row);
+    if(p.ch>=0 && chapterDone(p.ch)) renderTop();
+  }
+  intro();
+}
+
+/* ---------- chapter end ---------- */
+function renderChapterEnd(p){
+  const ch=DATA.chapters[p.ch];
+  const quizzes=PAGES.filter(x=>x.ch===p.ch && x.type==="quiz");
+  let n=0,ok=0; quizzes.forEach(qz=>qz.questions.forEach((q,i)=>{ n++; if((state.q[qz.bid+"_"+i]||{}).ok) ok++; }));
+  const c=el("div","card summary");
+  c.innerHTML=`<div class="bigemoji">${ch.badge}</div><span class="kicker">Kapitel ${p.ch+1} geschafft</span><h2>Abzeichen: ${ch.badgeName}</h2>
+    <p class="lead">Du hast <b>${ok} von ${n}</b> Fragen in diesem Kapitel richtig beantwortet.</p>
+    <div class="box merke" style="text-align:left">${ch.recap}</div>`;
+  const nextCh = p.ch+1<DATA.chapters.length ? DATA.chapters[p.ch+1] : null;
+  const {row}=navRow({nextText: nextCh ? `Weiter zu Kapitel ${p.ch+2}: ${nextCh.emoji} →` : "Zum Abschlusstest 🏆 →"});
+  c.appendChild(row); main.appendChild(c);
+  if(!state.v[p.bid]){ state.v[p.bid]=1; save(); confetti(); toast(ch.badge+" Abzeichen „"+ch.badgeName+"“ erhalten!"); }
+}
+
+/* ---------- certificate ---------- */
+function renderCert(){
+  const fq=DATA.final.questions; const ok=fq.filter((q,i)=>(state.q["final_"+i]||{}).ok).length;
+  const ratio=ok/fq.length; const title=ratio>=.9?"Wirtschafts-Profi":ratio>=.7?"Clevere Kundin / Cleverer Kunde":ratio>=.5?"Schnäppchen-Jäger":"Konsum-Neuling";
+  const badges=DATA.chapters.map((ch,ci)=>chapterDone(ci)?`<span title="${ch.badgeName}">${ch.badge}</span>`:`<span title="${ch.badgeName} (noch offen)" style="opacity:.25;filter:grayscale(1)">${ch.badge}</span>`).join(" ");
+  const c=el("div","card");
+  c.innerHTML=`<div class="cert">
+    <div class="bigemoji">🏆</div>
+    <h1>Urkunde</h1>
+    <p class="lead">Hiermit wird bestätigt, dass</p>
+    <div class="name" id="cn">${state.name?escapeHtml(state.name):"&nbsp;"}</div>
+    <p class="lead">das Training <b>„Bedürfnisse, Markt und Verträge“</b> erfolgreich durchgearbeitet hat.</p>
+    <h2 style="color:#b45309">Titel: ${title}</h2>
+    <p>Abschlusstest: <b>${ok} von ${fq.length}</b> richtig · Sterne gesammelt: <b>⭐ ${state.xp}</b></p>
+    <p style="font-size:30px">${badges}</p>
+    <p class="muted">${new Date().toLocaleDateString("de-DE")}</p>
+  </div>
+  <div class="row noprint" style="margin-top:18px;justify-content:center">
+    <input id="nm" placeholder="Dein Name" value="${state.name?escapeHtml(state.name):""}">
+    <button class="btn sun" id="pr">🖨️ Urkunde drucken</button>
+  </div>`;
+  const {row}=navRow({nextText:"Zur Übersicht", onNext:()=>go(0)});
+  c.appendChild(row); main.appendChild(c);
+  c.querySelector("#nm").oninput=e=>{ state.name=e.target.value; save(); c.querySelector("#cn").innerHTML=state.name?escapeHtml(state.name):"&nbsp;"; };
+  c.querySelector("#pr").onclick=()=>window.print();
+  if(ratio>=.7) confetti();
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m])); }
+
+// remember last position for "Weitermachen"
+const _go=go;
+go=function(i){ _go(i); if(state.pos>0){ state.lastPos=state.pos; save(); } };
+$("#home").onclick=()=>go(0);
+render();
+})();
+</script>
+</body>
+</html>
